@@ -1,0 +1,349 @@
+{
+ "gerado_em": "2026-12-25T18:04:19.415546+00:00",
+ "duracao_s": 0.029416,
+ "commit_git": "2c9eb3f54618b25e70a2e48c7b1205253f2a94d9",
+ "plataforma": {
+  "sistema": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "omp": "1"
+ },
+ "config": {
+  "status": "rascunho",
+  "saida": "resultados/interface_fiacao",
+  "herda": {
+   "config/erro_distancia.yaml": "589a4cfba1ccf9cf69d9bbecbde482d1885822f7a572212944c6f14c62a97bd9",
+   "config/filtragem_equivalente.yaml": "7fb219077e074492e8bc581260b2826746f5fa3a4dd0898e1e976b77090200de",
+   "config/interface_soma.yaml": "f3f8f92d4bac57f027b8d1900fc72abfaf768556e7d13e9530713747c8468505",
+   "config/nulos.yaml": "f3007565ae83c4a610919e5cc61250f016cfdd700d9a4c49b9b4804e9609e715",
+   "src/camada1/modelos_nulos.py": "0c04347bd4bd010be497f7872e9bf726286d524dcbc1343bd4ba6a21c98dd112",
+   "src/camada2/retorno_reto.py": "f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36",
+   "src/camada2/filtragem_equivalente.py": "f25e26dcf6b45f6a583189da1704dbb9b43f60c3a6d94cadc4be0eca2675030c",
+   "src/camada2/interface_soma.py": "261f12fec02d9f6cce12ddf863400c393e658e02811cbcd8bf5f14b3c903b80e",
+   "src/camada2/interface_leitura.py": "504e7947e0357cf4b7d8e36e4bf5dab59e587cb1195a26670471c0673e72154e",
+   "src/camada2/interface_missao.py": "342501e2614d1d22221b5440f5a8fc2647e435ddaba7e3e7628ec43c6cc882b9",
+   "src/camada2/interface_comparacao.py": "99deebdc6bee20bd93d2dc7193ef58a01b256ebca0b0d19cda2abe02ba40c98d",
+   "resultados/interface_soma/etapa2_calibracao.json": "d1e3c0cb629869c331b66cab0a3fbbf92e5a5ab96f6955c09b45493bd29e39aa"
+  },
+  "conjuntos": [
+   "hemibrain",
+   "malecns"
+  ],
+  "etapa1": {
+   "condicoes": [
+    "C0",
+    "C1",
+    "C4"
+   ],
+   "voos": 100,
+   "modalidade_separada": [
+    "C4"
+   ],
+   "folga_principal": 1.3,
+   "folgas_energia": [
+    1.3,
+    1.4,
+    1.5
+   ],
+   "consumo_pairado_rel": [
+    0.8,
+    1.0,
+    1.2
+   ]
+  },
+  "leituras": {
+   "L0": {
+    "atributos": [
+     "z"
+    ],
+    "forma": "um_ganho",
+    "parametros": 1
+   },
+   "L1": {
+    "atributos": [
+     "z"
+    ],
+    "forma": "livre",
+    "parametros": 4
+   },
+   "L1c": {
+    "atributos": [
+     "z",
+     "constante"
+    ],
+    "forma": "livre",
+    "parametros": 6
+   },
+   "L2": {
+    "atributos": [
+     "pfn"
+    ],
+    "forma": "livre",
+    "parametros": 8
+   },
+   "L3": {
+    "atributos": [
+     "z",
+     "pfn"
+    ],
+    "forma": "livre",
+    "parametros": 12
+   },
+   "teto_hdb": {
+    "atributos": [
+     "hdb"
+    ],
+    "forma": "ridge",
+    "parametros": "2 x numero de hDeltaB",
+    "lambda_rel": 0.0001
+   }
+  },
+  "principal": "L3",
+  "etapa2": {
+   "permutacoes_hdb": 20,
+   "permutacoes_grupos_pfn": 20,
+   "ruido_taxas_rel": [
+    0.0,
+    0.01,
+    0.05
+   ],
+   "missoes": {
+    "leituras": [
+     "L0",
+     "L1",
+     "L2",
+     "L3"
+    ],
+    "niveis": [
+     "A",
+     "B",
+     "D"
+    ],
+    "condicoes": [
+     "C1",
+     "C4"
+    ],
+    "voos": 100
+   }
+  },
+  "calibracao": {
+   "amostras": "as 80 sementes de calibração do PR #84: metade ajusta, metade seleciona",
+   "regra_ponto": {
+    "iteracoes": 15
+   },
+   "bisseccao": {
+    "iteracoes": 40,
+    "tolerancia_log": 0.001,
+    "tolerancia_alvo": 0.002,
+    "tolerancia_ponto_fixo": 1e-08,
+    "iteracoes_ponto_fixo": 3000,
+    "poda_apos": 60,
+    "condicoes_mantidas": 16,
+    "varredura_g_exc": [
+     0.05,
+     20,
+     8
+    ],
+    "escala_max": 10000.0
+   },
+   "taxa_min_ativa": 0.001
+  },
+  "nulos": {
+   "familias_h1a": [
+    "pesos_embaralhados",
+    "religado_graus"
+   ],
+   "familias_bloco": [
+    "embaralhado_blocos",
+    "religado_blocos"
+   ],
+   "uniformes": [
+    "uniforme_global",
+    "uniforme_blocos"
+   ],
+   "realizacoes": 50,
+   "comparacoes": {
+    "A": "interface de D fixa",
+    "B": "recalibrada em cada nulo (principal)"
+   },
+   "erro_sem_calibracao": 100.0,
+   "missoes": {
+    "realizacoes": 10,
+    "voos": 50,
+    "condicao": "C4",
+    "leitura": "L3"
+   }
+  },
+  "avaliacao_estacionaria": {
+   "cruzeiro": {
+    "passo_rumo_graus": 5,
+    "inicio_graus": 2.5
+   },
+   "geral": {
+    "passo_rumo_graus": 15,
+    "inicio_graus": 7.5,
+    "theta_graus": [
+     0,
+     30,
+     60,
+     90,
+     120,
+     150,
+     180,
+     210,
+     240,
+     270,
+     300,
+     330
+    ],
+    "rapidez_m_s": [
+     3,
+     6,
+     9,
+     12,
+     15
+    ]
+   }
+  },
+  "etapa4": {
+   "modelos": [
+    "A",
+    "B",
+    "D"
+   ],
+   "leituras": [
+    "L0",
+    "L1",
+    "L3"
+   ],
+   "ajustes": [
+    "misto",
+    "so_cruzeiro",
+    "so_manobra"
+   ],
+   "trajetorias": {
+    "n": 40,
+    "segmento_s": 20,
+    "segmentos": 6,
+    "giro_graus_s": 45.0,
+    "aceleracao_m_s2": 2.0,
+    "tipos": [
+     "rapidez",
+     "rumo",
+     "corpo",
+     "completo",
+     "parada"
+    ]
+   },
+   "atraso": {
+    "max_s": 2.0,
+    "passo_s": 0.02
+   }
+  },
+  "etapa5": {
+   "margens": {
+    "erro": 1.0,
+    "entrada": 0.05,
+    "permanencia": 0.05
+   },
+   "alfa": 0.05,
+   "estagio1": {
+    "familias": [
+     "pesos_embaralhados",
+     "religado_graus",
+     "embaralhado_blocos",
+     "religado_blocos"
+    ],
+    "realizacoes": 200
+   },
+   "estagio2": {
+    "realizacoes": 20,
+    "voos": 200,
+    "condicoes": [
+     "C1",
+     "C4"
+    ]
+   },
+   "missoes_G": {
+    "C0": 200,
+    "C1": 800,
+    "C4": 800
+   },
+   "bootstrap": 10000,
+   "semente_bootstrap": 17699
+  },
+  "sementes": {
+   "calibracao": {
+    "inicio": 15001,
+    "n": 80
+   },
+   "desenvolvimento": {
+    "inicio": 15101,
+    "n": 100
+   },
+   "custo": {
+    "inicio": 15201,
+    "n": 200
+   },
+   "nulos_exploracao": {
+    "inicio": 17001,
+    "n": 50
+   },
+   "nulos_custo": {
+    "inicio": 17061,
+    "n": 4
+   },
+   "nulos_final": {
+    "inicio": 17101,
+    "n": 200
+   },
+   "trajetorias": {
+    "inicio": 17401,
+    "n": 40
+   },
+   "grupos_pfn": {
+    "inicio": 17501,
+    "n": 20
+   },
+   "ruido": {
+    "inicio": 17601,
+    "n": 1
+   },
+   "final": {
+    "inicio": 15501,
+    "n": 800
+   }
+  },
+  "historico": [
+   {
+    "data": "2026-12-25",
+    "mudanca": "plano registrado antes de simular. Já vistos: tudo o que está nos PRs #76, #83 e #84; o T2 da H1a com as sementes de nulos 1–10; a estrutura do subcircuito; e, em 2 nulos da H1a (semente 1), só as taxas máximas da busca do ponto de operação, que revelaram o salto. Nenhum erro de nulo com esta interface foi calculado."
+   },
+   {
+    "data": "2026-12-25",
+    "mudanca": "ANTES de calcular qualquer erro de nulo: a bissecção foi acelerada (sem amortecimento, condições mais ativas, secante) e mostrou que os 2 nulos em que a busca do PR #84 falhava ATINGEM a folga. A falha era da busca, não da fiação, ao contrário do que supus no plano. O caso de alvo inalcançável continua previsto."
+   },
+   {
+    "data": "2026-12-25",
+    "mudanca": "bloco etapa5 escrito depois de ver as ablações da etapa 2 (A, B e D) e ANTES de qualquer erro de nulo."
+   }
+  ]
+ },
+ "sha256": {
+  "config/erro_distancia.yaml": "589a4cfba1ccf9cf69d9bbecbde482d1885822f7a572212944c6f14c62a97bd9",
+  "src/camada2/retorno_reto.py": "f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36",
+  "src/camada2/erro_distancia_diagnostico.py": "3078a9a08c03b9650a72de607732334e6d3ba4b5be36c20ff0adca0b3d54f327",
+  "src/camada2/h2_substrato.py": "59dbb0cb3d3402dd434f9086e2e7d055ad49af7bd8c903e1cfbe822d606176f8",
+  "config/h2.yaml": "80a698e7a2c594155cfe0ed76059f9db7561dacd708cef37830a5f6e9d035a47",
+  "config/h3.yaml": "d047b97793fb5b2d6a628492dc75c4638202ba031539a1fce27bf5144be66213",
+  "config/simulador.yaml": "cf88b85d1bac86b6fc62816edf9a1265f73b18f664a5ec9a088b548675976f62",
+  "config/etapa3.yaml": "620d21349d445a5aed53cd4ea018fafdd32e94190d69ef3844563b0fc6fe449e",
+  "config/hemibrain.yaml": "1e58920dd9aa0df444c2917ec05047ae46d7bdd0a16e98860ac13d7b3101688b",
+  "data/processed/cx_hemibrain_lim5/arestas.csv": "45299d4038003c73f69256c7f406f763a3fb9ce2ade0ec181603d2b3362d22c4",
+  "data/processed/fases_hemibrain/fases_fb.csv": "ac3dae5ea17dfb1095d81ce314b4ba7394020aad43bc7bb6bf88efb3921db002",
+  "config/malecns.yaml": "f90cf50f7a16de4e1fd07065b29b2d165ff75d19afc51fc1184731ac6318369a",
+  "data/processed/cx_malecns_lim5/arestas.csv": "bff8c1b15fef651d92dfd1816f1bddbd0010a9fcdfdcf0b3dc5ef044c50bc74c",
+  "data/processed/fases_malecns/fases_fb.csv": "f41f112521662250553c290740d8d12bf4f617c7fb8a9b081b9c7e5cbdeab4f6"
+ }
+}

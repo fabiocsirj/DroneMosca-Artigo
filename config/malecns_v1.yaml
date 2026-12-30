@@ -1,0 +1,175 @@
+# REPLICAÇÃO DO T2 NO MALE CNS v1.0 (FONTE PUBLICADA) — PROTOCOLO PRÉ-REGISTRADO (escrito em 2026-12-20, ANTES de baixar
+# qualquer arquivo de anotação, conectividade ou sinapse da v1.0).
+#
+# Origem: decisão 2 da revisão de literatura (2026-10-30, CLAUDE.md): repetir o T2 no male CNS com a v1.0 PRIMÁRIA
+# (Berg et al. 2026, Cell; neuPrint male-cns:v1.0), não a v0.9 — versão anterior, com tipos revistos —, "depois da réplica
+# Duan". A réplica Duan foi encerrada em 2026-11-08 (não reproduzida), o que libera este item. Pedido do autor em
+# 2026-12-20: "Assuma a replicação do T2 no male CNS v1.0. Pode começar."
+#
+# Pergunta: o positivo do T2 no male CNS v0.9 (H1a dinâmica SUSTENTADA: conectoma 32,7° < 30 nulos; R1 robusto; ver
+# config/malecns.yaml e docs/malecns_t2.md) se mantém na versão PUBLICADA do mesmo animal? É REPLICAÇÃO NA FONTE, não
+# um animal novo: não acrescenta indivíduo nem método à pergunta "método × indivíduo" (C1, A3).
+#
+# Já visto antes de escrever este arquivo: (1) TUDO da v0.9 (protocolo, extração, anatomia descritiva, T1, T2 e robustez;
+# o resultado da v0.9 é conhecido e está no config/malecns.yaml); (2) da v1.0, SÓ a listagem do diretório
+# gs://flyem-male-cns/v1.0/connectome-data/flat-connectome/ (nomes, tamanhos, gerações e MD5 dos 11 objetos). Nenhum
+# conteúdo de arquivo da v1.0 foi lido: nenhuma contagem por tipo, aresta, peso, ROI, posição ou fase.
+#
+# Regra: depois deste arquivo, só se pode olhar a ESTRUTURA dos dados da v1.0 (colunas, tipos, nomes de ROI, rótulos de
+# instância) para implementar o que está escrito aqui; nenhuma escolha pode depender de resultado (erros, benefícios)
+# do conectoma ou dos nulos. Mudanças -> `historico`. Os arquivos e resultados da v0.9 NÃO são tocados (pastas próprias).
+
+dados:
+  conjunto: "male-cns:v1.0"                 # Berg et al. 2026, Cell (artigos/Berg2026_Cell_maleCNS.pdf); FIB-SEM 8 nm
+  bucket: flyem-male-cns
+  # VARIANTE (gravada ANTES de baixar, como pede a decisão 2): minconf 0,5 (= v0.9) e "traced-only", que pareia com a
+  # exportação "traced" do hemibrain (exported-traced-adjacencies-v1.2), onde o T2 foi sustentado primeiro. DIFERENÇA
+  # DECLARADA em relação à v0.9, que usou a variante COMPLETA (com corpos não rastreados): os neurônios do circuito e das
+  # camadas de entrada são todos rastreados, então as ARESTAS do subcircuito não dependem da variante; o que muda é o
+  # DENOMINADOR da normalização (entradas totais de cada neurônio pós, contando só parceiros rastreados). Logo a
+  # comparação v0.9 × v1.0 mistura VERSÃO e VARIANTE apenas pelos denominadores (ver `sensibilidade_variante`).
+  arquivos:
+    anotacoes: {objeto: v1.0/connectome-data/flat-connectome/body-annotations-male-cns-v1.0-minconf-0.5.feather,
+                geracao: 1780494878811468, md5: UKdxh3DFciDxYLpPQxq4ng==}
+    pesos: {objeto: v1.0/connectome-data/flat-connectome/connectome-weights-male-cns-v1.0-minconf-0.5-traced-only.feather,
+            geracao: 1780494884279095, md5: ZgHUrQr6mf0D6wh5Ze8kIw==}
+    # uma linha por sinapse (pré -> pós), com posições e ROI primária do sítio pós (esquema a conferir na estrutura; se
+    # faltarem posições, usar syn-points, 13 GB, e registrar no histórico)
+    sinapses: {objeto: v1.0/connectome-data/flat-connectome/syn-partners-male-cns-v1.0-minconf-0.5-traced-only.feather,
+               geracao: 1780494912394119, md5: 9bwcXONKAbaJVkFLUw7dqA==}
+    # só para a sensibilidade descritiva dos denominadores (não entra no T1 nem no T2)
+    pesos_completa: {objeto: v1.0/connectome-data/flat-connectome/connectome-weights-male-cns-v1.0-minconf-0.5.feather,
+                     geracao: 1780494887545976, md5: 8w6dzKJc/QIb8eez2XVZng==}
+  destino_raw: data/raw_local/malecns_v1.0  # fora do git; checksums em CHECKSUMS.json (versionado)
+  exportacao: "FlyEM flat-connectome v1.0, minconf 0,5, traced-only"
+  um_por_voxel: 0.008                       # 8 nm (como v0.9 e hemibrain); conferir na estrutura
+
+# Idêntico ao config/malecns.yaml (v0.9), que é idêntico ao hemibrain.
+circuito:
+  tipos: "^(PFNd|PFNv|hDeltaB)$"
+  camadas_internas: {EPG: "^(EPG|EPGt)$", Delta7: "^Delta7$"}
+  limiar_sinapses: 5
+  sinal_por_tipo: {PFNd: 1, PFNv: 1, hDeltaB: 1, EPG: 1, EPGt: 1, Delta7: -1}
+
+fases:
+  pb: glomerulo_de_entrada
+  hdb: fb_axonio_posicoes                   # mediana dos sítios PRÉ (um por T-bar) no FB; nunca pela conectividade PFN->hΔB
+  roi_fb: "^FB"
+
+compartimentos:
+  roi_ganho: "^NO"
+
+nulos:
+  sementes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] # mesmo gerador e sementes da v0.9 (outra fiação de entrada)
+
+testes:
+  # T2 — PRINCIPAL. IDÊNTICO ao T2 da v0.9 (que é o T2 congelado do hemibrain): rodada 3 do FlyWire (PFN com dois
+  #   compartimentos; interface idealizada: velocidade ideal, bússola equalizada por neurônio, Δ7 derivado dos pesos EPG->Δ7
+  #   deste conectoma), elegibilidade pela validade MÉDIA >= 0,9, 300 candidatos, calibração 1–10, validação do desenho
+  #   101–105. ÚNICA diferença: sementes finais NOVAS 701–710 (201–610 já usadas). Portão no CONTROLE da v1.0 (mesmos
+  #   critérios). Se o portão FALHAR: parar e relatar (sem mudar nada). Se PASSAR: congela automaticamente, sem nenhuma
+  #   alteração (autorizado pelo autor no pedido de 2026-12-20), e a comparação (conectoma, controle, 30 nulos) roda UMA vez.
+  #   SUSTENTA na v1.0 se o erro final do conectoma for MENOR que o de todos os nulos em CADA família (fração de nulos com
+  #   erro <= conectoma = 0); sem candidato elegível = erro infinito. Relatar o pareado (IC 95%).
+  T2_dinamica:
+    elegibilidade: {estatistica: media, validade_min: 0.9}
+    sementes_avaliacao_final: [701, 702, 703, 704, 705, 706, 707, 708, 709, 710]
+    criterio_nulos: "menor_que_todos_em_cada_familia"
+    congelado: {data: "2026-12-20"}         # portão passou; congelamento automático pré-registrado (ver historico)
+  # T2_robustez — CONDICIONAL: só se o T2 sustentar. Mesmo código e perturbação da v0.9 (log-normal σ 0,3 por aresta, na
+  #   carga). R1 (PRINCIPAL): fiação interna, parâmetros FIXOS do conectoma no T2 da v1.0, sementes 701–710, 100×; ROBUSTO
+  #   se >= 95% abaixo do melhor nulo do T2 da v1.0 (lido do resumo do T2). R2 (relato): + interface medida. R3 não roda.
+  T2_robustez:
+    perturbacao: {sigma_log: 0.3, n: 100, semente: 20261220}
+    R1_interna_parametros_fixos: {fracao_min_abaixo_do_melhor_nulo: 0.95, melhor_nulo_graus: null}
+    relato: [R2_interna_e_interface_parametros_fixos]
+    n_recalibradas: 0
+  # T1 — SECUNDÁRIO (relato): estática idêntica, mesmo critério (menor que os 30 nulos e >= 95% das perturbações ±30%
+  #   abaixo do melhor nulo).
+  T1_estatica:
+    criterio_nulos: "menor_que_todos"
+    robustez: {sigma_log: 0.3, n: 100, semente: 20261220, fracao_min_abaixo_do_melhor_nulo: 0.95}
+
+# SENSIBILIDADES (relato; não decidem).
+sensibilidade_variante:
+  # Denominadores traced-only × completa (weights completa da v1.0, mesmo limiar 5): razão por neurônio do circuito e das
+  # camadas de entrada, resumida por tipo (mediana, mín., máx.). Não roda T1/T2 com a variante completa. Se o T2 da v1.0
+  # NÃO sustentar (caso b), o T2 com denominadores da variante completa passa a ser o próximo passo declarado, para
+  # separar versão × variante (exigirá novo registro antes de rodar).
+  pesos: pesos_completa
+anatomia_v09_v10:
+  # Descritivo: contagem por tipo; neurônios presentes nas duas versões (bodyId e instância); correlação de Spearman e
+  # razão mediana das contagens por aresta do subcircuito (arestas >= 5 em qualquer versão); fase PB por neurônio; mapa
+  # PB->FB (R, δ, σ), axônio−dendrito do hΔB, maior buraco; frações nos nódulos; simetria do LNO2.
+  comparar_com: {circuito: cx_malecns_lim5, fases: fases_malecns}
+C1_sensibilidade_v10:
+  # Decisão 2: "C1 fica CONGELADO em v0.9 e ganha uma sensibilidade: razões PB/NO recalculadas na v1.0 primária". Mesma
+  # medida do C1 (src/camada1/quatro_conectomas.py): sinapses por neurônio pós, por par de tipos (CFG C1 `pares`) e por
+  # neurópilo (mesmos regex de `neuropilos`, aplicados à ROI primária do sítio pós), mesmo mínimo; razão mediana sobre a
+  # MESMA referência FAFB v783 compilada (extrato já existente, data/raw_local/leelab_compiled/extratos/fafb_783.parquet);
+  # Q = razão do neurópilo / razão do FB. DIFERENÇAS declaradas: fonte primária (flat, ROI primária do pós, traced-only) ×
+  # compilada (Lee lab); só razões POR PAR (a "entrada total" depende da variante e fica como relato com essa ressalva).
+  # Comparar com a v0.9 compilada: PB 3,28, NO 3,06 (pares). Leitura: só descritiva; não reabre a decisão de 2026-10-25.
+  referencia: fafb_783
+
+# LEITURA declarada ANTES de baixar:
+#   (a) T2 sustenta na v1.0 -> o positivo do male CNS se mantém na versão PUBLICADA; a v0.9 deixa de ser a única base do
+#       resultado. Não muda a leitura método × indivíduo (mesmo animal).
+#   (b) T2 não sustenta -> o positivo da v0.9 depende da versão (revisão/tipos) ou da variante (denominadores); a H1a dinâmica
+#       no male CNS passa a ser relatada como "v0.9 apenas", e o próximo passo é a sensibilidade da variante (acima).
+#   (c) portão do controle falha -> teste não informativo na v1.0 (relatar o motivo; nada é mudado).
+#   Achados anatômicos e o C1 v1.0 são DESCRITIVOS, não decidem.
+
+historico:
+  - data: "2026-12-20"
+    mudanca: "Extração e descritivos (nenhum resultado do T2 calculado). MD5 dos 4 arquivos conferidos; esquema igual ao
+      da v0.9 (syn-partners traz posições: syn-points não foi necessário). ACHADO: neste subcircuito a v1.0 é IGUAL à v0.9
+      — mesmos 171 corpos (bodyId e instância), mesmas 5.550 arestas >= 5 com contagens idênticas (Spearman 1,0; razão 1,0
+      em todas), camadas LNO1/LNO2/SpsP idênticas, fases pela PB idênticas, frações nos nódulos idênticas, LNO2 4.826 ×
+      4.784 nas duas; denominadores da variante COMPLETA da v1.0 = v0.9 em 171/171. Únicas diferenças, todas da variante
+      traced-only: denominadores menores em 11/171 neurônios (razão mín. 0,9944) e sítios no FB sem parceiros não
+      rastreados (fase do hΔB pelo axônio muda no máx. 1,4°; mapa R 0,9727 × 0,9731, δ −38,5° nas duas, buraco 38,9° ×
+      39,1°). Nulos: mesmas sementes, mas arestas.csv em outra ORDEM de linhas -> realizações diferentes das da v0.9
+      (mesmo gerador). T1 (secundário): REPLICA — conectoma 7,8° (= v0.9), controle 11,4°, pesos embaralhados 19,3–38,4°,
+      religados 60,9–126,3°; robustez ±30% 100% (mediana 9,5°, máx 13,7°). C1 v1.0 (descritivo): razões por par PB 3,28,
+      NO 3,06, FB 1,20 — idênticas à v0.9 compilada (ponte reproduz o C1 gravado). Implicação declarada: o T2 na v1.0 só
+      testa sementes finais novas (701–710), nulos novos e denominadores traced-only (<= 0,6%); não é uma réplica com dados
+      diferentes. Execução do T2 suspensa até decisão do autor (decisão por ESTRUTURA dos dados, não por resultado)."
+    motivo: "registro antes do portão."
+  - data: "2026-12-20"
+    mudanca: "Decisão do autor, informado do achado acima: rodar o T2 como pré-registrado ('Pode começar a processar T2
+      então'). Nenhuma mudança de protocolo. Brutos da v1.0 apagados para liberar espaço (só CHECKSUMS.json fica; o T2 lê
+      apenas data/processed)."
+    motivo: "registro antes do portão."
+  - data: "2026-12-20"
+    mudanca: "PORTÃO do T2 no controle da v1.0: PASSOU — 95 elegíveis em 300 (v0.9: 95), mesmo candidato da v0.9;
+      validação do desenho: erro 17,9°, benefício 72,1° em 5/5 (E 101,5°), frente 12,3°, validade mínima 0,98, Spearman
+      0,43; dt/2 Δ 0,003°; 17 min (M4, 1 processo). T2 CONGELADO automaticamente, como pré-registrado, sem nenhuma
+      alteração. Comparação (conectoma, controle, 30 nulos; sementes finais 701–710) executada em seguida, uma vez, com a
+      mesma retomada e a mesma cópia de nulos com arestas idênticas da v0.9."
+    motivo: "congelamento antes da comparação; nenhum resultado do conectoma ou dos nulos calculado até aqui."
+  - data: "2026-12-20"
+    mudanca: "RESULTADO (uma execução, 2,4 h, commit ead9ec9): T2 SUSTENTA na v1.0 — conectoma 56 elegíveis, erro final
+      31,7° (v0.9 32,7°), benefício 58,3° em 10/10; controle 17,2°; pesos embaralhados 45,5–84,9°; religados 65,4–110,2°;
+      fração de nulos <= conectoma = 0 nas 3 famílias (religado_graus_ei copiado de religado_graus por arestas idênticas).
+      Pareado: IC 95% > 0 contra os 30 (menor: embaralhado semente 4, +13,8° [5,0–22,5], 8/10). ROBUSTEZ (condicional,
+      8 min): R1 100% abaixo do melhor nulo (45,49°; mínimo 0,95) → ROBUSTO, mediana 32,5° [5–95%: 30,7–34,0], máx 35,3°,
+      elegível na calibração 83%; R2 (relato) 100%, mediana 32,2°, máx 35,1°. Leitura pré-declarada (a). Nenhuma alteração
+      de protocolo."
+    motivo: "registro do resultado pré-registrado."
+
+# ---------------------------------------------------------------------------------------------------------------
+# IMPLEMENTAÇÃO: os MESMOS scripts da v0.9 (src/camada1/extrair_malecns.py, src/camada1/fase_fb_malecns.py,
+# src/camada2/hemibrain_replicacao.py), lendo este arquivo por variável de ambiente (MALECNS_CONFIG=malecns_v1;
+# REPLICACAO_CONJUNTO=malecns_v1); saídas em pastas próprias, sem sobrescrever a v0.9.
+extracao:
+  circuito_saida: cx_malecns_v1_lim5
+  pasta_fases: fases_malecns_v1
+  saida_resultados: resultados/malecns_v1
+  tipos_selecao: "^(PFNd|PFNv|hDeltaB|EPG|EPGt|Delta7)$"
+  camadas_entrada: {LNO1: "^LNO1$", LNO2: "^LNO2$", SpsP: "^SpsP$"}
+  nt_por_tipo: {PFNd: acetylcholine, PFNv: acetylcholine, hDeltaB: acetylcholine, EPG: acetylcholine,
+                EPGt: acetylcholine, Delta7: glutamate, LNO1: gaba, LNO2: glutamate, SpsP: glutamate}
+  alvos_fase_delta7: "^(EPG|EPGt|PFNd|PFNv)$"
+  pb_passo_graus: 45.0
+  pb_deslocamento_lado_direito_graus: -22.5

@@ -1,0 +1,6 @@
+rede,erro_geral_hemibrain,erro_geral_malecns,angulo_geral_hemibrain,angulo_geral_malecns,magnitude_geral_hemibrain,magnitude_geral_malecns,magnitude_frente_hemibrain,magnitude_frente_malecns,magnitude_tras_hemibrain,magnitude_tras_malecns,erro_geral_min,erro_geral_max,angulo_geral_min,angulo_geral_max,magnitude_geral_min,magnitude_geral_max,magnitude_frente_min,magnitude_frente_max,magnitude_tras_min,magnitude_tras_max
+D,21.0984,13.5579,7.39095,4.85802,0.841931,0.92083,0.987863,0.986793,0.766317,0.829178,,,,,,,,,,
+Uniforme global,143.966,148.343,20.7344,19.0557,2.12837,2.20849,0.783532,0.809128,3.12813,3.21028,,,,,,,,,,
+Uniforme por par de tipos,115.366,142.862,14.8491,19.6106,1.93065,2.16639,0.877358,0.851823,2.79425,3.09483,,,,,,,,,,
+Embaralhamentos,,,,,,,,,,,122.172,141.29,45.9558,65.7207,1.44302,1.663,0.799174,0.847311,1.55495,2.10599
+Religações,,,,,,,,,,,115.779,119.436,72.6202,77.4202,0.918428,0.943775,0.899345,0.923837,0.638765,0.760952

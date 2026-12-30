@@ -1,0 +1,87 @@
+# FILTRAGEM EQUIVALENTE ANTES DA H3 — PRÉ-REGISTRO CONGELADO (Agente C, 2026-12-25; docs/filtragem_equivalente_desenho.md).
+# Pergunta: com falhas de sensores, quanto da diferença entre a arquitetura ideal (A) e o EKF robusto vem do filtro e quanto vem da
+# soma vetorial? Desenho 2 × 2: arquitetura (A, navegação convencional) × filtro (base, robusto), nos mesmos voos.
+status: congelado                        # autorizado por Fabio em 2026-12-25, depois de o portão repetido passar
+saida: resultados/filtragem_equivalente
+
+# Sensores, missão, interface e filtros são os do protocolo anterior, lidos de lá e conferidos por sha256. Nada é redefinido aqui.
+herda:
+  config/erro_distancia.yaml: 589a4cfba1ccf9cf69d9bbecbde482d1885822f7a572212944c6f14c62a97bd9
+  src/camada2/retorno_reto.py: f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36
+  config/h3.yaml: d047b97793fb5b2d6a628492dc75c4638202ba031539a1fce27bf5144be66213
+
+conjuntos: [hemibrain, malecns]          # hemibrain v1.2 e male CNS v0.9, os da avaliação anterior
+arquiteturas:
+  A: "8 colunas ideais, 40 neurônios. Os pesos são ideais; de cada conectoma vêm só os parâmetros da interface"
+  convencional: "gira a velocidade do fluxo óptico pelo rumo e soma; não depende do conectoma"
+fracao_tonica: 0.5                       # herdada da avaliação anterior; não é recalibrada
+fracao_tonica_relato: 1.0                # sem corte em zero: mostra quanto da diferença entre arquiteturas vem do corte
+distancia_m: 2000
+
+filtros:                                 # porta = teste de inovação qui-quadrado a 99%, valores do protocolo anterior
+  base: {porta_rumo: false, velocidade_robusta: false}       # Kalman de rumo e viés; fluxo repete a última medida válida
+  robusto: {porta_rumo: true, velocidade_robusta: true}      # o mesmo Kalman com porta; Kalman da velocidade com porta e comando
+  so_rumo: {porta_rumo: true, velocidade_robusta: false}     # relato: componente do rumo
+  so_velocidade: {porta_rumo: false, velocidade_robusta: true}  # relato: componente da velocidade
+fluxo_sem_medida_inicial: velocidade_conhecida   # filtro sem Kalman de velocidade: até a 1ª medida válida usa a velocidade conhecida antes da
+                                         # falha (comando inicial, lateral zero); depois repete a última válida. O PR #76 usava a 1ª leitura inválida
+condicoes: [C0, C1, C4]                  # sensores ideais; ruído sem falhas; falhas
+relato_componentes: {condicao: C4, filtros: [so_rumo, so_velocidade]}
+relato_tonica: {condicao: C4, filtros: [base, robusto]}
+
+# Mesmo orçamento para as duas arquiteturas: um ganho cada, pela mesma regra e nos mesmos voos (C0); um ruído de processo ÚNICO do
+# filtro robusto, porque os dois modelos precisam receber o mesmo sinal. Critério: média entre arquiteturas do erro do vetor em C4,
+# com peso 1/2 para A (média dos dois conjuntos) e 1/2 para a convencional.
+calibracao:
+  condicao_ganho: C0
+  condicao_processo: C4
+  grade_processo_m_s_raiz_s: [0.1, 0.3, 1.0, 3.0]            # a mesma grade anterior
+  processo: 3.0                          # escolhido pela regra nos dois portões; na borda da grade, com curva quase plana
+
+portao:                                  # só voos de calibração, de controle e os 20 do portão anterior
+  reproducao_max: 1.0e-9                 # erro do vetor e distância final (m) iguais aos do portao_voos.csv do PR #76
+  sinais_c0_max: 1.0e-9                  # em C0 os dois filtros devolvem os sensores ideais (graus; m/s)
+  convencional_c0_max: 1.0e-6            # m/100 m
+  dt_metade_max_m_por_100m: 0.1
+  dt_metade_distancia_m: 500
+  controle_negativo_fracao_max: 0.05     # A com a leitura permutada, filtro robusto, C4: fração dentro de 5 m/100 m
+  # Exigidos também: sinais idênticos (sha256) entregues às duas arquiteturas no voo e na parada; filtro robusto reduz o erro do rumo e o
+  # da velocidade em C4, medido nos sinais; permanência ⊂ parada ⊂ entrada; folga menor ⊂ folga maior; interface convergida.
+
+decisao:
+  folga_energia: 1.3                     # bateria na falha: dá para 1,3·d até restarem 10%
+  confianca: 0.95
+  bootstrap: 10000
+  semente_bootstrap: 13199
+  F1_ganho_do_filtro: {condicao: C4, margem_m_por_100m: 1.0}
+  F2a_arquitetura_erro: {condicao: C4, margem_m_por_100m: 1.0}
+  F2b_arquitetura_entrada: {condicao: C4, margem_fracao: 0.10, margem_sensibilidade: 0.05}   # 0,05: mesmo IC e regra, só relato
+  F3_sem_perda_no_ruido: {condicao: C1, margem_m_por_100m: 0.5}
+  F4_atribuicao: {condicao: C4, fracao_min: 0.5}               # só avaliável se o limite inferior do IC do total Nr − Ab for > 0
+
+lote_voos: 200                           # só execução: 4 processos com 800 voos por lote disputam a memória e custam 4 vezes mais por voo
+
+sementes:                                # faixa 13001–14900, sem uso anterior; a parada usa semente + 100000
+  calibracao: {inicio: 13001, n: 40}
+  controle: {inicio: 13101, n: 40}
+  final: {inicio: 13201, n: 800}         # meia-largura do IC da diferença de entrada ≤ 3 pontos com o desvio visto no PR #76 (0,395)
+  custo: {inicio: 14101, n: 800}         # só medição de tempo; os erros não são gravados nem lidos
+
+historico:
+  - {data: "2026-12-25", mudanca: "plano registrado antes de simular. Já vistos: voos do PR #76 (12101-12400), inclusive A com filtro de base e
+      convencional com os dois filtros em C0 a C4. Inédito: A com filtro robusto."}
+  - {data: "2026-12-25", mudanca: "ao implementar, antes do portão: a convencional passa a usar o sinal lateral do circuito (sigma_lateral = -1). No
+      PR #76 usava +1; a reprodução daquele portão mantém +1."}
+  - {data: "2026-12-25", mudanca: "portão (commit 5ce2b82) PASSOU na primeira execução. Processo escolhido 3,0, na borda da grade, com curva quase
+      plana (3,50 a 3,47 m/100 m); grade mantida. Nenhuma regra ou margem mudou. Congelamento pendente da aprovação de Fabio."}
+  - {data: "2026-12-25", mudanca: "sensibilidade da F2b com margem de 5 pontos, autorizada por Fabio depois do portão e antes da avaliação final. Só relato:
+      a decisão continua com 10 pontos. Definida depois de ver a prévia de 40 voos de controle."}
+  - {data: "2026-12-25", mudanca: "AJUSTE 1, da revisão do Agente A após o merge do PR #81, aprovado por Fabio antes de repetir o portão: fluxo_mantido usava a
+      primeira leitura INVÁLIDA enquanto não havia válida (controles 13130 e 13132). A correção fica só neste módulo; retorno_reto.py, o protocolo e os
+      resultados do PR #76 não mudam, e a reprodução daquele portão usa a regra original."}
+  - {data: "2026-12-25", mudanca: "AJUSTE 2, mesma origem e aprovação: a parcela da F4 era avaliável com o total inteiro negativo. Agora exige limite inferior do IC de
+      95% do total estritamente positivo; senão, F4 inconclusiva. Margem de 50% mantida."}
+  - {data: "2026-12-25", mudanca: "execução em lotes de 200 voos por processo. Não muda sementes, sorteios nem contas (cada voo é independente no lote)."}
+  - {data: "2026-12-25", mudanca: "Fabio aprovou margens, processo 3,0, 800 voos e relatos, e autorizou congelar e rodar a avaliação final se o portão repetido passar."}
+  - {data: "2026-12-25", mudanca: "portão repetido (commit 50a8868) PASSOU nos 12 critérios, com processo 3,0. O ajuste 1 só alterou os voos 13130 e 13132 (até 5,3 mm
+      na menor distância) e nenhuma classificação. CONGELADO antes de usar as sementes finais 13201-14000."}

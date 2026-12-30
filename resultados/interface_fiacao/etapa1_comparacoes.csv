@@ -1,0 +1,61 @@
+condicao,comparacao,conjunto,dados,erro,erro_lo,erro_hi,permanencia,perm_lo,perm_hi
+C0,A - convencional,hemibrain,pr84,0.00467614,0.00442745,0.00492384,0,-2.71746,2.71746
+C0,A - convencional,malecns,pr84,0.00467613,0.00442743,0.00492385,0,-2.71746,2.71746
+C0,A - convencional,hemibrain,pareado,0.00467614,0.00442745,0.00492384,0,-2.71746,2.71746
+C0,A - convencional,malecns,pareado,0.00467613,0.00442743,0.00492385,0,-2.71746,2.71746
+C0,B - A,hemibrain,pr84,4.27694,4.0368,4.52282,-38,-47.0232,-27.4866
+C0,B - A,malecns,pr84,2.45652,2.24765,2.66195,0,-2.71746,2.71746
+C0,B - A,hemibrain,pareado,4.27694,4.0368,4.52282,-38,-47.0232,-27.4866
+C0,B - A,malecns,pareado,2.45652,2.24765,2.66195,0,-2.71746,2.71746
+C0,D - B,hemibrain,pr84,-1.91598,-2.13708,-1.70073,33,22.4942,42.2116
+C0,D - B,malecns,pr84,0.377712,0.0631449,0.699516,-10,-16.1826,-3.42524
+C0,D - B,hemibrain,pareado,-1.91598,-2.13708,-1.70073,33,22.4942,42.2116
+C0,D - B,malecns,pareado,0.377712,0.0631449,0.699516,-10,-16.1826,-3.42524
+C0,D - convencional,hemibrain,pr84,2.36564,2.13984,2.59817,-5,-9.89606,0.0921416
+C0,D - convencional,malecns,pr84,2.83891,2.59885,3.09192,-10,-16.1826,-3.42524
+C0,D - convencional,hemibrain,pareado,2.36564,2.13984,2.59817,-5,-9.89606,0.0921416
+C0,D - convencional,malecns,pareado,2.83891,2.59885,3.09192,-10,-16.1826,-3.42524
+C0,D corrigido - D comum,hemibrain,pr84,-10.5743,-11.527,-9.63448,95,87.5286,98.7459
+C0,D corrigido - D comum,malecns,pr84,-7.04726,-7.8248,-6.28678,90,81.4177,95.0529
+C0,D corrigido - D comum,hemibrain,pareado,-10.5743,-11.527,-9.63448,95,87.5286,98.7459
+C0,D corrigido - D comum,malecns,pareado,-7.04726,-7.8248,-6.28678,90,81.4177,95.0529
+C1,A - convencional,hemibrain,pr84,-0.0053259,-0.00884056,-0.00192786,0,-2.71746,2.71746
+C1,A - convencional,malecns,pr84,-0.0053259,-0.00884056,-0.00192786,0,-2.71746,2.71746
+C1,A - convencional,hemibrain,pareado,-0.0053259,-0.00884056,-0.00192786,0,-2.71746,2.71746
+C1,A - convencional,malecns,pareado,-0.0053259,-0.00884056,-0.00192786,0,-2.71746,2.71746
+C1,B - A,hemibrain,pr84,2.13788,1.69908,2.56954,-41,-51.8082,-28.584
+C1,B - A,malecns,pr84,1.08467,0.798808,1.37493,-21,-29.7385,-11.4379
+C1,B - A,hemibrain,pareado,2.13788,1.69908,2.56954,-41,-51.8082,-28.584
+C1,B - A,malecns,pareado,1.08467,0.798808,1.37493,-21,-29.7385,-11.4379
+C1,D - B,hemibrain,pr84,-1.2676,-1.54146,-0.992184,29,18.4922,38.3705
+C1,D - B,malecns,pr84,0.103452,-0.309113,0.532128,0,-11.5292,11.5292
+C1,D - B,hemibrain,pareado,-1.2676,-1.54146,-0.992184,29,18.4922,38.3705
+C1,D - B,malecns,pareado,0.103452,-0.309113,0.532128,0,-11.5292,11.5292
+C1,D - convencional,hemibrain,pr84,0.864948,0.579481,1.15493,-12,-20.4835,-3.04589
+C1,D - convencional,malecns,pr84,1.1828,0.814748,1.56667,-21,-30.8781,-10.2983
+C1,D - convencional,hemibrain,pareado,0.864948,0.579481,1.15493,-12,-20.4835,-3.04589
+C1,D - convencional,malecns,pareado,1.1828,0.814748,1.56667,-21,-30.8781,-10.2983
+C1,D corrigido - D comum,hemibrain,pr84,-9.60768,-10.6669,-8.52672,77,66.3004,84.68
+C1,D corrigido - D comum,malecns,pr84,-5.97814,-6.86256,-5.09278,68,56.7439,76.5894
+C1,D corrigido - D comum,hemibrain,pareado,-9.60768,-10.6669,-8.52672,77,66.3004,84.68
+C1,D corrigido - D comum,malecns,pareado,-5.97814,-6.86256,-5.09278,68,56.7439,76.5894
+C4,A - convencional,hemibrain,pr84,-0.00526097,-0.0103621,0.00011376,-1,-4.30314,2.34236
+C4,A - convencional,malecns,pr84,-0.00526097,-0.0103621,0.00011376,-1,-4.30314,2.34236
+C4,A - convencional,hemibrain,pareado,-0.00383029,-0.00908206,0.00127419,-1,-4.30314,2.34236
+C4,A - convencional,malecns,pareado,-0.00383029,-0.00908206,0.00127419,-1,-4.30314,2.34236
+C4,B - A,hemibrain,pr84,2.0749,1.60375,2.53281,-40,-49.7952,-28.6361
+C4,B - A,malecns,pr84,0.96777,0.65372,1.27625,-17,-25.7135,-7.6198
+C4,B - A,hemibrain,pareado,2.23043,1.79753,2.65969,-40,-49.7952,-28.6361
+C4,B - A,malecns,pareado,0.986995,0.688328,1.28795,-17,-25.7135,-7.6198
+C4,D - B,hemibrain,pr84,-1.15578,-1.42537,-0.887005,23,13.1721,31.926
+C4,D - B,malecns,pr84,0.0812618,-0.296795,0.463854,0,-9.79794,9.79794
+C4,D - B,hemibrain,pareado,-1.22421,-1.47788,-0.968267,23,13.1721,31.926
+C4,D - B,malecns,pareado,0.198154,-0.174784,0.581197,0,-9.79794,9.79794
+C4,D - convencional,hemibrain,pr84,0.913857,0.576386,1.24749,-18,-26.4156,-8.87856
+C4,D - convencional,malecns,pr84,1.04377,0.655386,1.44273,-18,-27.599,-7.69516
+C4,D - convencional,hemibrain,pareado,1.00239,0.672209,1.33257,-18,-26.4156,-8.87856
+C4,D - convencional,malecns,pareado,1.18132,0.789999,1.57681,-18,-27.599,-7.69516
+C4,D corrigido - D comum,hemibrain,pr84,-8.75457,-9.92355,-7.56095,54,41.5066,64.3758
+C4,D corrigido - D comum,malecns,pr84,-6.1521,-7.13391,-5.18468,57,45.1584,66.6063
+C4,D corrigido - D comum,hemibrain,pareado,-8.71998,-9.91088,-7.50642,54,41.5066,64.3758
+C4,D corrigido - D comum,malecns,pareado,-6.10593,-7.08034,-5.16189,57,45.1584,66.6063

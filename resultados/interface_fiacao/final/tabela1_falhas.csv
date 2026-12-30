@@ -1,0 +1,9 @@
+conjunto,familia,fiacoes,sem_calibracao,usou_bisseccao,abaixo_da_folga,saturadas,biestaveis,com_hdb_calado
+hemibrain,embaralhado_blocos,200,0,119,0,0,0,0
+hemibrain,pesos_embaralhados,200,0,183,25,0,0,0
+hemibrain,religado_blocos,200,0,0,0,0,0,0
+hemibrain,religado_graus,200,0,165,1,0,0,0
+malecns,embaralhado_blocos,200,0,35,0,0,0,0
+malecns,pesos_embaralhados,200,0,196,64,27,0,0
+malecns,religado_blocos,200,0,83,0,0,0,0
+malecns,religado_graus,200,0,172,24,5,9,0

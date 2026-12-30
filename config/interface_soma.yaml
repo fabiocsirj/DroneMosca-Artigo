@@ -1,0 +1,82 @@
+# INTERFACE DA SOMA VETORIAL — plano da investigação (Agente C, 2026-12-25; docs/interface_soma_desenho.md).
+# Pergunta: quanto da diferença entre A, B e D vem da interface de entrada e leitura, e quanto fica com a arquitetura e a fiação medida?
+# Etapas 1 e 2 são EXPLORATÓRIAS. A avaliação final prospectiva fica bloqueada até Fabio aprovar o novo protocolo.
+status: rascunho
+saida: resultados/interface_soma
+herda:                                   # protocolos congelados: lidos, conferidos e nunca alterados
+  config/erro_distancia.yaml: 589a4cfba1ccf9cf69d9bbecbde482d1885822f7a572212944c6f14c62a97bd9
+  src/camada2/retorno_reto.py: f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36
+  config/filtragem_equivalente.yaml: 7fb219077e074492e8bc581260b2826746f5fa3a4dd0898e1e976b77090200de
+  src/camada2/filtragem_equivalente.py: f25e26dcf6b45f6a583189da1704dbb9b43f60c3a6d94cadc4be0eca2675030c
+conjuntos: [hemibrain, malecns]          # hemibrain v1.2 e male CNS v0.9, os dos PRs #76 e #83
+niveis: [A, B, D]
+distancia_m: 2000
+filtro: robusto                          # PR #83, com o ruído de processo congelado lá (3,0)
+
+etapa1:                                  # regime estacionário resolvido por ponto fixo, conferido contra a simulação dinâmica
+  passo_rumo_graus: 5
+  fracoes_tonica: [0.0, 0.25, 0.5, 0.75, 1.0]
+  alvos_tonica: [todos, pfn]             # todos = regra anterior (PFN e hΔB); pfn = só onde a tônica evita o corte em zero
+  rapidez_rel: [0.0, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0]           # fração de 15 m/s; cruzeiro = 0,8
+  theta_graus: [0, 45, 90, 135, 180, 225, 270, 315]          # 0 = frente; 90 = lateral; 180 = para trás
+  colunas_A: [8, 16, 32]                 # se o erro de A com corte for recobrimento (aliasing) das colunas, some com mais colunas
+  ponto_fixo: {tolerancia: 1.0e-12, iteracoes: 20000, amortecimento: 0.5}
+  ponto_operacao: {tolerancia: 1.0e-3, iteracoes: 60}          # regra anterior, resolvida no regime
+  conferencia_simulacao_max: 1.0e-3      # diferença relativa máxima, ponto fixo × simulação de 12 s
+  histerese: {cruzeiro_s: 10, parado_s: 60}
+
+etapa2:                                  # registrada depois da etapa 1 e ANTES de calibrar
+  estrategias:
+    comum: {ponto: anterior, fracao: 0.5, alvo: todos, leitura: um_ganho}      # interface dos PRs #76 e #83, com a função original
+    por_modelo: {ponto: selecionado, leitura: um_ganho}                        # 1 parâmetro contínuo + 2 escolhas (fração, alvo)
+    por_modelo_leitura: {ponto: selecionado, leitura: calibrada}               # 12 parâmetros contínuos + 2 escolhas
+  grade: {fracao: [0.0, 0.25, 0.5, 0.75, 1.0], alvo: [todos, pfn]}             # igual para A, B e D
+  # Dados: cada semente dá 1 amostra de cruzeiro frontal e 4 de manobra (rumo, direção no corpo e rapidez de 0 a 12 m/s sorteados; uma delas
+  # parada), em regime e com sensores ideais. Metade das sementes ajusta a leitura; a outra metade seleciona fração e alvo.
+  manobras_por_semente: 4
+  # Custo J, em metros: 166,7 s × erro médio de velocidade em cruzeiro (= erro do vetor em 2 km) + 60 s × erro médio de velocidade em manobra
+  # (= deslocamento em 60 s). O ajuste por mínimos quadrados usa os mesmos tempos como pesos.
+  tempo_cruzeiro_s: 166.6667
+  tempo_manobra_s: 60.0
+  empate_m: 1.0                          # empate: J até 1 m do menor -> fração mais perto de 0,5; depois alvo = todos (menor mudança)
+  controles_negativos_erro_min: 50.0     # leitura calibrada com os hΔB permutados ou com a bússola parada: erro em cruzeiro (m/100 m) acima disto
+  permutacoes: 20                        # do controle com hΔB permutados (eram 1 no registro inicial)
+  desenvolvimento: {condicoes: [C0, C1, C4], voos: 100}
+
+# ETAPA 3 — RASCUNHO da avaliação prospectiva. BLOQUEADA até a aprovação de Fabio. Perguntas e margens escritas antes de ler o desenvolvimento.
+etapa3:
+  estrategias: [comum, por_modelo_leitura]                       # `por_modelo` saiu: no desenvolvimento repetiu outra célula em A e B e não corrigiu D
+  condicoes_decisao: [C1, C4]            # uma decisão por condição, nunca somadas
+  estrategia_principal: por_modelo_leitura       # a mesma para A, B e D; `comum` é a referência
+  calibracao_sha256: d1e3c0cb629869c331b66cab0a3fbbf92e5a5ab96f6955c09b45493bd29e39aa   # interfaces já escolhidas; não são recalibradas
+  folga_energia: 1.3
+  margens: {erro: 1.0, entrada: 0.05, permanencia: 0.05}         # m/100 m; frações de voos
+  parcela_min: 0.5                       # G5: parcela da diferença D comum − convencional que some com a correção
+  # Conjunção nos dois conectomas; IC de 95% pareados (bootstrap no erro, Bonett–Price nas taxas), com as funções e a semente do PR #83.
+  # G1 A − convencional · G2 B − A · G3 D − B: não inferior se o IC inteiro fica dentro da margem; inferior se fica todo além dela.
+  # G4 D corrigido − D comum: recupera se o IC do erro fica todo abaixo de −1. G5: só avaliável com total estritamente positivo.
+  voos: {C0: 200, C1: 800, C4: 800}      # C0: controle ideal, só relato, com as 200 primeiras sementes
+  lote_voos: 100
+
+missao_continua:                         # engenharia declarada, igual para todas as arquiteturas; não foi ajustada a resultado
+  aceleracao_m_s2: 2.0                   # desaceleração de 12 m/s a zero em 36 m
+  ganho_posicao_por_s: 0.5               # correção de posição pela própria estimativa, com o rumo travado a 36 m da casa estimada
+
+sementes:                                # faixa 15001–16300, sem uso anterior
+  calibracao: {inicio: 15001, n: 80}     # metade ajusta a leitura, metade seleciona a interface
+  controle: {inicio: 15101, n: 100}
+  custo: {inicio: 15201, n: 200}         # só tempo; erros descartados sem leitura
+  final: {inicio: 15501, n: 800}         # BLOQUEADAS
+
+historico:
+  - {data: "2026-12-25", mudanca: "plano da etapa 1 registrado antes de simular. A grade, a função de custo e o desempate da etapa 2 entram em
+      emenda própria, depois da etapa 1 e antes de calibrar. Já vistos: PRs #69, #76, #81 e #83, inclusive tônica 0 a 1 em A e B, D com
+      0,5 e 1, e a leitura residual em repouso."}
+  - {data: "2026-12-25", mudanca: "a primeira execução da etapa 1 foi interrompida por mim, sem gravar nem ler resultados: o ponto de operação por
+      simulações de 3 s era lento demais. Passa a ser resolvido no regime, com a mesma regra. A interface comum da etapa 2 usa a função original."}
+  - {data: "2026-12-25", mudanca: "etapa 2 registrada depois de ver a etapa 1 e antes de calibrar: três estratégias, grade, custo J e desempate."}
+  - {data: "2026-12-25", mudanca: "calibração executada. O controle com hΔB permutados NÃO reprovou em A e B (1,9 a 4,8 m/100 m; limiar 50): permutar a
+      leitura equivale a permutar as linhas da fiação, e a leitura recalibrada desfaz isso. Limiar mantido, falha relatada e 20 permutações no lugar de 1
+      para medir o efeito. O controle com a bússola parada reprovou (98,5). Nenhuma escolha de interface mudou."}
+  - {data: "2026-12-25", mudanca: "desenvolvimento executado (100 voos de controle em C0, C1 e C4). As margens e perguntas da etapa 3 já estavam no commit be5a7cb,
+      antes da leitura. Depois dela só mudaram o número de voos em C0 (200) e a retirada da estratégia por_modelo da avaliação final."}

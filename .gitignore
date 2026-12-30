@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+# Esqueletos e malhas do Hemibrain (44 MB): baixados por scripts/baixar_morfologia_hemibrain.py
+data/raw_local/hemibrain_v1.2/morfologia/

@@ -1,0 +1,15 @@
+{
+ "metricas": {
+  "fiacoes_leituras_conferidas": 258,
+  "maior_diferenca": 3.410605131648481e-13,
+  "ok": true
+ },
+ "decisoes_regime": {
+  "divergencias": [],
+  "ok": true
+ },
+ "decisoes_missoes": {
+  "divergencias": [],
+  "ok": true
+ }
+}

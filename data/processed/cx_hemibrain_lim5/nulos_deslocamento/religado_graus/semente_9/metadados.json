@@ -1,0 +1,49 @@
+{
+  "gerado_em": "2026-10-14T11:47:12.643947+00:00",
+  "modelo": "religado_graus",
+  "semente": 9,
+  "gerador": "numpy.random.default_rng",
+  "numpy": "2.5.4",
+  "limiar_sinapses": 5,
+  "n_arestas": 1343,
+  "tentativas": 13430,
+  "trocas_aceitas": 6143,
+  "taxa_aceitacao": 0.45740878629932985,
+  "fracao_arestas_originais_mantidas": 0.31794489947877885,
+  "autoconexoes_origem": 0,
+  "autoconexoes_nulo": 0,
+  "config": {
+    "modelos": [
+      "pesos_embaralhados",
+      "religado_graus",
+      "religado_graus_ei"
+    ],
+    "sementes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "trocas_por_aresta": 10,
+    "subcircuitos": {
+      "anel": "^(EPG|PEG|PEN|Delta7)",
+      "deslocamento": "^(PFNd|PFNv|hDeltaB)$"
+    }
+  },
+  "entradas": {
+    "arestas.csv": "45299d4038003c73f69256c7f406f763a3fb9ce2ade0ec181603d2b3362d22c4",
+    "neuronios.csv": "208529ec43dba686de500d4e031472907376a58289b622cc25f968bd321e24f0",
+    "origem_gerada_em": "2026-10-14T11:46:42.936913+00:00",
+    "subcircuito": {
+      "nome": "deslocamento",
+      "padrao_tipos": "^(PFNd|PFNv|hDeltaB)$",
+      "n_neuronios": 79
+    }
+  }
+}

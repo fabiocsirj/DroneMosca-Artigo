@@ -1,0 +1,27 @@
+# Erro de distância antes da H3 — DIAGNÓSTICO EXPLORATÓRIO (Agente C, 2026-12-24). Nada aqui decide hipótese nem altera config/h2.yaml.
+# Pergunta: de onde vem o erro de MAGNITUDE do vetor de retorno limpo da H2, e quanto cada decodificador simples recupera?
+# As sementes de avaliação final da H2 (9041–9060) NÃO são usadas: a conferência com o Mac é feita nos números gravados que usaram
+# as sementes de calibração (ganho.json, 9001–9010) e do portão (B e A, 9021–9025).
+status: exploratorio
+saida: resultados/erro_distancia/diagnostico
+conjuntos: [hemibrain, malecns]          # FlyWire fora: o D limpo de lá não funciona como soma vetorial (80,0 m/100 m)
+niveis: [D, B, A]
+pontos_operacao: [t2, linear, senoidal]
+sementes:
+  ajuste: [9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010]     # as MESMAS do ganho da H2 (h2.yaml: calibração)
+  portao_h2: [9021, 9022, 9023, 9024, 9025]                                # só para conferir B e A contra portao.json
+  diagnostico: [12001, 12002, 12003, 12004, 12005, 12006, 12007, 12008, 12009, 12010,
+                12011, 12012, 12013, 12014, 12015, 12016, 12017, 12018, 12019, 12020]   # NOVAS (faixa 12xxx sem uso anterior)
+# Ponto de operação LINEAR (engenharia, 0 parâmetros ajustados a erro): base = ganho = 1 e g_no = 1/w fazem o canal de velocidade valer
+# exatamente max(0, v·u) para |v| <= 1; a direção (g_bussola, tônica) e g_exc são escalados por um fator para a taxa máxima ficar em
+# `folga` nos voos retos abaixo (sem saturar). Não olha erro de fase nem de distância.
+# `senoidal` = linear + tônica suficiente para a entrada de direção dos PFN nunca ser cortada em zero (perfil inteiro, sem harmônicos altos).
+linear: {folga: 0.8, tolerancia: 0.02, escala_sonda: 0.001, iteracoes: 8, passo_rumo_graus: 15, duracao_s: 3.0, theta_graus: [0, 45, 90, 135, 180, 225, 270, 315]}
+correcao_por_rumo: {harmonicos: 2}       # viés de direção δ(φ) = Σ a_k cos kφ + b_k sen kφ, φ = fase do hΔB (4 parâmetros)
+limite_m_por_100m: 5.0                   # orçamento da missão (R = 100 m em 2 km; config/h3.yaml)
+# Conta do orçamento (analítica): distâncias, R e rapidez vêm de config/h3.yaml → decisoes_autor. Ruído do Bee-Nav (Ou et al. 2026,
+# Métodos): var da direção = t·σ_ψ² (0,63°), var da distância = d·σ_d² (0,10 m).
+orcamento: {beenav_sigma_psi_graus: 0.63, beenav_sigma_d_m: 0.10, probabilidade: 0.95}
+# Voo reto em regime (perfil de missão): direção atual fixa, deslocamento frontal, rapidez fixa; mede o viés por rumo.
+voo_reto: {passo_rumo_graus: 10, rapidez: [0.5, 1.0], theta_graus: [0, 90, 180, 270], duracao_s: 5.0, janela_s: 1.0}
+faixas: {rapidez: [0.4, 0.55, 0.7, 0.85, 1.0], theta_graus: 45, limiar_saturacao: 0.99}

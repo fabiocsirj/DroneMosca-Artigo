@@ -1,0 +1,3 @@
+root_id,tipo,cell_type,hemibrain_type,instancia,side,top_nt,fonte_nt,sinapses_entrada_total
+10537,LNO2,LNO2,LNO2,LNO2_R,right,glutamate,tipo_flywire,8961
+11497,LNO2,LNO2,LNO2,LNO2_L,left,glutamate,tipo_flywire,8957

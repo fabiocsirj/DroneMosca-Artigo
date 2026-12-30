@@ -1,0 +1,125 @@
+# Etapa 2 da camada 2: o anel da bússola (persistência e rotação do pico de direção).
+# Toda execução grava uma cópia desta configuração junto com os resultados.
+
+# Circuito: pasta em data/processed (conectoma) — os nulos do anel entram na sub-etapa 2.5.
+circuito: cx_v783_lim5
+# Subcircuito simulado (subgrafo induzido: só arestas entre estes tipos).
+tipos: "^(EPG|PEG|PEN|Delta7)"
+# Neurônios usados para LER o pico (vetor populacional com a fase anatômica): decodificador de
+# ENGENHARIA declarado. EPG = onde o pico de direção foi medido na mosca.
+leitura: "^(EPG|EPGt)$"
+# Camadas de entrada (pesos medidos, atividade dada pelo protocolo; fixas nos nulos).
+camadas_entrada: [ER]
+
+# Parâmetros LIVRES (contados para a H4). Valores do primeiro teste; a sub-etapa 2.5 calibra
+# todos os modelos com o mesmo orçamento de busca.
+parametros:
+  g_exc: 0.01             # ganho por sinapse excitatória
+  g_inh: 0.01             # ganho por sinapse inibitória (multiplica o sinal negativo)
+  entrada_tonica: 0.0     # entrada constante em todos os neurônios
+  ganho_pen: 1.0          # entrada nos PEN por unidade de "omega" (rotação)
+  fundo_er: 0.0           # fundo EFETIVO dos ER = g_inh x atividade dos ER (todos iguais e
+                          # constantes); atividade derivada = fundo_er / g_inh, deve ficar <= taxa_max
+
+# Pista visual: entrada gaussiana circular nos EPG em torno do ângulo da pista.
+pista:
+  tipos: "^(EPG|EPGt)$"
+  amplitude: 1.0
+  largura_graus: 45.0     # desvio-padrão circular da gaussiana
+  duracao_s: 1.0
+  # Controle de ENGENHARIA: mesma entrada total em qualquer ângulo (ver protocolos.vetor_pista).
+  soma_constante: true
+
+# Validação da leitura e da pista sem dinâmica (picos sintéticos em todo o círculo).
+validacao_leitura:
+  larguras_graus: [30, 45, 90]
+  passo_graus: 1.0
+
+# P1 — persistência: pista por duracao_s, depois escuro.
+persistencia:
+  # Conjuntos DISJUNTOS: a calibração (2.5) só vê os primeiros; a avaliação usa os reservados.
+  angulos_calibracao_graus: [0, 90, 180, 270]
+  angulos_avaliacao_graus: [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5]
+  antes_s: 0.2
+  escuro_s: 10.0
+  amplitude_min_pico: 0.1      # força mínima do pico (amplitude A da senoide ajustada) para "formou"
+  erro_max_graus: 30.0         # erro máximo entre pico e pista (fim da pista: "formou"; fim do escuro: "manteve")
+  fracao_ativos_max: 0.5       # "manteve" exige que no máx. esta fração dos EPG esteja acima de metade do máximo (pico, não platô)
+  fracao_decaimento: 0.5       # decaimento = tempo até a força cair a esta fração do valor inicial
+  # Período após a pista em que o pico pode se formar/assentar (~5 constantes de decaimento da
+  # sinapse rápida, 5 x 0,216 s). Depois dele, "manteve" exige pico VÁLIDO em TODOS os instantes
+  # até o fim do escuro e desvio angular máximo <= erro_max_graus; a deriva é medida nessa janela.
+  formacao_s: 1.1
+
+# P2 — rotação: com o pico formado, entrada assimétrica nos PEN por lado da PB:
+#   I_PEN(PB esq.) = ganho_pen * omega ;  I_PEN(PB dir.) = -ganho_pen * omega   (engenharia
+#   declarada até existir a camada de entrada; na mosca a velocidade angular chega pelos nódulos).
+rotacao:
+  tipos_pen: "^PEN"
+  omegas_calibracao: [-1.0, -0.5, 0.0, 0.5, 1.0]
+  omegas_avaliacao: [-0.75, -0.25, 0.0, 0.25, 0.75]     # 0 nos dois: teste de deriva sem entrada
+  angulo_inicial_calibracao_graus: 0
+  angulo_inicial_avaliacao_graus: 202.5
+  assentar_s: 1.0              # escuro depois da pista, antes de girar
+  duracao_s: 4.0
+  descartar_s: 0.5             # transiente descartado ao medir a velocidade
+  # Tentativa em que o pico deixa de ser válido (força < mínimo ou platô) na janela = falha de
+  # manutenção: velocidade NaN, fora do ajuste do ganho.
+  # RESPOSTA VÁLIDA (exigida para o termo de rotação do escore):
+  #   sentido: excitar os PEN da PB ESQUERDA gira o pico para ângulos NEGATIVOS — convenção dada pela
+  #   ANATOMIA (2.1: PEN da PB esquerda projetam na EB −47° da fase da PB), não por resultado.
+  sentido_esperado: negativo
+  velocidade_min_graus_por_s: 5.0       # |ganho| x max|omega| do conjunto (resposta mensurável; leniente)
+  deriva_max_omega0_graus_por_s: 2.0    # com omega = 0 o pico não deve deslizar mais que isso
+  # omega é entrada abstrata: não se exige ganho unitário; a escala (ganho_pen) é calibrada na
+  # calibração e fica FIXA na avaliação.
+
+# Calibração da sub-etapa 2.5: MESMO orçamento e MESMA semente para todos os modelos (conectoma,
+# cada nulo, controle positivo). Amostragem aleatória do espaço abaixo (log-uniforme, exceto onde
+# indicado). Parâmetros de camadas de entrada inexistentes num modelo são ignorados.
+calibracao:
+  orcamento: 200
+  semente: 20261011
+  # Estratos com a MESMA divisão para todos os modelos: fração do orçamento com ER DESLIGADOS
+  # (fundo_er = 0 exato — a condição mais promissora da exploração, que uma amostragem contínua
+  # quase nunca sortearia) e o resto com ER ativos.
+  fracao_er_desligado: 0.5
+  # A lista de candidatos é gerada UMA vez pela semente e é IDÊNTICA para conectoma, nulos e
+  # controle positivo (parâmetros de camadas inexistentes no modelo são ignorados).
+  espaco:
+    g_exc: {min: 1.0, max: 1000.0, escala: log}
+    g_inh: {min: 1.0, max: 30000.0, escala: log}
+    entrada_tonica: {min: -2.0, max: 2.0, escala: linear}
+    # fundo EFETIVO amostrado INDEPENDENTE de g_inh (inclui fundos pequenos); candidatos com
+    # atividade derivada fundo_er/g_inh > taxa_max são reamostrados.
+    fundo_er: {min: 0.01, max: 100.0, escala: log}
+    ganho_pen: {min: 0.1, max: 10.0, escala: log}
+  # Objetivo LEXICOGRÁFICO, só no conjunto de calibração:
+  #   1) fração de ângulos com pico MANTIDO (P1, com continuidade)
+  #   2) se a rotação tem RESPOSTA VÁLIDA: fração de omegas com pico mantido x max(R², 0); senão 0
+  #      (P2; só calculado se 1) > 0)
+  #   3) menor deriva mediana absoluta na janela de persistência (P1)
+  objetivo: [p1_fracao_manteve, p2_valida_manteve_x_r2, p1_menor_deriva]
+
+# CONGELAMENTO. Critérios (persistencia, rotacao), conjuntos de calibração/avaliação, pista,
+# leitura, objetivo e orçamento ficam fixos a partir desta data. Foram escolhidos durante a
+# exploração (conectoma e controle positivo, 2026-10-11) e fixados ANTES da 2.5. Qualquer mudança
+# posterior exige nova entrada em "historico" com data e justificativa.
+congelado:
+  data: "2026-10-11"
+  historico:
+    - data: "2026-10-11"
+      mudanca: "P1 'manteve' deixa de exigir 'formou' (força no fim da pista >= amplitude_min_pico)"
+      motivo: "no teste de fumaça do congelamento, o controle positivo passou por um triz (força 0,105
+        no fim da pista vs limiar 0,1) e depois amplificou o pico até ~0,4: o critério reprovaria redes
+        que formam o pico depois da pista. Mudança feita ANTES da 2.5; 'formou' segue como diagnóstico."
+    - data: "2026-10-11"
+      mudanca: "Ajustes de uma revisão externa, todos ANTES da 2.5: (1) busca estratificada com 50% de
+        candidatos com ER desligados e fundo_er amostrado independente de g_inh (antes: atividade
+        uniforme x g_inh, que nunca dava zero e acoplava fundo a g_inh); (2) escore de rotação só conta
+        com resposta VÁLIDA: sentido anatômico, |ganho|·max|ω| >= 5 °/s e deriva em ω=0 <= 2 °/s (antes
+        ganhos −15,4, ~0 e +15,4 empatavam); (3) P1 'manteve' exige pico válido CONTÍNUO após 1,1 s de
+        formação e desvio máximo <= 30° na janela (antes só o último instante); deriva medida na mesma
+        janela; registra duração contínua e perdas do pico; P2 também exige pico localizado."
+      motivo: "o escore e a busca congelados anteriormente podiam premiar rotação parada/invertida,
+        não testavam ER desligados e aceitavam pico que some e reaparece."

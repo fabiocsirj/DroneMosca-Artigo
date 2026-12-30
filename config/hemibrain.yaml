@@ -1,0 +1,150 @@
+# REPLICAÇÃO DA ETAPA 3 NO HEMIBRAIN — PROTOCOLO PRÉ-REGISTRADO (escrito em 2026-10-14, ANTES de baixar ou abrir
+# qualquer dado do hemibrain). Objetivo: separar "fiação da espécie" de "fiação desta mosca" (pendência do CLAUDE.md)
+# e testar PROSPECTIVAMENTE, num conectoma nunca visto, o que as 3 rodadas no FlyWire deixaram em aberto.
+# Regra: depois deste arquivo, só se pode olhar a ESTRUTURA dos dados (nomes de colunas, tipos, regiões) para
+# implementar o que está escrito aqui; nenhuma escolha pode depender de resultado (erros, benefícios) do conectoma.
+# Qualquer mudança exige entrada em `historico` com data e motivo, e é relatada como desvio.
+
+dados:
+  conjunto: "hemibrain:v1.2.1"            # Scheffer et al. 2020; neuPrint (neuprint.janelia.org)
+  # Exportação compacta pública (sem token): neurônios, conexões totais e por região (ROI).
+  exportacao_compacta: "https://storage.googleapis.com/hemibrain/v1.2/exported-traced-adjacencies-v1.2.tar.gz"
+  # Posições de sinapses (fase do hΔB pelo axônio, como no FlyWire): neuPrint com token do autor, lido de variável de
+  # ambiente (NEUPRINT_APPLICATION_CREDENTIALS) — NUNCA gravado no repositório.
+  destino_raw: data/raw/hemibrain_v1.2      # fora do git; checksums em data/raw/CHECKSUMS.json
+
+# Mesma definição de circuito da etapa 3 no FlyWire (config/etapa3.yaml), com os nomes de tipo do hemibrain.
+circuito:
+  tipos: "^(PFNd|PFNv|hDeltaB)$"
+  camadas_internas: {EPG: "^(EPG|EPGt)$", Delta7: "^Delta7$"}
+  limiar_sinapses: 5                        # igual ao lim5 do FlyWire (soma sobre todas as regiões)
+  # O hemibrain não tem previsão de neurotransmissor: sinal POR TIPO, o mesmo medido/adotado no FlyWire
+  # (PFN, hΔB, EPG: ACh, +1; Delta7: glutamato, −1). Normalização: fração das entradas totais do neurônio pós
+  # (todas as conexões ≥ limiar, dentro do volume do hemibrain — limitação: neurônios cortados pelo volume).
+  sinal_por_tipo: {PFNd: 1, PFNv: 1, hDeltaB: 1, EPG: 1, EPGt: 1, Delta7: -1}
+
+fases:
+  # PFN, EPG: glomérulo da PB com mais sinapses de ENTRADA (conexões por ROI "PB(L1)".."PB(R9)"), com a indexação
+  # angular padrão do glomérulo (Wolff et al. 2015; Lyu et al. 2022 ED Fig. 5, indexação EPG: 8 glomérulos por lado,
+  # 45° entre vizinhos). Lado da PB = lado do glomérulo. Delta7: média circular das fases dos alvos (como no FlyWire).
+  pb: glomerulo_de_entrada
+  # hΔB: pelo AXÔNIO no FB, com o mesmo método de src/camada1/fase_fb.py (mediana dos sítios PRÉ no FB no eixo lateral
+  # + mapa ajustado nos sítios pré dos PFNd/PFNv). Exige posições de sinapses (neuPrint). NÃO se usa conectividade
+  # PFN->hΔB para definir a fase de leitura (seria circular: a leitura dependeria dos pesos testados).
+  hdb: fb_axonio_posicoes
+
+# Compartimentos (modelo da rodada 3): fração de sinapses nos NÓDULOS por par de tipos, das conexões por ROI
+# ("NO..." -> ganho; demais -> direção). Mesma regra do FlyWire, medida no hemibrain.
+compartimentos:
+  roi_ganho: "^NO"
+
+nulos:
+  # Mesmo procedimento de src/camada1/modelos_nulos.py (subcircuito deslocamento; 3 famílias × 10 sementes).
+  sementes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+testes:
+  # T1 — REPLICAÇÃO PRINCIPAL: análise estática (config/etapa3.yaml -> analise_estatica), idêntica, SEM parâmetros livres.
+  #   Replica se: (a) o conectoma tem erro nos discriminantes MENOR que os 30 nulos; e (b) com pesos perturbados ±30%
+  #   (log-normal σ 0,3, 100×, semente 20261014), >= 95% das perturbações seguem abaixo do melhor nulo.
+  T1_estatica:
+    criterio_nulos: "menor_que_todos"
+    robustez: {sigma_log: 0.3, n: 100, semente: 20261014, fracao_min_abaixo_do_melhor_nulo: 0.95}
+  # T2 — DINÂMICA PROSPECTIVA: modelo da rodada 3 (PFN com dois compartimentos; interface idealizada; Δ7 derivado dos
+  #   pesos EPG->Δ7 do hemibrain), protocolo IDÊNTICO ao congelado da rodada 3 (config/etapa3.yaml -> dinamico), com UMA
+  #   mudança decidida AQUI, antes de ver o hemibrain: ELEGIBILIDADE por validade MÉDIA nas trajetórias de calibração
+  #   >= 0,9 (antes: MÍNIMA em todas). Motivo (FlyWire, 3 rodadas): o pior caso excluía regimes úteis de disponibilidade
+  #   irregular e a seleção caía em regimes insensíveis. Portão no CONTROLE do hemibrain (mesmos critérios) antes de
+  #   congelar; avaliação final em sementes NOVAS.
+  #   Sustenta a H1a dinâmica se o erro final do conectoma for MENOR que o de todos os nulos em CADA família (fração de
+  #   nulos com erro <= conectoma = 0); relatar também as diferenças pareadas por trajetória com IC 95%.
+  T2_dinamica:
+    elegibilidade: {estatistica: media, validade_min: 0.9}
+    sementes_avaliacao_final: [501, 502, 503, 504, 505, 506, 507, 508, 509, 510]
+    criterio_nulos: "menor_que_todos_em_cada_familia"
+    congelado: {data: "2026-10-14"}         # aval do autor após o portão do controle (ver historico)
+  # T2_robustez — PRÉ-REGISTRADO em 2026-10-21, ANTES de qualquer simulação com pesos perturbados (o único resultado já
+  #   conhecido é o do T2). Pergunta (Schlegel et al. 2024): a vantagem dinâmica do conectoma sobrevive a pesos
+  #   perturbados no nível do ruído técnico (±30%)? Mesma perturbação do T1: cada aresta × log-normal(0; σ = 0,3), sobre
+  #   os pesos normalizados logo após a carga (denominadores fixos), ANTES de equalização da bússola, velocidade ideal e
+  #   repartição em compartimentos — as duas partes (ganho e direção) de uma aresta levam o MESMO fator. Fatores da
+  #   perturbação k gerados por default_rng([semente, k]). Controle e nulos NÃO são perturbados.
+  T2_robustez:
+    perturbacao: {sigma_log: 0.3, n: 100, semente: 20261021}
+    # R1 (PRINCIPAL): perturba só a fiação INTERNA (PFN<->PFN, PFN->hΔB, hΔB->PFN, hΔB->hΔB: o que difere entre
+    #   conectoma e nulos). Parâmetros FIXOS = os selecionados para o conectoma no T2 (sem recalibrar; conservador para o
+    #   conectoma, pois cada nulo teve calibração própria). Avaliação nas sementes finais 501–510 do T2.
+    #   SUSTENTA (robusto) se >= 95% das perturbações têm erro final < melhor nulo do T2 (29,07°,
+    #   pesos_embaralhados/semente_10). Relatar mediana, 5–95% e máximo; e a fração abaixo do 2º critério informativo
+    #   "erro <= 30°" (limite do portão) só como relato.
+    R1_interna_parametros_fixos: {fracao_min_abaixo_do_melhor_nulo: 0.95, melhor_nulo_graus: 29.06970297235056}
+    # R2 (relato): R1 + pesos medidos da INTERFACE (EPG->PFN e Δ7->PFN antes da equalização por neurônio; EPG->Δ7 do Δ7
+    #   derivado, com a escala recalculada), com os mesmos fatores internos da perturbação k.
+    # Em R1 e R2 (relato): o candidato fixo continuaria ELEGÍVEL nas trajetórias de calibração (validade média >= 0,9)?
+    # R3 (relato; ~2 h): RECALIBRAÇÃO completa (mesma busca e regra de seleção do T2) para as 10 primeiras perturbações
+    #   do R1 (mesmos fatores), avaliação nas sementes 501–510; sem candidato elegível conta como falha. Relata erro final
+    #   e fração abaixo do melhor nulo (n = 10: só leitura descritiva).
+    relato: [R2_interna_e_interface_parametros_fixos, R3_interna_recalibrada]
+    n_recalibradas: 10
+
+historico:
+  - data: "2026-10-14"
+    mudanca: "Desvios de IMPLEMENTAÇÃO, ditados só pela ESTRUTURA dos dados (nenhum resultado foi calculado): (1) arquivos
+      brutos em data/raw_local/hemibrain_v1.2/ (pendrive de data/raw desmontado; MD5 conferido com o servidor; checksums
+      em CHECKSUMS.json); (2) a exportação compacta é da v1.2 (não v1.2.1): conectividade e frações por ROI vêm dela;
+      posições de sinapses virão do neuPrint para os MESMOS bodyIds (conferir que existem; divergência será relatada);
+      (3) a exportação só tem ROIs PRIMÁRIAS (EB, FB, NO, PB), sem glomérulos — o glomérulo da PB vem do RÓTULO da
+      instância (anotação anatômica do Janelia, ex.: 'PFNd(PB04)_L5_C4' -> L5), com a indexação EPG: 18 posições da PB
+      da esquerda para a direita (L9..L1, R1..R9), 45° por posição em cada lado e lados deslocados 22,5° (Lyu 2022 ED
+      Fig. 5); EPG pelo glomérulo do rótulo; Delta7 pela média circular dos alvos (como no FlyWire); o lado da PB =
+      lado do glomérulo. O sentido 'direita' (sinal de δ) volta a ser fixado pela anatomia do mapa do FB."
+    motivo: "estrutura dos arquivos; registrado antes de qualquer cálculo de resultado."
+  - data: "2026-10-14"
+    mudanca: "T1 executado (pré-registrado): REPLICA — conectoma 11,8° (frente 8,7°) = controle ideal 11,8°; pesos
+      embaralhados 24,6–49,7°; religados 72,4–110,1°; robustez ±30%: 100% abaixo do melhor nulo (máx 16,7°). Fase do hΔB
+      pelo axônio (neuPrint v1.2.1, 79/79 corpos): mapa R 0,979, |δ| 37,5°, axônio−dendrito 180°, buraco 38°; σ = −1.
+      PORTÃO do T2 no controle do hemibrain: PASSOU — 66 elegíveis em 300; validação: erro 11,0°, benefício 79,0° em 5/5,
+      validade mínima 0,99, Spearman 0,78; dt/2 idêntico (Δ 0,004°)."
+    motivo: "registro. Falta o congelamento do T2 (decisão do autor) antes da comparação."
+  - data: "2026-10-14"
+    mudanca: "T2 CONGELADO (aval do autor) sem nenhuma alteração de protocolo após o portão: modelo e protocolo da rodada 3
+      do FlyWire, elegibilidade pela validade MÉDIA >= 0,9, sementes finais 501–510, critério 'menor que todos os nulos
+      em cada família'. Comparação (conectoma, controle e 30 nulos) executada em seguida, uma única vez."
+    motivo: "congelamento antes da comparação; nenhum resultado do conectoma ou dos nulos foi calculado até aqui."
+  - data: "2026-10-15"
+    mudanca: "T2 executado (pré-registrado, uma vez; 6,3 h, 4 processos): H1a DINÂMICA SUSTENTADA — conectoma erro final
+      18,0° (28 elegíveis; benefício 74,4° em 10/10) < todos os nulos: pesos embaralhados 29,1–68,4°, religados 70,4–93,2°
+      (fração com erro <= conectoma = 0 em cada família). Controle 13,4°. Pareado: IC 95% acima de zero contra os 30
+      nulos. Ressalva: religado_graus_ei é idêntico a religado_graus (subcircuito todo colinérgico) -> 20 nulos
+      independentes. Execução: código e config idênticos ao commit do congelamento (4879ee6); o commit_git gravado no
+      resumo.json (4619e39) é um commit de resultados parciais feito durante a execução, sem mudança em src/ ou config/."
+    motivo: "registro do resultado."
+  - data: "2026-10-21"
+    mudanca: "T2_robustez PRÉ-REGISTRADO (bloco testes.T2_robustez) antes de qualquer simulação com pesos perturbados.
+      Código: gancho opcional `perturbar` em etapa3_entradas.carregar (sem efeito por padrão) e escala do Δ7 derivado
+      fatorada em escala_delta7 (mesmo cálculo); conferido que o conectoma sem perturbação reproduz o erro final do T2
+      (18,043°)."
+    motivo: "robustez exigida para qualquer resultado positivo da H1a (Schlegel 2024), como no T1."
+  - data: "2026-10-22"
+    mudanca: "T2_robustez executado (pré-registrado, uma vez): R1 ROBUSTO — 100/100 perturbações abaixo do melhor nulo
+      (mediana 19,9°, 5–95% 18,1–22,6°, máx 23,4°; elegível na calibração em 100%). R2 (+ interface): 100/100, máx 24,5°.
+      R3 (recalibração, 10): 10/10, 17,9–22,8°; 7/10 reescolhem o candidato do T2. Única mudança de código durante a
+      execução: R1+R2 e R3 rodados separadamente, com perturbacoes.csv somando as rodadas (não afeta cálculo)."
+    motivo: "registro do resultado."
+
+# ---------------------------------------------------------------------------------------------------------------
+# IMPLEMENTAÇÃO da extração (src/camada1/extrair_hemibrain.py), no MESMO formato dos arquivos do FlyWire:
+# data/processed/cx_hemibrain_lim5/{neuronios.csv, arestas.csv, entradas/<camada>/, metadados.json,
+# compartimentos_pfn.json} e data/processed/fases_hemibrain/fases.csv.
+extracao:
+  pasta_export: data/raw_local/hemibrain_v1.2/extraido/exported-traced-adjacencies-v1.2
+  circuito_saida: cx_hemibrain_lim5
+  pasta_fases: fases_hemibrain
+  tipos_selecao: "^(PFNd|PFNv|hDeltaB|EPG|EPGt|Delta7)$"
+  camadas_entrada: {LNO1: "^LNO1$", LNO2: "^LNO2$", SpsP: "^SpsP$"}
+  # neurotransmissor POR TIPO (medido/adotado no FlyWire: Wolff 2025 EASI-FISH e classificador por tipo)
+  nt_por_tipo: {PFNd: acetylcholine, PFNv: acetylcholine, hDeltaB: acetylcholine, EPG: acetylcholine,
+                EPGt: acetylcholine, Delta7: glutamate, LNO1: gaba, LNO2: glutamate, SpsP: glutamate}
+  # Delta7: fase = média circular das fases dos alvos na seleção, ponderada por sinapses (como na 2.1)
+  alvos_fase_delta7: "^(EPG|EPGt|PFNd|PFNv)$"
+  pb_passo_graus: 45.0
+  pb_deslocamento_lado_direito_graus: -22.5

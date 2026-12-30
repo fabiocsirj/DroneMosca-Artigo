@@ -1,0 +1,3 @@
+root_id,tipo,cell_type,hemibrain_type,side,top_nt,top_nt_conf,known_nt,known_nt_source,super_class,top_nt_neuronio,nt_medido,leitura_known_nt,fonte_nt
+720575940622945037,LNO2,LNO2,LNO2,left,glutamate,0.4280088398709952,glutamate,Lu et al. 2021 (intersection),central,gaba,glutamate,medido,medido_neuronio
+720575940615620002,LNO2,LNO2,LNO2,right,glutamate,0.3287832093471149,glutamate,Lu et al. 2021 (intersection),central,glutamate,glutamate,medido,medido_neuronio

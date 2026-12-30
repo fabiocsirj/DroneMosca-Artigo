@@ -1,0 +1,34 @@
+{
+ "processos": 4,
+ "calibracao_por_fiacao_s": {
+  "media": 21.937576363999597,
+  "min": 8.65989836099834,
+  "max": 49.222542466999585
+ },
+ "missao_por_lote_de_50_s": {
+  "media": 92.94681677424978,
+  "min": 91.55966718999844,
+  "max": 93.80206616600117
+ },
+ "memoria_max_por_processo_mb": 195.77734375,
+ "parede_regime_s": 49.243347204999736,
+ "parede_missoes_s": 93.80366128499736,
+ "missao_por_lote_de_200_s": {
+  "media": 909.5169274664995,
+  "max": 916.3514978029998
+ },
+ "memoria_max_lote_200_mb": 309.93359375,
+ "estimativa_h": {
+  "regime": 2.437508484888844,
+  "missoes": 3.9502397129056157,
+  "fiacoes_se_todas_as_familias_passarem": 4.234243875271379
+ },
+ "plataforma": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+ "calibracao_na_etapa3_s": {
+  "media": 65.89431669566265,
+  "max": 624.8415161099983,
+  "fiacoes": 406,
+  "nota": "seis leituras e máquina disputada por outros processos"
+ },
+ "estimativa_h_regime_com_a_media_da_etapa3": 7.321590743962517
+}

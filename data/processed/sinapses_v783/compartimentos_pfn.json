@@ -1,0 +1,34 @@
+{
+  "sha256_sinapses": "8647264b5714c7ae141a0cbe5e3763cfa4c8c89e76501691988f1707a9c731b1",
+  "config": {
+    "tipos_dois_compartimentos": [
+      "PFNd",
+      "PFNv"
+    ],
+    "tipos_pre": [
+      "PFNd",
+      "PFNv",
+      "hDeltaB"
+    ],
+    "neuropilo_ganho": "^NO",
+    "camadas_ganho": [
+      "VEL"
+    ]
+  },
+  "fracao_ganho": {
+    "PFNd|PFNd": 0.8317442512619181,
+    "PFNd|PFNv": 0.7272727272727273,
+    "PFNv|PFNd": 0.41025641025641024,
+    "PFNv|PFNv": 0.984642132715155,
+    "hDeltaB|PFNd": 0.0,
+    "hDeltaB|PFNv": 0.0
+  },
+  "n_sinapses": {
+    "PFNd|PFNd": 1783,
+    "PFNd|PFNv": 11,
+    "PFNv|PFNd": 39,
+    "PFNv|PFNv": 3451,
+    "hDeltaB|PFNd": 260,
+    "hDeltaB|PFNv": 8
+  }
+}

@@ -1,0 +1,166 @@
+# GENERALIZAÇÃO DA SOMA VETORIAL — protocolo (Agente B2, nuvem, 2026-12-27; docs/generalizacao_soma_protocolo.md).
+# Autorização: Fabio autorizou a tarefa de generalização (delegada pelo Agente A). Este protocolo foi registrado pelo próprio B2
+# antes de calcular qualquer erro do FlyWire ou de qualquer fiação com as sementes novas. Não foi revisado por Fabio antes do congelamento.
+#
+# Três perguntas confirmatórias, separadas, e uma exploratória:
+#   G  generalização BIOLÓGICA: o resultado F1–F4 do PR #89 se transfere ao FlyWire v783 (terceiro animal, outro método de microscopia)?
+#   P  sensibilidade METODOLÓGICA a ±30% nos pesos: a vantagem de D sobre os nulos resiste a erros de contagem dessa ordem?
+#   L  sensibilidade METODOLÓGICA à leitura: a vantagem depende de a leitura supor a fase anatômica de D?
+#   M  EXPLORATÓRIA: quais propriedades da fiação sustentam a vantagem (associações e intervenções por bloco). Não decide nada.
+status: rascunho                         # vira "congelado" no commit que fixa os sha256 do código (bloco `congelado`), antes da execução final
+saida: resultados/generalizacao_soma
+herda:                                   # protocolos e resultados publicados: lidos, conferidos e nunca alterados
+  config/interface_fiacao.yaml: 6e1010f37a72160d59ed3f2ca33ba20c9458abe3bfe9045d33c6b59ac143aa9d
+  config/interface_soma.yaml: f3f8f92d4bac57f027b8d1900fc72abfaf768556e7d13e9530713747c8468505
+  config/erro_distancia.yaml: 589a4cfba1ccf9cf69d9bbecbde482d1885822f7a572212944c6f14c62a97bd9
+  config/filtragem_equivalente.yaml: 7fb219077e074492e8bc581260b2826746f5fa3a4dd0898e1e976b77090200de
+  config/nulos.yaml: f3007565ae83c4a610919e5cc61250f016cfdd700d9a4c49b9b4804e9609e715
+  resultados/interface_fiacao/final/regime.csv.gz: ccd080f56bc7533cb51a8b6313511161a4fa8093109a4d4d5c99dd9190409514
+  resultados/interface_fiacao/final/decodificador.csv.gz: 514d8870d0208882b87176db2385fab32c970becbdbf475a82bdb441ece6ab3c
+  resultados/interface_fiacao/final/interfaces.json.gz: 37bde9174c8b2f241d800a54941957dbbba3972505be03716350a1266d92ef07
+  resultados/interface_fiacao/etapa3_interfaces.json: 0d74b430ab8441ecbd48756a77fc5a895cb466da899d3f91219a18b9d1e7af9a
+  resultados/interface_soma/etapa2_calibracao.json: d1e3c0cb629869c331b66cab0a3fbbf92e5a5ab96f6955c09b45493bd29e39aa
+dados_flywire:                           # FlyWire v783 (FAFB, ssTEM), conexões proofread_connections_783 (detector Buhmann), anotações v3.2.0, limiar 5
+  data/processed/cx_v783_lim5/arestas.csv: b35493fe02e697202df8d54713c2e27a801e61ea5e81613454417d5d5a9c31a9
+  data/processed/cx_v783_lim5/neuronios.csv: 3703f4ded8203c5782a2a31b3432616cb55bc941c85a70d6d53aff3a9d92a66a
+  data/processed/sinapses_v783/compartimentos_pfn.json: c7d11cb797190b7fcf6ce73a5c024b79f7c4b8b202c60f639d323639e76738af
+  data/processed/fases_v783/fases_fb.csv: 91f205ebd71d80c8781535c0341c2e418b26e17aaa2035241d350fc98bc84a64
+  # parâmetros dinâmicos de D e B: os do A1 (validade média), como na H2; A: resultados/h2/flywire/A/calibracao_t2.json
+  resultados/separacao_flywire_hemibrain/A1_flywire_validade_media/comparacao/conectoma/avaliacao_final.json: 2a6e49df6e777de8666da2c6da046358c6f7ec61a96eae04b4faee7a252a7751
+  resultados/separacao_flywire_hemibrain/A1_flywire_validade_media/comparacao/controle_fasores_ideais/avaliacao_final.json: bedd32c33ccf1915799654a845da88ab51ed329b9a8169a1e2707181259f64d5
+  resultados/h2/flywire/A/calibracao_t2.json: c94571a9e8e81fcc1164e583daf0de5e829b4bfa67c3b2eafc3113cb49ee3e58
+conjuntos:
+  generalizacao: [flywire]               # G decide só no FlyWire
+  sensibilidade: [hemibrain, malecns]    # P e L decidem com a conjunção nos dois, como no PR #89 (hemibrain v1.2, male CNS v0.9)
+  relato_flywire: true                   # P, L e M também rodam no FlyWire, só como relato
+
+# ------------------------------------------------------------------------------------------------ calibração: o MESMO orçamento para toda fiação
+# Toda fiação (D, nulos, uniformes, D perturbado, manipulações por bloco, A e B do FlyWire) recebe exatamente a calibração do PR #89:
+# grade de 9 células (fração da tônica 0; 0,25; 0,5; 0,75; 1 × alvo todos/pfn, sem a duplicata de fração 0), ponto de operação pela regra do
+# PR #84 com a bissecção do PR #89 (mesmos limites de iteração), as 80 sementes de calibração 15001–15080 (metade ajusta, metade seleciona),
+# custo J e desempate do PR #84. Nenhuma fiação recebe ajuste extra. Fiação sem célula utilizável: erro 100 e permanência zero, nunca descartada.
+calibracao: "interface_fiacao.yaml -> calibracao, sem mudança (funções de src/camada2/interface_nulos.py, congelado)"
+
+leituras:                                # cada leitura escolhe a própria célula na MESMA grade, com o MESMO J e as MESMAS amostras
+  L3: {fase: anatomica, parametros: 12}  # principal do PR #89: fase anatômica de cada hΔB (projeção pinv de [1, cos, sin])
+  LW: {fase: fiacao, parametros: 12}     # NOVA: a mesma forma de L3, com a fase de cada hΔB IMPLÍCITA na própria fiação:
+                                         #   fase_i = arg Σ_j W_ij exp(i(φ_j + 180°·[j é PFNv])), W = pesos internos normalizados PFN→hΔB,
+                                         #   φ_j = fase dos PFN (entrada da bússola, igual em todas as fiações). 180° nos PFNv: Lyu e Lu 2022.
+                                         #   Definição fixada ANTES de olhar a estrutura; não usa dados de atividade.
+  LF: {fase: funcional, parametros: "12 + uma fase por hΔB"}   # fase do 1º harmônico de cada hΔB nas amostras de cruzeiro da metade de ajuste,
+                                         #   em cada célula (mesma definição de L3_fase_funcional do PR #89; projeção simples exp(iφ)/n)
+relato_leituras:
+  ruido_rel: [0.01, 0.05]                # ruído gaussiano nas taxas (fração da maior taxa), 20 realizações, sem recalibrar, cada leitura na sua célula
+  realizacoes_ruido: 20
+  linear_otimo: "decodificador linear ótimo do PR #89 (19 hΔB + constante) na célula de L3, ruído 0, 1% e 5%"
+  leituras_na_celula_de_L3: true         # LW e LF também na célula escolhida por L3: separa leitura de escolha da interface
+
+avaliacao: "interface_fiacao.yaml -> avaliacao_estacionaria (grade regular, fora das amostras de calibração), sem mudança"
+metricas: [erro_cruzeiro, erro_geral]    # voo frontal a 12 m/s; todas as direções até 12 m/s; m/100 m. Duas perguntas, cada uma com sua decisão.
+
+# ------------------------------------------------------------------------------------------------ G · generalização biológica (FlyWire)
+G:
+  familias: [pesos_embaralhados, religado_graus, embaralhado_blocos, religado_blocos]     # as do PR #89; religado_graus = graus e E/I (conferido)
+  realizacoes: 200
+  regra: "estágio 1 do PR #89: p = (1 + nulos ≤ D)/(n + 1), Holm entre as 4 famílias por métrica; superior = p_Holm ≤ 0,05 E IC95 de
+          mediana(nulos) − D todo acima de 1 m/100 m (bootstrap de fiações). Classes do PR #89. Um só conjunto: sem conjunção."
+  uniformes: [uniforme_global, uniforme_blocos]                          # regime: relato; missão: decide (F5)
+  missoes:
+    condicoes: [C1, C4]
+    voos_modelos: {C0: 100, C1: 400, C4: 400}                            # D, B, A e convencional, leitura L3 com calibração própria; C0 só relato
+    nulos: {realizacoes: 20, voos: 50}                                   # as 20 primeiras fiações, pela ordem das sementes, das famílias superiores em erro_cruzeiro
+    uniformes_voos: 400
+    decidem: [erro, permanencia]                                         # margens 1 m/100 m e 0,05; entrada em R só relato
+    regra: "várias fiações: IC de média(nulos) − D reamostrando fiações e voos (ganho_cruzado do PR #89); uniformes: pareado por voo
+            (bootstrap no erro, Bonett–Price na permanência). D × B, D × A, A × convencional e D × convencional: só relato, com as classes."
+    folga_energia: 1.3
+    sinal_lateral: "o do conjunto (FlyWire +1) para o circuito, o registro e a convencional; os conjuntos do PR #89 usam −1"
+  leitura_final: >
+    Generaliza ao FlyWire se D for superior às 4 famílias em erro_cruzeiro E, nas missões, superior em erro e permanência a toda família
+    levada à missão e aos dois uniformes. Generaliza em parte se for superior a algumas famílias. Não generaliza se não for superior a
+    nenhuma. erro_geral é decidido à parte (representação da velocidade em qualquer direção). Mesmo positivo, três animais não estimam a
+    variação na espécie e o FlyWire tem defeitos de reconstrução conhecidos (LNO2 direito outlier_seg; contagens 2–10× menores na PB e no NO).
+
+# ------------------------------------------------------------------------------------------------ P · ±30% nos pesos
+P:
+  principal: {amplitude: 0.30, forma: aresta, realizacoes: 100}          # cada aresta interna: syn_count × U(1 − a, 1 + a), independente
+  relato:
+    - {amplitude: 0.15, forma: aresta, realizacoes: 50}
+    - {amplitude: 0.50, forma: aresta, realizacoes: 50}
+    - {amplitude: 0.30, forma: bloco, realizacoes: 50}                   # um fator por par de tipos (viés de detector por compartimento)
+    - {amplitude: 0.30, forma: aresta, realizacoes: 50, conjunto: flywire}
+  # Só as arestas internas PFN/hΔB, as mesmas que os nulos mexem. Denominadores (entrada total por neurônio), entradas, fases e compartimentos
+  # continuam medidos. Cada D perturbado é recalibrado como qualquer fiação.
+  nulos_referencia: "os nulos novos de L (100 por família, leitura L3), na mesma plataforma"
+  P1_vantagem: >
+    Por família e métrica: ganho = mediana(nulos) − mediana(D perturbado), IC95 reamostrando nulos e perturbações independentemente; e
+    AUC = P(D perturbado < nulo), com IC95 pelo mesmo bootstrap. Superior se o IC do ganho fica todo acima de 1 m/100 m E o limite inferior
+    do IC da AUC passa de 0,95. Senão, classe pelo IC do ganho (classes do PR #89). Conjunção nos dois conectomas.
+  P2_estabilidade: >
+    mediana(D perturbado) − D, IC95 reamostrando perturbações, classes do PR #89 com margem 1 (equivalente = a perturbação não muda D além de
+    1 m/100 m). Conjunção nos dois conectomas.
+  leitura_final: >
+    A vantagem resiste a ±30% se P1 for superior nas 4 famílias, nas duas métricas. P2 diz se o desempenho absoluto de D também resiste.
+
+# ------------------------------------------------------------------------------------------------ L · leitura anatômica × alternativas
+L:
+  familias: [pesos_embaralhados, religado_graus, embaralhado_blocos, religado_blocos]
+  realizacoes: 100                       # nulos novos por família em cada conectoma (as 100 primeiras sementes de `nulos`)
+  leituras_decidem: [L3, LW, LF]         # L3 aqui é a réplica do F1–F4 do PR #89 com sementes novas
+  regra: "a do estágio 1 do PR #89 em cada leitura e métrica: Holm entre as 4 famílias dentro de (conjunto, métrica, leitura); conjunção nos dois
+          conectomas. Sem correção entre leituras nem entre métricas (declarado)."
+  em_D: "L3 × LW × LF em D: uma fiação determinística, sem IC; só relato"
+  leitura_final: >
+    A vantagem não depende de supor a fase anatômica de D se D for superior às 4 famílias com LW nas duas métricas. Com LF (fases medidas na
+    calibração), o PR #89 já mostrou nulos iguais a D em voo frontal: o resultado em erro_cruzeiro com LF não é previsão nova.
+
+# ------------------------------------------------------------------------------------------------ M · propriedades da fiação (EXPLORATÓRIO)
+M:
+  M1_associacoes:                        # sobre os nulos novos dos 3 conjuntos e os D perturbados, leitura L3; Spearman com IC bootstrap
+    propriedades: [alinhamento_PFNd, alinhamento_PFNv, cv_total_por_hdb, alinhamento_fase_fiacao, fracao_arestas_originais, peso_PFN_PFN_rel, peso_hdb_rec_rel]
+    # alinhamento_X = |soma vetorial| / total das entradas de X nos hΔB (peso_efetivo do PR #84), por hΔB médio
+    # alinhamento_fase_fiacao = |média exp(i(fase LW − fase anatômica))| nos hΔB
+  M2_necessidade: {blocos: [PFN_hdb, PFN_PFN, hdb_hdb, hdb_PFN], embaralhar: 20, uniformizar: 1}   # em D, mexe só num bloco
+  M3_suficiencia: {nulo: religado_graus, realizacoes: 20, manipulacoes: [transplante_PFN_hdb, totais_hdb_iguais]}
+  # transplante: o nulo recebe de volta o bloco PFN→hΔB medido; totais: cada hΔB passa a ter o mesmo total de entrada dos PFN (escala por linha).
+  # Comparação pareada com o mesmo nulo sem manipulação. Tudo relato: associação não é causa; intervenção por bloco não separa topologia de pesos.
+
+# ------------------------------------------------------------------------------------------------ controles e conferências (sem decisão se falharem)
+controles:
+  reproducao_pr89: {conjuntos: [hemibrain, malecns], fiacoes: "D e a semente 17101 de cada família (já publicadas)", tolerancia_abs: 1.0e-5}
+  dinamica: {modelos: "D, B e A do FlyWire e D dos outros dois", tolerancia_rel: 1.0e-3}     # ponto fixo × simulação de 12 s
+  bussola_parada_D: {erro_cruzeiro_min: 50.0}                            # controle negativo: leitura recalibrada com a bússola parada precisa falhar
+  integridade: [completa, erro_finito, fiacoes_distintas, nenhuma_fiacao_publicada, graus_igual_graus_ei, perturbadas_diferentes_de_D,
+                D_recalibrado_igual_ao_publicado]
+  pareamento_missoes: "mesma assinatura dos sinais filtrados por lote de voos em todos os modelos"
+  conferencia_independente: "erro_cruzeiro e erro_geral recalculados por código independente, a partir das estimativas na grade gravadas para D,
+    uniformes e as 10 primeiras fiações de cada família e conjunto (tolerância 1e-9); decisões recalculadas por código independente (classes iguais)"
+margens: {erro: 1.0, entrada: 0.05, permanencia: 0.05}
+alfa: 0.05
+bootstrap: 10000
+semente_bootstrap: 19699
+processos: 4
+lote_voos: 50
+
+sementes:                                # 19001–21400: ausentes de config/, src/, scripts/, tests/ e de toda coluna de semente em resultados/
+  calibracao: {inicio: 15001, n: 80}     # parte do procedimento de calibração, igual para todas as fiações (já usadas desde o PR #84)
+  ensaio_voos: {inicio: 15101, n: 100}   # desenvolvimento do PR #84, já vistas: só para o ensaio do código
+  ensaio_nulos: {inicio: 17001, n: 50}   # exploração do PR #89, já vistas: só para o ensaio do código
+  nulos: {inicio: 19001, n: 200}         # FlyWire usa as 200; hemibrain e male CNS, as 100 primeiras
+  perturbacao_030: {inicio: 19301, n: 100}
+  perturbacao_015: {inicio: 19401, n: 50}
+  perturbacao_050: {inicio: 19451, n: 50}
+  perturbacao_blocos_030: {inicio: 19551, n: 50}
+  mecanismo_blocos: {inicio: 19601, n: 20}
+  mecanismo_transplante: {inicio: 19621, n: 20}
+  ruido: {inicio: 19691, n: 1}
+  voos: {inicio: 21001, n: 400}
+  # NÃO usadas: 15501–16300 e 17101–17300 (reservadas e consumidas pelo PR #89), exceto a 17101 só no controle de reprodução (resultado publicado)
+
+historico:
+  - {data: "2026-12-27", mudanca: "protocolo registrado antes de calcular qualquer erro do FlyWire (D, B, A ou nulos), de qualquer D perturbado
+      e de qualquer fiação com as sementes 19001–21400. Já vistos: docs/separacao_flywire_hemibrain.md (T2 negativo no FlyWire), H2 do FlyWire
+      (D limpo 80 m/100 m), PRs #76, #83, #84 e #89; a estrutura dos três subcircuitos (arestas e sinapses por bloco); o alinhamento da fase LW
+      com a anatômica em D (0,93; 0,91; 0,82), calculado DEPOIS de fixar a definição; a reprodução de D e da semente 17101 do PR #89 na nuvem
+      (diferenças ≤ 5e-7); no FlyWire, só que D carrega e que o ponto de operação na célula 0,5/todos atinge a folga pela regra; tempo de missão
+      com sementes de custo, sem ler erros."}

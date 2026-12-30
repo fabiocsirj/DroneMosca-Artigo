@@ -1,0 +1,272 @@
+# SEPARAR FlyWire × HEMIBRAIN (EXPLORATÓRIO; desenho escrito em 2026-10-22 ANTES de rodar qualquer uma das ações).
+# Pergunta: por que a H1a dinâmica (etapa 3) foi sustentada no hemibrain (T2: 18,0°, < todos os nulos) e não no FlyWire
+# (rodada 3: 79,7°, regime insensível)? Três fontes possíveis, que este desenho tenta SEPARAR:
+#   (P) PROTOCOLO — o T2 usou elegibilidade pela validade MÉDIA; o FlyWire, pela MÍNIMA (pior trajetória);
+#   (R) REVISÃO — diferença de reconstrução/revisão entre os dois conjuntos (ex.: LNO2 assimétrico só no FlyWire);
+#   (I) INDIVÍDUO — diferença biológica entre as duas moscas.
+# Nada aqui altera decisões congeladas (rodadas 1–3 do FlyWire, T1/T2 do hemibrain). Tudo é relato exploratório.
+
+A1_flywire_validade_media:
+  # Rodada 3 do FlyWire (config/etapa3.yaml -> dinamico, CONGELADA em 2026-10-14) com UMA mudança: a regra de
+  # elegibilidade do T2 do hemibrain (validade MÉDIA >= 0,9 nas trajetórias de calibração). É PÓS-HOC: a regra foi
+  # escolhida depois de ver as 3 rodadas do FlyWire e já foi vista funcionar no hemibrain -> só exploratório.
+  # Mesma lista de candidatos, mesmo refino, mesmo modelo de dois compartimentos, mesmas trajetórias.
+  # Sementes finais: as da rodada 3 (401–410), para PAREAR com o resultado congelado (já vistas -> nada de novo
+  # para o conjunto reservado; as sementes 501–510 pertencem ao hemibrain).
+  base: dinamico                        # bloco de config/etapa3.yaml
+  selecao: {estatistica: media, validade_min: 0.9}
+  sementes_avaliacao_final: [401, 402, 403, 404, 405, 406, 407, 408, 409, 410]
+  # religado_graus_ei é idêntico, arquivo a arquivo, a religado_graus (PFN e hΔB todos colinérgicos): só se
+  # simula religado_graus e o resultado é COPIADO (conferido por sha256 na execução; se diferir, simula).
+  copiar_nulo_identico: {de: religado_graus, para: religado_graus_ei}
+  # Leitura declarada antes de rodar (mesmo critério do T2, aqui só descritivo):
+  #  - conectoma < todos os nulos em cada família -> a diferença FlyWire × hemibrain na dinâmica era em boa parte
+  #    PROTOCOLO (P); os dois conjuntos sustentam a H1a dinâmica com a mesma regra.
+  #  - caso contrário -> a diferença é de DADOS (R ou I); a regra de seleção não explica.
+  #  Relatar também: nº de elegíveis, erro só da fase, cobertura e diferenças pareadas por trajetória (IC 95%).
+  saida: resultados/separacao_flywire_hemibrain/A1_flywire_validade_media
+
+A2_lno2_revisao:
+  # O LNO2 do FlyWire v783 é ASSIMÉTRICO nas saídas para os PFNd (3.434 sinapses nos PFNd da PB direita vs 548 nos da
+  # esquerda); no hemibrain v1.2 é simétrico (3.743 vs 3.812). Pergunta: isso vem da REVISÃO (reconstrução incompleta
+  # ou erro de segmentação de um dos dois LNO2) ou do INDIVÍDUO?
+  # Evidências, cada uma registrada com a fonte e o checksum:
+  #  (a) MESMO indivíduo, revisões diferentes: conexões FlyWire v630 × v783 (mesma mosca, mais revisão na 783). Se a
+  #      assimetria muda muito entre versões, ela depende da revisão. Correspondência de neurônios entre versões pelo
+  #      root_id_630 das anotações (Schlegel et al. 2024).
+  #  (b) Assimetria GERAL do neurônio: saídas e entradas totais de cada LNO2 no cérebro inteiro (v783), e por tipo
+  #      de alvo. Um LNO2 "pequeno" em TODOS os alvos aponta para reconstrução incompleta; um déficit só nos PFNd, para
+  #      fiação diferente (alvo específico).
+  #  (c) Anotações de revisão do FlyWire (status/completude disponível nas anotações públicas).
+  #  (d) Hemibrain L × R e LNO2 × alvos (já extraído): referência de simetria num segundo indivíduo.
+  # Leitura declarada: "revisão" se (a) mostra mudança grande entre versões OU (b) mostra déficit geral do LNO2 esquerdo
+  # sem contrapartida no hemibrain; "indivíduo" (ou indeterminado) se o déficit é estável entre versões e específico
+  # dos PFNd. Com uma mosca por conjunto, (R) e (I) só se separam de forma INDIRETA — declarar.
+  fontes:
+    conexoes_flywire: github.com/philshiu/Drosophila_brain_model (Shiu et al. 2024; conexões v630 e v783)
+    anotacoes_flywire: github.com/flyconnectome/flywire_annotations (tag v3.2.0, a mesma da camada 1)
+  # Cópia local (fora do git; checksums e commits de origem em CHECKSUMS.json). O Zenodo está bloqueado na nuvem;
+  # as conexões do Shiu (contagens por par, cérebro inteiro) reproduzem as nossas: LNO2 -> PFNd 3.434 / 551 (nossas: 548).
+  pasta: data/raw_local/flywire_publico
+  arquivos:
+    conexoes: {v783: Connectivity_783.parquet, v630: 2023_03_23_connectivity_630_final.parquet}
+    anotacoes: Supplemental_file1_neuron_annotations.tsv
+    hemibrain_meta: Supplemental_file5_hemibrain_meta.csv     # pre/post por neurônio do hemibrain (neuPrint)
+  lno2_v783: {left: 720575940622945037, right: 720575940615620002}
+  # Correspondência v783 -> v630 (root_id muda quando o neurônio é editado): neurônio da v630 com maior similaridade de
+  # cosseno do vetor de SAÍDAS (sobre parceiros com o mesmo root_id nas duas versões); conferido com o vetor de entradas.
+  # Validação do método: o LNO2 esquerdo (root_id inalterado) tem de recuperar a si mesmo em 1º lugar.
+  correspondencia_minimo_cosseno: 0.8
+  # Referência de assimetria: todos os tipos com EXATAMENTE 1 neurônio por lado (soma de saídas >= 500 sinapses);
+  # assimetria = |log2((saídas_esq+1)/(saídas_dir+1))|.
+  referencia_pares: {saidas_min: 500}
+  saida: resultados/separacao_flywire_hemibrain/A2_lno2_revisao
+
+A3_contagens_por_neuropilo:
+  # PÓS-HOC (surgiu no A2: entrada total por PFNd ~350 sinapses no FlyWire vs ~1.050 no hemibrain, mesma definição de
+  # denominador nos dois extratores). Pergunta: a diferença de contagens é uniforme (escala) ou depende do NEURÓPILO?
+  # Se depende do neurópilo e se repete em vários pares de tipos, é MÉTODO (detecção de sinapses), não indivíduo.
+  # Sinapses por neurônio PÓS-sináptico, por par de tipos e neurópilo (lados somados), SEM limiar por par (todas as
+  # sinapses da tabela do FlyWire já extraídas em sinapses_deslocamento.parquet; hemibrain: traced-roi-connections).
+  pares: [[Delta7, PFNd], [Delta7, PFNv], [EPG, PFNd], [EPG, PFNv], [PFNd, PFNd], [PFNv, PFNv], [PFNd, PFNv],
+          [PFNv, PFNd], [PFNd, hDeltaB], [PFNv, hDeltaB], [hDeltaB, hDeltaB], [hDeltaB, PFNd], [hDeltaB, PFNv],
+          [LNO2, PFNd], [LNO1, PFNv], [LNO1, PFNd], [SpsP, PFNd]]
+  minimo_sinapses_por_neuronio: 2          # células com menos que isso nos dois conjuntos não são relatadas
+  hemibrain_export: data/raw_local/hemibrain_v1.2/extraido/exported-traced-adjacencies-v1.2
+  sinapses_flywire: data/processed/sinapses_v783/sinapses_deslocamento.parquet
+  saida: resultados/separacao_flywire_hemibrain/A3_contagens_por_neuropilo
+
+B1_flywire_sem_lno2_denominador:
+  # EXPLORATÓRIO (desenho escrito em 2026-10-25 ANTES de rodar; proposto no relatório como próximo passo (b)).
+  # Pergunta: o LNO2 direito com defeito de reconstrução (A2: outlier_seg, déficit 5,4×) explica a divergência da
+  # dinâmica FlyWire × hemibrain? No modelo dinâmico o LNO2 entra SÓ pelos denominadores da normalização (velocidade
+  # ideal): LNO2 = 43% das entradas dos PFNd da PB direita vs 9% da esquerda (lim5). O LNO2 projeta para os PFNd do
+  # lado OPOSTO: o LNO2 direito (com defeito) dá só 548 sinapses aos PFNd ESQUERDOS, contra 3.434 do LNO2 esquerdo aos
+  # direitos (hemibrain: ~3.700 nos dois) -> os denominadores dos PFNd esquerdos estão BAIXOS e os pesos internos
+  # que chegam a eles ficam relativamente maiores, só por causa do defeito. Tirar o LNO2 dos dois lados iguala esse
+  # componente (alternativa não rodada: espelhar o LNO2 esquerdo). Fatores conferidos antes de simular (lim5):
+  # média 1,11 (PFNd esq.) e 1,78 (dir.), faixa 1,0–2,31, 40 PFNd; peso da VEL ideal 0,3829 (= rodada 3).
+  # UMA mudança: denominador de cada PFNd = sinapses_entrada_total − sinapses do LNO2 (mesmo limiar das arestas,
+  # entradas/LNO2/arestas.csv do circuito). Aplicada SÓ às linhas dos PFNd na matriz INTERNA (PFN<->PFN, hΔB->PFN),
+  # logo após a carga (etapa3_entradas.carregar(perturbar=...)), antes de compartimentos. A interface fica IGUAL à da
+  # rodada 3: bússola equalizada por neurônio (não depende do denominador) e peso da camada VEL ideal calculado das
+  # camadas medidas com os denominadores ORIGINAIS (conferido por asserção: o mesmo valor da rodada 3).
+  # Igual para conectoma e nulos (o denominador é do neurônio pós, fixo nos nulos); controle sem recorrência nos PFN
+  # (não muda, roda assim mesmo).
+  remover_do_denominador: {camada: LNO2, tipos_pos: "^PFNd$"}
+  # Dois braços, cada um com UMA mudança em relação a um resultado já existente (mesma busca, mesmas sementes):
+  #   media  (PRINCIPAL) -> pareia com o A1 (72,2°) e usa a regra do T2 do hemibrain;
+  #   minima (secundário) -> pareia com a rodada 3 congelada (79,7°).
+  bracos:
+    media: {selecao: {estatistica: media, validade_min: 0.9}}
+    minima: {selecao: {estatistica: minima, validade_min: 0.9}}
+  base: dinamico
+  sementes_avaliacao_final: [401, 402, 403, 404, 405, 406, 407, 408, 409, 410]
+  copiar_nulo_identico: {de: religado_graus, para: religado_graus_ei}
+  # Leitura declarada antes de rodar (braço principal; o secundário é lido do mesmo jeito):
+  #  - conectoma < todos os nulos em cada família -> o defeito do LNO2 (via denominadores) basta para explicar a
+  #    divergência da dinâmica; FlyWire e hemibrain passam a concordar (H1a dinâmica "da espécie" pela regra aprovada).
+  #  - conectoma melhora em relação ao A1 (erro final e fração de nulos ≤ conectoma), mas não supera todos -> o LNO2
+  #    explica PARTE; o resto fica com a subcontagem na PB/NO (A3), que este teste não corrige.
+  #  - sem melhora -> o LNO2 não é a explicação; a hipótese restante é a subcontagem na PB/NO.
+  #  Relatar também: fatores aplicados por lado, nº de elegíveis, erro só da fase, cobertura, pareado por trajetória.
+  saida: resultados/separacao_flywire_hemibrain/B1_flywire_sem_lno2_denominador
+C1_quatro_conectomas_pb_no:
+  # EXPLORATÓRIO (desenho escrito em 2026-10-25 ANTES de extrair; próximo passo (a) do relatório). Pergunta: a
+  # diferença de contagens por neurópilo do A3 (hemibrain/FlyWire: FB 1,03, NO 1,9, PB 4,4) é do FlyWire ou do
+  # hemibrain? Desempate com DOIS conectomas a mais, de métodos diferentes:
+  #   male CNS v0.9 (Janelia, FIB-SEM, mesma linhagem de detecção do hemibrain; macho);
+  #   BANC v888 (Harvard, TEM em cortes seriados com GridTape, pipeline próprio; fêmea).
+  # FONTE ÚNICA para os quatro: tabelas compiladas pela Lee lab (Bates et al.; CC-BY dos autores de cada conjunto),
+  # bucket público gs://lee-lab_brain-and-nerve-cord-fly-connectome/compiled_data, lidas na GERAÇÃO fixada abaixo.
+  # Hemibrain e FAFB/FlyWire compilados entram como CALIBRAÇÃO: mesmo código, mesma fonte; têm de reproduzir o A3.
+  # Cada linha das tabelas = uma sinapse pré->pós, já filtrada pelo limiar padrão de cada publicação (ex.: hemibrain
+  # confiança >= 0,5; FAFB cleft > 50). Não se harmonizam limiares entre métodos; a distribuição de confiança/escore
+  # das sinapses extraídas é registrada.
+  fonte:
+    bucket: lee-lab_brain-and-nerve-cord-fly-connectome
+    conjuntos:
+      malecns_09:
+        sinapses: {objeto: compiled_data/malecns_09/malecns_09_synapses.parquet, geracao: 1778091166545968,
+                   md5: 6swJgp74V8+j1kpXf1SY2Q==, colunas: {pre: pre, pos: post, neuropilo: neuropil, escore: confidence}}
+        meta: {objeto: compiled_data/malecns_09/malecns_09_meta.feather, geracao: 1778087827887849,
+               md5: 3laSCCvkS0wmjoJD4AZp6g==, id: malecns_09_id, tipo: cell_type}
+      banc_888:
+        sinapses: {objeto: compiled_data/banc_888/banc_888_synapses_v3_enriched.parquet, geracao: 1786578708197684,
+                   md5: 6b9Sia50tiFsg/PdhXNS8A==, colunas: {pre: pre_root_id, pos: post_root_id, neuropilo: neuropil, escore: mean_score}}
+        meta: {objeto: compiled_data/banc_888/banc_888_meta.feather, geracao: 1787336614757441,
+               md5: jCuTpgjHFj7J2U1o4HVv9A==, id: root_id, tipo: cell_type}
+      hemibrain_121:
+        sinapses: {objeto: compiled_data/hemibrain_121/hemibrain_121_synapses.parquet, geracao: 1777046267463589,
+                   md5: 69ASE9OpCVKds8Cs00OqJA==, colunas: {pre: pre, pos: post, neuropilo: neuropil, escore: confidence}}
+        meta: {objeto: compiled_data/hemibrain_121/hemibrain_121_meta.feather, geracao: 1777046243367829,
+               md5: X5fZkw3EHfmigoMGwvq0Bg==, id: hemibrain_121_id, tipo: cell_type}
+      fafb_783:
+        sinapses: {objeto: compiled_data/fafb_783/fafb_783_synapses.parquet, geracao: 1788202446221480,
+                   md5: qJUwkoDyQZKtpsys7Q7/Iw==, colunas: {pre: pre, pos: post, neuropilo: neuropil, escore: confidence}}
+        meta: {objeto: compiled_data/fafb_783/fafb_783_meta.feather, geracao: 1787944265562460,
+               md5: jsHqjM9oxYq/hdPKDX837A==, id: fafb_783_id, tipo: cell_type}
+  # Leitura em FLUXO (sem guardar as tabelas inteiras, 8,5 e 19,7 GB): por row group, só as 4 colunas acima, mantendo
+  # as sinapses cujo PÓS é de um tipo-alvo (QUALQUER pré, para também medir a entrada total por neurópilo). O MD5 do
+  # objeto inteiro não é conferível assim: fixa-se a GERAÇÃO do objeto no GCS (imutável) e grava-se o sha256 do extrato.
+  tipos_pos: [PFNd, PFNv, hDeltaB]
+  pares: [[Delta7, PFNd], [Delta7, PFNv], [EPG, PFNd], [EPG, PFNv], [PFNd, PFNd], [PFNv, PFNv], [PFNd, PFNv],
+          [PFNv, PFNd], [PFNd, hDeltaB], [PFNv, hDeltaB], [hDeltaB, hDeltaB], [hDeltaB, PFNd], [hDeltaB, PFNv],
+          [LNO2, PFNd], [LNO1, PFNv], [LNO1, PFNd], [SpsP, PFNd]]          # os mesmos 17 do A3
+  # Neurópilo canônico (lados e subdivisões somados), por regex no nome bruto; nomes brutos registrados.
+  neuropilos: {"PB": "^PB", "NO": "^NO", "FB": "^FB", "EB": "^EB"}      # aspas: NO sem aspas vira False
+  minimo_sinapses_por_neuronio: 2
+  # Métrica (a do A3): sinapses por neurônio PÓS, por par de tipos e neurópilo. Para cada conjunto D e neurópilo r:
+  #   R_D(r) = mediana, nos pares presentes em r, de D/FAFB (FAFB compilado = referência FlyWire);
+  #   Q_D(r) = R_D(r) / R_D(FB)  (desconta uma escala global de detecção do conjunto; no A3 o FB era ~igual).
+  # Também a entrada TOTAL por neurônio pós, por neurópilo (todos os pré), como verificação independente dos pares.
+  # CALIBRAÇÃO (antes de ler): hemibrain_121/fafb_783 compilados reproduzem as medianas do A3 (FB 1,03; NO 1,9; PB 4,4)
+  # dentro de ±15%. Se não, PARAR a leitura e investigar (fonte/limiar), relatando.
+  # LEITURA declarada antes de extrair, por neurópilo r em {PB, NO}:
+  #   D "como hemibrain" se log Q_D(r) >= 0,5·log Q_HB(r); senão "como FlyWire".
+  #   (i)  male CNS e BANC como hemibrain -> o FlyWire é o atípico (subcontagem na PB/NO); confirma o hemibrain como
+  #        referência para pesos na PB/NO.
+  #   (ii) male CNS como hemibrain e BANC como FlyWire -> divisão por MÉTODO (FIB-SEM × TEM); não se sabe qual é o
+  #        real; a regra "replicar nos dois" continua, com a dependência de método declarada.
+  #   (iii) BANC como hemibrain e male CNS como FlyWire -> sem padrão de método; variação entre indivíduos/revisões.
+  #   (iv) os dois como FlyWire -> o hemibrain é o atípico; rever o papel dele como referência na PB/NO.
+  #   Se PB e NO caírem em casos diferentes, relatar por neurópilo.
+  extrato: data/raw_local/leelab_compiled/extratos
+  saida: resultados/separacao_flywire_hemibrain/C1_quatro_conectomas_pb_no
+
+D1_sinapses_princeton:
+  # PROSPECTIVO (desenho e regra de leitura escritos em 2026-11-08 ANTES de ler os arquivos Princeton; fase 2 do plano de
+  # docs/leitura_artigos_2026-11-07.md). Pergunta: a subcontagem do FlyWire na PB/NO (A3: hemibrain/FlyWire = PB 4,4,
+  # NO 1,9, FB 1,03) é do DETECTOR de sinapses (Buhmann et al.) ou do método/amostra? Yu et al. 2025 treinaram um detector
+  # novo ("Princeton synapses") mirando justamente discrepâncias hemibrain × FlyWire em EPG, Δ7, PFNm/PFNp (recall maior em
+  # todos os volumes). Contrapeso já conhecido: o BANC, com pipeline do mesmo tipo, deu PB ≈ FlyWire no C1.
+  # Fonte: portal do Codex (codex.flywire.ai/api/download, FAFB v783, login Google), baixado pelo autor em 2026-11-07.
+  # O FAQ do Codex avisa que os arquivos são SINCRONIZADOS com os dados atuais (podem mudar): por isso o sha256 fica fixo
+  # aqui e a análise recusa arquivo diferente. Mesmo formato nos dois: pre_root_id, post_root_id, neuropil, syn_count, nt_type.
+  pasta: data/raw_local/codex_fafb_783
+  arquivos:
+    buhmann_sem_limiar: {nome: connections_no_threshold.csv.gz,
+                         sha256: e40e028b47f9bfc9b6b5a8da534be307eaded1f716b9a39e2c4a586c9f7fc67e}
+    princeton_sem_limiar: {nome: connections_princeton_no_threshold.csv.gz,
+                           sha256: 62c2e562a7470bfd32cbb98e36af3daa607ba0822b37223b34f2aa45250a920e}
+    # com limiar (>= 5 por par no Codex): só registrados, não usados na métrica (o A3 é sem limiar)
+    buhmann_limiar: {nome: connections.csv.gz, sha256: d49dd692e59e153aa3c83f5257bfc0eff51247b86d7bb183386c6d1622c70fc9}
+    princeton_limiar: {nome: connections_princeton.csv.gz,
+                       sha256: 445f996bf6c4b1803b9ba186189138a3061ff8623aa94c0abcf38af30a5bd48b}
+  # Tipos: a mesma anotação da camada 1 (flywire_annotations v3.2.0; cell_type, senão hemibrain_type)
+  anotacoes: {caminho: data/raw/neuron_annotations.tsv,
+              sha256: b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd}
+  zenodo_buhmann: data/raw/proofread_connections_783.feather    # fonte da camada 1 (calibração)
+  hemibrain_export: data/raw_local/hemibrain_v1.2/extraido/exported-traced-adjacencies-v1.2
+  # Pares: os 17 do A3 (deslocamento) + 12 da BÚSSOLA (PB/EB; tocam a réplica Duan e a etapa 2). Nomes iguais nos dois
+  # conjuntos (conferido: PEN_a(PEN1), PEN_b(PEN2)).
+  pares_a3: [[Delta7, PFNd], [Delta7, PFNv], [EPG, PFNd], [EPG, PFNv], [PFNd, PFNd], [PFNv, PFNv], [PFNd, PFNv],
+             [PFNv, PFNd], [PFNd, hDeltaB], [PFNv, hDeltaB], [hDeltaB, hDeltaB], [hDeltaB, PFNd], [hDeltaB, PFNv],
+             [LNO2, PFNd], [LNO1, PFNv], [LNO1, PFNd], [SpsP, PFNd]]
+  pares_bussola: [[EPG, "PEN_a(PEN1)"], [EPG, "PEN_b(PEN2)"], ["PEN_a(PEN1)", EPG], ["PEN_b(PEN2)", EPG], [EPG, Delta7],
+                  [Delta7, EPG], [Delta7, "PEN_a(PEN1)"], [Delta7, "PEN_b(PEN2)"], [EPG, EPG], [Delta7, Delta7],
+                  [EPG, PEG], [PEG, EPG]]
+  # Neurópilo canônico (lados e subdivisões somados), regex no nome bruto, igual ao C1.
+  neuropilos: {"PB": "^PB", "NO": "^NO", "FB": "^FB", "EB": "^EB"}       # aspas: NO sem aspas vira False
+  minimo_sinapses_por_neuronio: 2          # = A3: par×neurópilo com menos que isso nos três conjuntos não é relatado
+  # Métrica (a do A3): sinapses por neurônio PÓS, por par de tipos e neurópilo, SEM limiar por par. Também a entrada TOTAL
+  # por neurônio pós (todos os pré) por neurópilo, como verificação independente dos pares.
+  # CALIBRAÇÃO (antes de ler o Princeton; se falhar, PARAR e relatar):
+  #   (c1) o arquivo Buhmann do Codex reproduz a fonte da camada 1 (Zenodo): mediana de |Codex/Zenodo − 1| nos
+  #        par×neurópilo dos pares acima ≤ calibracao.dif_rel_mediana_max;
+  #   (c2) hemibrain/Buhmann reproduz as medianas do A3 (PB 4,4; NO 1,9; FB 1,03) nos 17 pares do A3, dentro de
+  #        ± calibracao.tolerancia_a3.
+  calibracao: {dif_rel_mediana_max: 0.02, tolerancia_a3: 0.15, a3_referencia: {"PB": 4.4, "NO": 1.9, "FB": 1.03}}
+  # LEITURA declarada antes, por neurópilo r em {PB, NO} e separadamente nos 17 pares do A3 e nos 12 da bússola:
+  #   H(r) = mediana de hemibrain/Buhmann; P(r) = mediana de hemibrain/Princeton (nos par×neurópilo presentes em r);
+  #   fração da discrepância explicada pelo detector f(r) = 1 − log P(r) / log H(r) (só se H(r) > 1,25; senão
+  #   "sem discrepância a explicar").
+  #   f ≥ 0,5 -> "o detector explica a maior parte"; 0,2 ≤ f < 0,5 -> "explica parte"; f < 0,2 -> "não explica".
+  #   Controle: no FB (sem discrepância no A3), relatar P(FB)/H(FB); se o Princeton mudar o FB tanto quanto a PB, o efeito
+  #   é de escala global do detector, não específico da PB/NO (relatar, sem reclassificar).
+  # CONSEQUÊNCIA declarada antes:
+  #   "explica a maior parte" na PB E no NO (pares do A3) -> propor (nova decisão do autor) extrair um FlyWire-Princeton e
+  #     pré-registrar o T2 nele (H1a "da espécie" deixa de depender do método de detecção);
+  #   caso contrário -> a decisão de 2026-10-25 continua (FlyWire = base; hemibrain = referência para pesos na PB/NO),
+  #     agora com o detector descartado (ou só parcialmente responsável) como explicação.
+  #   O resultado nos pares da bússola é relatado à parte (toca a réplica Duan e a etapa 2), sem mudar decisão sozinho.
+  saida: resultados/separacao_flywire_hemibrain/D1_sinapses_princeton
+
+historico:
+  - data: "2026-10-22"
+    mudanca: "A2: fontes fixadas (Shiu, commit 91bdd1e; anotações v3.2.0, a83b277), método de correspondência
+      v783 -> v630 e referência de pares 1+1, decididos ao implementar, depois de uma exploração rápida dos mesmos
+      dados (o LNO2 direito tem status 'outlier_seg' nas anotações; root_id mudou entre versões). Declarado como tal."
+    motivo: "registro; A2 é exploratório."
+  - data: "2026-10-22"
+    mudanca: "A3 acrescentado PÓS-HOC (surgiu no A2). Executados: A2 (LNO2 direito = outlier_seg; déficit geral 5,4×
+      nas saídas, igual na v630 e na v783; simétrico no hemibrain -> defeito de reconstrução); A3 (hemibrain/FlyWire:
+      FB 1,03, NO 1,9, PB 4,4); A1 (3,5 h; conectoma 72,2°, 76 elegíveis; nulos com erro <= conectoma: embaralhados
+      0,9, religados 0,3; controle 26,0° -> a regra de seleção não explica a divergência). Única falha de execução: a
+      1ª tentativa do A1 não iniciou (diretório de trabalho); relançada sem mudança de código."
+    motivo: "registro dos resultados; relatório em docs/separacao_flywire_hemibrain.md."
+  - data: "2026-10-25"
+    mudanca: "DECISÃO APROVADA pelo autor: FlyWire = base do pipeline (cérebro inteiro, neurotransmissor medido,
+      camada 5); hemibrain = referência para testes com pesos na PB e nos nódulos. H1a conta como 'fiação da espécie'
+      só se replicar nos dois; se divergir, vale como resultado do conjunto, com o defeito declarado. Defeitos do
+      FlyWire a declarar sempre: LNO2 direito, 2 Δ7 e 1 FC2C outlier_seg; subcontagem na PB/NO."
+    motivo: "fecha a proposta do relatório; não altera decisões congeladas anteriores."
+  - data: "2026-10-25"
+    mudanca: "B1 (sem o LNO2 nos denominadores dos PFNd) desenhado ANTES de rodar; braço principal pela validade média
+      (pareia com o A1), secundário pela mínima (pareia com a rodada 3)."
+    motivo: "próximo passo (b) do relatório; isola o efeito do LNO2 com defeito na dinâmica do FlyWire."
+  - data: "2026-10-25"
+    mudanca: "C1 (male CNS e BANC como 3º e 4º conectomas, fonte compilada única da Lee lab) desenhado ANTES de extrair.
+      Já vistos antes de escrever: esquemas, uma amostra de 100 mil linhas por tabela (para colunas e limiares), metadados
+      (contagens por tipo); nenhuma contagem por neurópilo dos tipos-alvo."
+    motivo: "próximo passo (a) do relatório; desempatar a subcontagem PB/NO entre FlyWire e hemibrain."
+  - data: "2026-10-26"
+    mudanca: "B1 executado na nuvem (2 braços, 3,4 h cada; código e desenho sem alteração). media: conectoma 72,3° (A1 72,2°),
+      frações de nulos <= conectoma 0,9 / 0,3 (= A1) -> caso 3, sem melhora (leitura oficial). minima: conectoma 79,7° ->
+      71,6°, frações 0,7 -> 0,4 e 0,2 -> 0,1 (caso 2), mas 4/20 nulos mudam > 2° (máx. 22,3°) com os mesmos denominadores
+      -> instabilidade da seleção pela validade mínima, não efeito do LNO2."
+    motivo: "registro dos resultados; relatório em docs/separacao_flywire_hemibrain.md."
+  - data: '2026-11-08'
+    mudanca: "D1 acrescentado (fase 2 de docs/leitura_artigos_2026-11-07.md): desenho, calibração e regra de leitura
+      escritos ANTES de ler os arquivos Princeton (Codex, FAFB v783, baixados pelo autor em 2026-11-07; sha256 fixos).
+      Pergunta: a subcontagem PB/NO do FlyWire é do detector Buhmann? Métrica do A3 + 12 pares da bússola"

@@ -1,0 +1,110 @@
+{
+  "gerado_em": "2026-10-22T13:25:48.676909+00:00",
+  "exploratorio_pos_hoc": true,
+  "desenho": {
+    "pares": [
+      [
+        "Delta7",
+        "PFNd"
+      ],
+      [
+        "Delta7",
+        "PFNv"
+      ],
+      [
+        "EPG",
+        "PFNd"
+      ],
+      [
+        "EPG",
+        "PFNv"
+      ],
+      [
+        "PFNd",
+        "PFNd"
+      ],
+      [
+        "PFNv",
+        "PFNv"
+      ],
+      [
+        "PFNd",
+        "PFNv"
+      ],
+      [
+        "PFNv",
+        "PFNd"
+      ],
+      [
+        "PFNd",
+        "hDeltaB"
+      ],
+      [
+        "PFNv",
+        "hDeltaB"
+      ],
+      [
+        "hDeltaB",
+        "hDeltaB"
+      ],
+      [
+        "hDeltaB",
+        "PFNd"
+      ],
+      [
+        "hDeltaB",
+        "PFNv"
+      ],
+      [
+        "LNO2",
+        "PFNd"
+      ],
+      [
+        "LNO1",
+        "PFNv"
+      ],
+      [
+        "LNO1",
+        "PFNd"
+      ],
+      [
+        "SpsP",
+        "PFNd"
+      ]
+    ],
+    "minimo_sinapses_por_neuronio": 2,
+    "hemibrain_export": "data/raw_local/hemibrain_v1.2/extraido/exported-traced-adjacencies-v1.2",
+    "sinapses_flywire": "data/processed/sinapses_v783/sinapses_deslocamento.parquet",
+    "saida": "resultados/separacao_flywire_hemibrain/A3_contagens_por_neuropilo"
+  },
+  "commit_git": "403dedb41eedcac4ae605ae7dd2caaa0ec82696e",
+  "entradas_sha256": {
+    "anotacoes": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd",
+    "sinapses_flywire": "8647264b5714c7ae141a0cbe5e3763cfa4c8c89e76501691988f1707a9c731b1",
+    "hemibrain_roi": "d4f4ecaa5a328a29c550f16aaf725cce80193b09a9bc503561a664fae0dcfe12",
+    "hemibrain_neuronios": "d07c1cac648c12d8135786996ac55de5a2b63d605cd6a24c5ce366224172c825"
+  },
+  "por_neuropilo": {
+    "FB": {
+      "n_pares": 6,
+      "mediana_razao": 0.9412925696594427,
+      "min": 0.8538461538461538,
+      "max": 1.5423728813559323,
+      "razao_ponderada": 1.030474840538625
+    },
+    "NO": {
+      "n_pares": 5,
+      "mediana_razao": 1.8956085319949811,
+      "min": 1.0580987273428462,
+      "max": 3.827376938637896,
+      "razao_ponderada": 1.931613819214387
+    },
+    "PB": {
+      "n_pares": 6,
+      "mediana_razao": 4.676785540013013,
+      "min": 2.9379157427937916,
+      "max": 10.0625,
+      "razao_ponderada": 4.414610069101678
+    }
+  }
+}

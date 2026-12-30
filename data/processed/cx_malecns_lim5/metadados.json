@@ -1,0 +1,66 @@
+{
+  "gerado_em": "2026-10-30T20:43:36.169262+00:00",
+  "conjunto": "male-cns:v0.9",
+  "exportacao": "FlyEM flat-connectome v0.9, minconf 0,5",
+  "limiar_sinapses": 5,
+  "n_neuronios": 171,
+  "por_tipo": {
+    "EPG": 46,
+    "Delta7": 42,
+    "PFNd": 40,
+    "PFNv": 20,
+    "hDeltaB": 19,
+    "EPGt": 4
+  },
+  "n_arestas": 5550,
+  "camadas_entrada": {
+    "LNO1": {
+      "n_neuronios": 4,
+      "n_arestas": 120,
+      "n_sinapses": 6971
+    },
+    "LNO2": {
+      "n_neuronios": 2,
+      "n_arestas": 40,
+      "n_sinapses": 9610
+    },
+    "SpsP": {
+      "n_neuronios": 4,
+      "n_arestas": 88,
+      "n_sinapses": 2440
+    }
+  },
+  "arquivos": {
+    "body-annotations-male-cns-v0.9-minconf-0.5.feather": {
+      "md5_b64": "9IwxQ/Dokg+htHmcmuUcjA==",
+      "sha256": "03cca8d1e667353f75f7674fb7d6b3a9e22e5b04b089865127407a5c38816cda",
+      "tamanho": 12900778,
+      "objeto": "gs://flyem-male-cns/v0.9/connectome-data/flat-connectome/body-annotations-male-cns-v0.9-minconf-0.5.feather",
+      "geracao": 1759385707007043
+    },
+    "connectome-weights-male-cns-v0.9-minconf-0.5.feather": {
+      "md5_b64": "BBkGs3ssP1EmdUenxtXMpw==",
+      "sha256": "6514269a6168a548ec2f6910762b35d11e8626b66c20f54632ffe985e7f74547",
+      "tamanho": 1102276498,
+      "objeto": "gs://flyem-male-cns/v0.9/connectome-data/flat-connectome/connectome-weights-male-cns-v0.9-minconf-0.5.feather",
+      "geracao": 1759286829125072
+    },
+    "syn-partners-male-cns-v0.9-minconf-0.5.feather": {
+      "md5_b64": "kVaREWsMMHVD8sXOWzBHTg==",
+      "sha256": "3f6c9efd37e89cea50c73699e7f46a69f9a60c31933cfef5c2dd6c2f115d44fa",
+      "tamanho": 6777636066,
+      "objeto": "gs://flyem-male-cns/v0.9/connectome-data/flat-connectome/syn-partners-male-cns-v0.9-minconf-0.5.feather",
+      "geracao": 1759286867514130
+    }
+  },
+  "sinapses_deslocamento": {
+    "n": 277198,
+    "sha256": "f799a9e5da94f3e8b0ecc35b2cddfa41180d54e1173712675179a18e3aaff3dd"
+  },
+  "conferencia_pesos_vs_sinapses": {
+    "arestas_deslocamento": 1433,
+    "max_dif_abs": 0.0,
+    "n_diferentes": 0
+  },
+  "preregistro_sha256": "54885f53c2e5ae6822396958831fedc9de3f39e16871383fc4a4a639bee7f7b5"
+}

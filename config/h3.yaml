@@ -1,0 +1,13 @@
+# TRECHO de config/h3.yaml. O código do artigo lê deste arquivo só o perfil de missão abaixo, com os valores originais.
+# O restante trata de um estudo posterior, fora do escopo do artigo. Por isso o sha256 difere do registrado em
+# config/generalizacao_soma.yaml (d047b977...).
+decisoes_autor:
+  1_perfil_missao:
+    referencia: "quadricóptero classe DJI M30"
+    desenho_da_falha: "falha no ponto mais distante; o voo de volta inteiro é feito sem GNSS"
+    distancias_m: [500, 1000, 2000, 5000]
+    distancia_tipica_m: 2000
+    velocidade_cruzeiro_m_s: 12
+    duracao_perda_gnss_s: "derivada: distância ÷ velocidade (≈ 42, 83, 167 e 417 s)"
+    raio_recuperacao_R_m: 100          # fixo, igual em todas as distâncias
+    reserva_bateria_pct: 10            # bateria mínima ao entrar no raio R

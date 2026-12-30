@@ -1,0 +1,5 @@
+root_id,tipo,cell_type,hemibrain_type,instancia,side,top_nt,fonte_nt,sinapses_entrada_total
+17016,LNO1,LNO1,LNO1,LNO1_R,right,gaba,tipo_flywire,2194
+24399,LNO1,LNO1,LNO1,LNO1_L,left,gaba,tipo_flywire,2691
+513217,LNO1,LNO1,LNO1,LNO1_L,left,gaba,tipo_flywire,2572
+556502,LNO1,LNO1,LNO1,LNO1_R,right,gaba,tipo_flywire,2280

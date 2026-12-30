@@ -1,0 +1,29 @@
+{
+  "fonte": "syn-partners (ROI primária do sítio pós), male CNS v0.9 minconf 0,5",
+  "config": {
+    "roi_ganho": "^NO"
+  },
+  "fracao_ganho": {
+    "PFNd|PFNd": 0.955728203230978,
+    "PFNd|PFNv": 0.6060606060606061,
+    "PFNv|PFNd": 0.2596899224806202,
+    "PFNv|PFNv": 0.979000884173298,
+    "hDeltaB|PFNd": 0.0,
+    "hDeltaB|PFNv": 0.0
+  },
+  "n_sinapses": {
+    "PFNd|PFNd": 8109,
+    "PFNd|PFNv": 33,
+    "PFNv|PFNd": 258,
+    "PFNv|PFNv": 9048,
+    "hDeltaB|PFNd": 427,
+    "hDeltaB|PFNv": 4
+  },
+  "rois_primarias_vistas": {
+    "NO": 16695,
+    "FB": 904,
+    "PB": 163,
+    "CentralBrain-unspecified": 115,
+    "AB(R)": 2
+  }
+}

@@ -1,0 +1,113 @@
+# Configuração da camada 1: extração do complexo central do FlyWire.
+# Toda execução grava uma cópia desta configuração junto com os resultados.
+
+versao_flywire: 783
+
+# Tag de release fixa do repositório flyconnectome/flywire_annotations.
+# Troque "main" pela tag usada na tese (veja a página "Releases" do repositório)
+# e não mude mais depois, para que os tipos celulares fiquem congelados.
+tag_anotacoes: v3.2.0  # = main em 2026-10-10 (sha256 b214970b...); congelada
+
+# Tipos celulares do complexo central (expressão regular aplicada às colunas
+# cell_type e hemibrain_type). Na primeira execução, confira a lista impressa
+# e ajuste aqui, se faltar ou sobrar algum tipo.
+# hDelta: todos (A–M), de propósito. As entradas hΔ dos PFL3/PFL2 vêm de hΔA/I/M/H, não do hΔB;
+# subconjuntos de hΔ são ablação, não seleção (ver CLAUDE.md, pendências da camada 1).
+# FC2 (FC2A/B/C): direção-ALVO comparada pelo PFL3 com a direção atual (EPG); ~1/3 das sinapses
+# colunares sobre os PFL3 (Mussells Pires et al. 2024). Tangenciais do FB ficam de fora (entradas
+# de contexto/modulação, sem informação específica por coluna, segundo os mesmos autores).
+# PFG (PFGs): com o hΔK formam o anel recorrente que GUARDA a direção-alvo (Lanz et al. 2026);
+# medidos como tiramina (Wolff et al. 2025).
+padrao_tipos: "^(EPG|PEG|PEN|Delta7|PFN|PFL|hDelta|FC2|PFG)"
+
+# Camadas de ENTRADA: tipos fora da seleção cujas saídas PARA a seleção são exportadas (pesos
+# medidos), mas cuja dinâmica não é simulada — a atividade deles é dada pelo protocolo (engenharia
+# declarada). Ficam FIXAS nos modelos nulos. Mesma regra de neurotransmissor da seleção.
+# ER (neurônios anelares, GABA): 53% das entradas dos EPG; ligação AMPLA com o anel (cada ER fala
+# com os EPG de todas as fases por igual: R da fase ponderada ≈ 0,23 = referência uniforme) →
+# inibição de fundo; o mapa da pista visual é aprendido e não aparece na fiação.
+camadas_entrada:
+  ER: "^ER\\d"
+  # Velocidade do corpo → PFN por DESINIBIÇÃO (Lu et al. 2022; Lyu et al. 2022). Medidos/previstos
+  # inibitórios (LNO1 GABA; LNO2 e SpsP glutamato). No FlyWire: LNO1 e LNO2 projetam para os PFN do
+  # lado OPOSTO, SpsP para o mesmo lado; LNO2 e SpsP → sobretudo PFNd, LNO1 → sobretudo PFNv.
+  LNO1: "^LNO1$"
+  LNO2: "^LNO2$"
+  SpsP: "^SpsP$"
+
+# Limiares de sinapses por par de neurônios a exportar (um circuito por limiar).
+limiares_sinapses: [1, 5]
+
+# Sinal PADRÃO atribuído a cada neurotransmissor do neurônio pré-sináptico (um neurotransmissor
+# por neurônio = lei de Dale, suposição provisória também em Dorkenwald et al. 2024 e Shiu et al. 2024).
+sinal_neurotransmissor:
+  acetylcholine: 1
+  gaba: -1
+  glutamate: -1
+  # Tiramina: +1 por EVIDÊNCIA FUNCIONAL (não vem do conectoma): PFG -> hΔK é excitação lenta
+  # (Lanz et al. 2026, registro intracelular) e, no modelo de Westeinde et al. 2024, o PFL2
+  # (tiramina) excita o DNa03. Cinética lenta (ver cinetica_neurotransmissor).
+  tyramine: 1
+  # Demais neuromoduladores: sinal 0 (marcados, não usados como sinapse). Escolha DESTE projeto;
+  # o FlyGM também os ignora (0), mas Shiu et al. 2024 os tratam como excitatórios (+1).
+  # Na seleção atual nenhum neurônio fica com eles (ver metadados.json -> variantes_sinal).
+  dopamine: 0
+  serotonin: 0
+  octopamine: 0
+
+# Classe de cinética sináptica de cada neurotransmissor do neurônio pré (coluna "cinetica" em
+# arestas.csv). Os VALORES das constantes de tempo são parâmetros da camada 2, não daqui; ponto
+# de partida: Lanz et al. 2026 (função alfa ajustada a registros no hΔK; subida 1/25, decaimento
+# rápido 1/4,63 e lento 1/0,64 — conferir a unidade no código deles). Com sinapses todas rápidas
+# a persistência do anel hΔK–PFG só aparece numa faixa estreita de pesos (Lanz 2026, Fig. 3e).
+# Conectoma e modelos nulos usam SEMPRE as mesmas classes.
+cinetica_neurotransmissor:
+  acetylcholine: rapida
+  gaba: rapida
+  glutamate: rapida
+  tyramine: lenta       # PFG: só tiramina + peptídeos, sem transmissor rápido (Lanz 2026)
+  serotonin: lenta      # ExR3 -> hΔK: excitação lenta bloqueada por metisergida (Lanz 2026)
+  dopamine: lenta
+  octopamine: lenta
+
+# Variantes de sinal para testes de sensibilidade: cada uma sobrescreve o padrão acima.
+# Não mudam a extração: arestas.csv guarda nt_pre, e o simulador recalcula
+# sinal = nt_pre -> {**sinal_neurotransmissor, **variante}. metadados.json resume cada variante.
+variantes_sinal:
+  glutamato_excitatorio: {glutamate: 1}                        # como no FlyGM (Jin et al. 2026)
+  moduladores_excitatorios: {dopamine: 1, serotonin: 1,        # como em Shiu et al. 2024
+                             octopamine: 1}                    # (tiramina já é +1 no padrão)
+  tiramina_zero: {tyramine: 0}                                 # silencia PFG e PFL2 (padrão antigo)
+
+# Como definir o neurotransmissor de cada neurônio (e, portanto, o sinal das suas saídas):
+#   neuronio              -> previsão individual do FlyWire (top_nt), como veio nas anotações.
+#   tipo_majoritario      -> todos os neurônios de um tipo recebem o top_nt mais frequente do tipo.
+#   medido_depois_maioria -> 1) identidade MEDIDA do neurônio (coluna known_nt: EASI-FISH,
+#                            imuno-histoquímica; ex.: Wolff et al. 2025) quando inequívoca;
+#                            2) senão, a medida consensual dos outros neurônios do mesmo tipo;
+#                            3) senão, tipo_majoritario.
+# A previsão é feita por classificador de imagem (Eckstein et al., 2024): "highly accurate in
+# aggregate", mas erra em neurônios isolados (ex.: 1 PEN_b de 22 previsto como serotonina) e em
+# tipos inteiros (hDeltaK: 28/31 previstos serotonina; medido colinérgico, serotonin-negative).
+# A fonte de cada decisão fica em neuronios.csv -> fonte_nt.
+modo_neurotransmissor: medido_depois_maioria
+
+# Leitura da coluna known_nt (só para medido_depois_maioria). Neuropeptídeos são ignorados.
+# Medida inequívoca = exatamente 1 transmissor rápido positivo; ou nenhum rápido e exatamente
+# 1 amina positiva (ex.: PFL2 = tiramina, acetylcholine-negative). Co-transmissão de um rápido
+# com amina (ex.: Delta7 glutamato + serotonina) fica com o rápido. Transmissor positivo numa
+# fonte e "-negative" em outra sai da conta (ex.: 2 Delta7 com octopamina por imuno antiga e
+# octopamine-negative por EASI-FISH -> glutamato). Mais de um rápido positivo é ambíguo -> passo seguinte.
+nt_rapidos: [acetylcholine, gaba, glutamate, glycine, histamine]
+nt_aminas: [dopamine, serotonin, octopamine, tyramine]
+
+# Sobrescrita explícita por tipo, aplicada DEPOIS do modo acima. É HIPÓTESE, não dado do
+# conectoma: use só com justificativa na literatura e declare no texto da tese.
+# Formato:  nt_por_tipo: {NomeDoTipo: acetylcholine}
+nt_por_tipo: {}
+
+# Sinapses com POSIÇÃO (tabela flywire_synapses_783.feather) extraídas para estes conjuntos de tipos
+# (extrair_sinapses_posicoes.py): toda sinapse com pré OU pós num neurônio do conjunto.
+# Etapa 3: localizar sítios pré (axônio) de PFN e hΔB no corpo em leque (fase do hΔB, mapa FB→ângulo).
+sinapses_posicoes:
+  deslocamento: "^(PFN|hDeltaB$)"

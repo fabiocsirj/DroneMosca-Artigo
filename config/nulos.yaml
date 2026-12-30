@@ -1,0 +1,26 @@
+# Configuração da camada 1: modelos nulos da H1a (o conectoma supera fiações de controle?).
+# Toda execução grava uma cópia desta configuração junto com os resultados.
+# Os circuitos de origem são os limiares de config/extracao.yaml (limiares_sinapses).
+
+modelos:
+  - pesos_embaralhados   # mesma topologia, contagens de sinapses permutadas entre arestas
+  - religado_graus       # trocas duplas de arestas; preserva graus de entrada e saída
+  - religado_graus_ei    # idem, só entre arestas de mesmo neurotransmissor pré; preserva
+                         # entradas E/I em qualquer variante de sinal
+
+# Uma fiação nula por semente. Usar o mesmo número de sementes em todas as comparações.
+sementes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+# Tentativas de troca dupla = trocas_por_aresta x número de arestas (Maslov e Sneppen, 2002).
+# metadados.json registra a taxa de aceitação e a fração de arestas originais que sobrou.
+trocas_por_aresta: 10
+
+# Subcircuitos com nulos PRÓPRIOS: religa só as arestas do subgrafo induzido pelos tipos do padrão
+# (camada 2, etapa 2: "esta fiação destes neurônios supera fiações alternativas dos MESMOS
+# neurônios?"). Saída em cx_v783_lim{N}/nulos_{nome}/. Camadas de entrada (ER) ficam fixas, e o
+# denominador da normalização (sinapses_entrada_total) é propriedade do neurônio no conectoma.
+subcircuitos:
+  anel: "^(EPG|PEG|PEN|Delta7)"
+  # Etapa 3 (soma de vetores): religa só as arestas entre PFNd, PFNv e hΔB. As entradas de direção
+  # (EPG, Delta7 — camadas internas) e de velocidade (LNO1, LNO2, SpsP) ficam fixas do conectoma.
+  deslocamento: "^(PFNd|PFNv|hDeltaB)$"

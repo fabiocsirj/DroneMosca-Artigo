@@ -1,0 +1,84 @@
+{
+  "gerado_em": "2026-10-14T11:53:36.138651+00:00",
+  "metodo": "fase_fb.py (mesmo config)",
+  "config": {
+    "sinapses": "sinapses_deslocamento.parquet",
+    "neuropilo": "FB",
+    "tipos_curva": "^PFN",
+    "coordenada": "linear",
+    "tipos_mapa": "^(PFNd|PFNv)$",
+    "tipo_leitura": "hDeltaB",
+    "min_sinapses_no_fb": 20,
+    "inclinacao_busca_graus_por_um": [
+      -20.0,
+      20.0
+    ],
+    "inclinacao_passos": 4001,
+    "delta_busca_graus": [
+      -90.0,
+      90.0
+    ],
+    "delta_passos": 361,
+    "r_min_mapa": 0.8,
+    "delta_esperado_graus": 45.0,
+    "delta_tolerancia_graus": 20.0,
+    "axonio_dendrito_esperado_graus": 180.0,
+    "axonio_dendrito_tolerancia_graus": 45.0
+  },
+  "geometria_fb": {
+    "tipo": "linear",
+    "centro": [
+      207.9927,
+      170.0644,
+      159.7433
+    ],
+    "a1": [
+      0.9999,
+      0.0157,
+      -0.0034
+    ],
+    "zero": 0.0
+  },
+  "mapa": {
+    "inclinacao_graus_por_um": -3.7300000000000004,
+    "intercepto_graus": -123.73092414095427,
+    "delta_graus": -37.5,
+    "R": 0.9792903325308946,
+    "n": 60
+  },
+  "mapa_por_tipo": {
+    "PFNd": {
+      "inclinacao_graus_por_um": -3.6499999999999986,
+      "intercepto_graus": -123.88494531940205,
+      "delta_graus": -35.0,
+      "R": 0.9820286046713639,
+      "n": 40
+    },
+    "PFNv": {
+      "inclinacao_graus_por_um": -3.919999999999998,
+      "intercepto_graus": -123.40445728848204,
+      "delta_graus": -43.5,
+      "R": 0.9839777239497202,
+      "n": 20
+    }
+  },
+  "hdeltaB_axonio_menos_dendrito": {
+    "media_abs_graus": 179.54098605245795,
+    "R": 0.9692483913746064
+  },
+  "maior_buraco_hdeltaB_graus": 38.3365395021066,
+  "sinal_lateral_pb_direita": -1.0,
+  "validacao": {
+    "R_mapa_ok": true,
+    "delta_ok": true,
+    "axonio_dendrito_ok": 1.0
+  },
+  "sinapses": {
+    "gerado_em": "2026-10-14T11:52:13.918486+00:00",
+    "conjunto": "hemibrain:v1.2.1",
+    "n_corpos_pedidos": 79,
+    "corpos_ausentes_na_v1.2.1": [],
+    "n_sinapses": 74351,
+    "sha256": "a0441f170567da86d15a2081dd9401b2bd01011abdba41ac5a41406b55a7d0ef"
+  }
+}

@@ -1,0 +1,115 @@
+25/12 19:11 regime: 50/1606
+25/12 19:19 regime: 100/1606
+25/12 19:26 regime: 150/1606
+25/12 19:33 regime: 200/1606
+25/12 19:41 regime: 250/1606
+25/12 19:49 regime: 300/1606
+25/12 19:56 regime: 350/1606
+25/12 20:04 regime: 400/1606
+25/12 20:11 regime: 450/1606
+25/12 20:19 regime: 500/1606
+25/12 20:26 regime: 550/1606
+25/12 20:32 regime: 600/1606
+25/12 20:41 regime: 650/1606
+25/12 20:47 regime: 700/1606
+25/12 20:54 regime: 750/1606
+25/12 21:00 regime: 800/1606
+25/12 21:08 regime: 850/1606
+25/12 21:14 regime: 900/1606
+25/12 21:20 regime: 950/1606
+25/12 21:28 regime: 1000/1606
+25/12 21:34 regime: 1050/1606
+25/12 21:42 regime: 1100/1606
+25/12 21:49 regime: 1150/1606
+25/12 21:57 regime: 1200/1606
+25/12 22:05 regime: 1250/1606
+25/12 22:11 regime: 1300/1606
+25/12 22:18 regime: 1350/1606
+25/12 22:25 regime: 1400/1606
+25/12 22:31 regime: 1450/1606
+25/12 22:38 regime: 1500/1606
+25/12 22:45 regime: 1550/1606
+25/12 22:51 regime: 1600/1606
+25/12 22:52 regime: 1606/1606
+25/12 22:53 decodificador: 50/1606
+25/12 22:54 decodificador: 100/1606
+25/12 22:55 decodificador: 150/1606
+25/12 22:56 decodificador: 200/1606
+25/12 22:56 decodificador: 250/1606
+25/12 22:58 decodificador: 300/1606
+25/12 23:00 decodificador: 350/1606
+25/12 23:02 decodificador: 400/1606
+25/12 23:03 decodificador: 450/1606
+25/12 23:04 decodificador: 500/1606
+25/12 23:05 decodificador: 550/1606
+25/12 23:06 decodificador: 600/1606
+25/12 23:07 decodificador: 650/1606
+25/12 23:09 decodificador: 700/1606
+25/12 23:10 decodificador: 750/1606
+25/12 23:11 decodificador: 800/1606
+25/12 23:12 decodificador: 850/1606
+25/12 23:13 decodificador: 900/1606
+25/12 23:13 decodificador: 950/1606
+25/12 23:14 decodificador: 1000/1606
+25/12 23:15 decodificador: 1050/1606
+25/12 23:17 decodificador: 1100/1606
+25/12 23:17 decodificador: 1150/1606
+25/12 23:18 decodificador: 1200/1606
+25/12 23:20 decodificador: 1250/1606
+25/12 23:21 decodificador: 1300/1606
+25/12 23:22 decodificador: 1350/1606
+25/12 23:23 decodificador: 1400/1606
+25/12 23:24 decodificador: 1450/1606
+25/12 23:25 decodificador: 1500/1606
+25/12 23:26 decodificador: 1550/1606
+25/12 23:27 decodificador: 1600/1606
+25/12 23:27 decodificador: 1606/1606
+{
+ "completa": true,
+ "erro_finito": true,
+ "D_recalibrado_igual_a_interface_do_estagio2": true,
+ "fiacoes_distintas": true,
+ "nenhuma_fiacao_exploratoria": true,
+ "graus_e_graus_ei_identicos": true
+}
+25/12 23:36 missoes: 50/612
+25/12 23:52 missoes: 100/612
+26/12 00:12 missoes: 150/612
+26/12 00:27 missoes: 200/612
+26/12 00:37 missoes: 250/612
+26/12 00:48 missoes: 300/612
+26/12 01:09 missoes: 350/612
+26/12 01:29 missoes: 400/612
+26/12 01:47 missoes: 450/612
+26/12 01:58 missoes: 500/612
+26/12 02:05 missoes: 550/612
+26/12 02:26 missoes: 600/612
+26/12 02:31 missoes: 612/612
+{
+ "completa": true,
+ "erro_finito": true,
+ "permaneceu_implica_parou_implica_entrou": true,
+ "mais_energia_nao_reduz_entrada": true,
+ "sinais_identicos": true
+}
+26/12 02:52 fiacoes: 50/656
+26/12 03:12 fiacoes: 100/656
+26/12 03:32 fiacoes: 150/656
+26/12 03:53 fiacoes: 200/656
+26/12 04:12 fiacoes: 250/656
+26/12 04:33 fiacoes: 300/656
+26/12 04:53 fiacoes: 350/656
+26/12 05:13 fiacoes: 400/656
+26/12 05:34 fiacoes: 450/656
+26/12 05:54 fiacoes: 500/656
+26/12 06:14 fiacoes: 550/656
+26/12 06:34 fiacoes: 600/656
+26/12 06:55 fiacoes: 650/656
+26/12 06:57 fiacoes: 656/656
+{
+ "completa": true,
+ "erro_finito": true,
+ "permaneceu_implica_parou_implica_entrou": true,
+ "mais_energia_nao_reduz_entrada": true,
+ "sinais_identicos": true
+}

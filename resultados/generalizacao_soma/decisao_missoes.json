@@ -1,0 +1,1158 @@
+{
+ "conferencias": {
+  "completa": true,
+  "erro_finito": true,
+  "permaneceu_implica_parou_implica_entrou": true,
+  "sinais_identicos": true
+ },
+ "decisoes": {
+  "F": {
+   "pesos_embaralhados|C1|erro": {
+    "ganho": 16.742354246425894,
+    "ic95": [
+     11.613019146550794,
+     22.46895830295154
+    ],
+    "classe": "superior",
+    "decide": true,
+    "fiacoes": 20,
+    "voos": 50
+   },
+   "pesos_embaralhados|C1|entrada": {
+    "ganho": -0.058000000000000024,
+    "ic95": [
+     -0.16899999999999998,
+     0.06300000000000003
+    ],
+    "classe": "inconclusiva",
+    "decide": false,
+    "fiacoes": 20,
+    "voos": 50
+   },
+   "pesos_embaralhados|C1|permanencia": {
+    "ganho": 0.039,
+    "ic95": [
+     -0.002,
+     0.1
+    ],
+    "classe": "nao_inferior",
+    "decide": true,
+    "fiacoes": 20,
+    "voos": 50
+   },
+   "embaralhado_blocos|C1|erro": {
+    "ganho": 18.354158181322727,
+    "ic95": [
+     12.779996676264188,
+     24.738008526582338
+    ],
+    "classe": "superior",
+    "decide": true,
+    "fiacoes": 20,
+    "voos": 50
+   },
+   "embaralhado_blocos|C1|entrada": {
+    "ganho": 0.0,
+    "ic95": [
+     -0.119025,
+     0.12999999999999998
+    ],
+    "classe": "inconclusiva",
+    "decide": false,
+    "fiacoes": 20,
+    "voos": 50
+   },
+   "embaralhado_blocos|C1|permanencia": {
+    "ganho": 0.039,
+    "ic95": [
+     -0.002,
+     0.1
+    ],
+    "classe": "nao_inferior",
+    "decide": true,
+    "fiacoes": 20,
+    "voos": 50
+   },
+   "uniforme_global|C1|erro": {
+    "ganho": 10.571941645211764,
+    "ic95": [
+     8.679450617216407,
+     12.532364139589431
+    ],
+    "classe": "superior",
+    "decide": true,
+    "fiacoes": 1,
+    "voos": 400
+   },
+   "uniforme_global|C1|entrada": {
+    "ganho": -0.024999999999999994,
+    "ic95": [
+     -0.07911276734956912,
+     0.029361523568474608
+    ],
+    "classe": "inconclusiva",
+    "decide": false,
+    "fiacoes": 1,
+    "voos": 400
+   },
+   "uniforme_global|C1|permanencia": {
+    "ganho": 0.04,
+    "ic95": [
+     0.019485064326051613,
+     0.06011692572369963
+    ],
+    "classe": "nao_inferior",
+    "decide": true,
+    "fiacoes": 1,
+    "voos": 400
+   },
+   "uniforme_blocos|C1|erro": {
+    "ganho": 11.395809589772858,
+    "ic95": [
+     9.518475543246836,
+     13.374474227327292
+    ],
+    "classe": "superior",
+    "decide": true,
+    "fiacoes": 1,
+    "voos": 400
+   },
+   "uniforme_blocos|C1|entrada": {
+    "ganho": -0.024999999999999994,
+    "ic95": [
+     -0.08126157847205778,
+     0.03151033469096325
+    ],
+    "classe": "inconclusiva",
+    "decide": false,
+    "fiacoes": 1,
+    "voos": 400
+   },
+   "uniforme_blocos|C1|permanencia": {
+    "ganho": 0.04,
+    "ic95": [
+     0.019485064326051613,
+     0.06011692572369963
+    ],
+    "classe": "nao_inferior",
+    "decide": true,
+    "fiacoes": 1,
+    "voos": 400
+   },
+   "pesos_embaralhados|C4|erro": {
+    "ganho": 16.610223156122625,
+    "ic95": [
+     11.50481082352505,
+     22.300757947947492
+    ],
+    "classe": "superior",
+    "decide": true,
+    "fiacoes": 20,
+    "voos": 50
+   },
+   "pesos_embaralhados|C4|entrada": {
+    "ganho": -0.041000000000000036,
+    "ic95": [
+     -0.16399999999999998,
+     0.09002499999999966
+    ],
+    "classe": "inconclusiva",
+    "decide": false,
+    "fiacoes": 20,
+    "voos": 50
+   },
+   "pesos_embaralhados|C4|permanencia": {
+    "ganho": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "classe": "equivalente",
+    "decide": true,
+    "fiacoes": 20,
+    "voos": 50
+   },
+   "embaralhado_blocos|C4|erro": {
+    "ganho": 18.176856363386005,
+    "ic95": [
+     12.668156457080293,
+     24.455095333108083
+    ],
+    "classe": "superior",
+    "decide": true,
+    "fiacoes": 20,
+    "voos": 50
+   },
+   "embaralhado_blocos|C4|entrada": {
+    "ganho": -0.0010000000000000009,
+    "ic95": [
+     -0.118,
+     0.12502499999999966
+    ],
+    "classe": "inconclusiva",
+    "decide": false,
+    "fiacoes": 20,
+    "voos": 50
+   },
+   "embaralhado_blocos|C4|permanencia": {
+    "ganho": -0.001,
+    "ic95": [
+     -0.006,
+     0.0
+    ],
+    "classe": "equivalente",
+    "decide": true,
+    "fiacoes": 20,
+    "voos": 50
+   },
+   "uniforme_global|C4|erro": {
+    "ganho": 10.742557688567636,
+    "ic95": [
+     8.842018122139677,
+     12.705080481063533
+    ],
+    "classe": "superior",
+    "decide": true,
+    "fiacoes": 1,
+    "voos": 400
+   },
+   "uniforme_global|C4|entrada": {
+    "ganho": -0.05499999999999999,
+    "ic95": [
+     -0.11005797204376125,
+     0.00060523572535328
+    ],
+    "classe": "inconclusiva",
+    "decide": false,
+    "fiacoes": 1,
+    "voos": 400
+   },
+   "uniforme_global|C4|permanencia": {
+    "ganho": 0.0425,
+    "ic95": [
+     0.02144253793471005,
+     0.06313457649315063
+    ],
+    "classe": "nao_inferior",
+    "decide": true,
+    "fiacoes": 1,
+    "voos": 400
+   },
+   "uniforme_blocos|C4|erro": {
+    "ganho": 11.418407836483082,
+    "ic95": [
+     9.532534479051769,
+     13.387414212584957
+    ],
+    "classe": "superior",
+    "decide": true,
+    "fiacoes": 1,
+    "voos": 400
+   },
+   "uniforme_blocos|C4|entrada": {
+    "ganho": 0.0050000000000000044,
+    "ic95": [
+     -0.05312151264894939,
+     0.06307176140516825
+    ],
+    "classe": "inconclusiva",
+    "decide": false,
+    "fiacoes": 1,
+    "voos": 400
+   },
+   "uniforme_blocos|C4|permanencia": {
+    "ganho": 0.0425,
+    "ic95": [
+     0.02144253793471005,
+     0.06313457649315063
+    ],
+    "classe": "nao_inferior",
+    "decide": true,
+    "fiacoes": 1,
+    "voos": 400
+   }
+  },
+  "relato": {
+   "D_menos_B|C1": {
+    "erro": {
+     "media": 4.356688497432,
+     "ic95": [
+      3.729091102772599,
+      4.975548244201166
+     ],
+     "classe_a_melhor": "inferior"
+    },
+    "entrada": {
+     "media": -0.17499999999999996,
+     "ic95": [
+      -0.2218525580182633,
+      -0.12640614844939835
+     ],
+     "so_a": 18,
+     "so_b": 88,
+     "classe_a_melhor": "inferior"
+    },
+    "permanencia": {
+     "media": -0.06249999999999999,
+     "ic95": [
+      -0.09202367689380793,
+      -0.03235443255892838
+     ],
+     "so_a": 6,
+     "so_b": 31,
+     "classe_a_melhor": "inconclusiva"
+    }
+   },
+   "D_menos_A|C1": {
+    "erro": {
+     "media": 13.059380787761167,
+     "ic95": [
+      12.382822777005998,
+      13.711962719358132
+     ],
+     "classe_a_melhor": "inferior"
+    },
+    "entrada": {
+     "media": -0.72,
+     "ic95": [
+      -0.7641064092452137,
+      -0.6687294116503089
+     ],
+     "so_a": 6,
+     "so_b": 294,
+     "classe_a_melhor": "inferior"
+    },
+    "permanencia": {
+     "media": -0.8624999999999999,
+     "ic95": [
+      -0.8949919014247493,
+      -0.821426009023012
+     ],
+     "so_a": 3,
+     "so_b": 348,
+     "classe_a_melhor": "inferior"
+    }
+   },
+   "A_menos_convencional|C1": {
+    "erro": {
+     "media": -0.006837482114626123,
+     "ic95": [
+      -0.008634133617476843,
+      -0.00502864275952222
+     ],
+     "classe_a_melhor": "equivalente"
+    },
+    "entrada": {
+     "media": 0.0,
+     "ic95": [
+      -0.006895043902237203,
+      0.006895043902237203
+     ],
+     "so_a": 0,
+     "so_b": 0,
+     "classe_a_melhor": "equivalente"
+    },
+    "permanencia": {
+     "media": -0.0050000000000000044,
+     "ic95": [
+      -0.014714053236208285,
+      0.00476380447998938
+     ],
+     "so_a": 0,
+     "so_b": 2,
+     "classe_a_melhor": "equivalente"
+    }
+   },
+   "D_menos_convencional|C1": {
+    "erro": {
+     "media": 13.052543305646541,
+     "ic95": [
+      12.374974248057711,
+      13.705397466201514
+     ],
+     "classe_a_melhor": "inferior"
+    },
+    "entrada": {
+     "media": -0.72,
+     "ic95": [
+      -0.7641064092452137,
+      -0.6687294116503089
+     ],
+     "so_a": 6,
+     "so_b": 294,
+     "classe_a_melhor": "inferior"
+    },
+    "permanencia": {
+     "media": -0.8674999999999999,
+     "ic95": [
+      -0.8994978363640111,
+      -0.826870322839969
+     ],
+     "so_a": 3,
+     "so_b": 350,
+     "classe_a_melhor": "inferior"
+    }
+   },
+   "B_menos_A|C1": {
+    "erro": {
+     "media": 8.702692290329166,
+     "ic95": [
+      8.035450051522687,
+      9.37568163073852
+     ],
+     "classe_a_melhor": "inferior"
+    },
+    "entrada": {
+     "media": -0.545,
+     "ic95": [
+      -0.5952012459839703,
+      -0.4893758684438906
+     ],
+     "so_a": 8,
+     "so_b": 226,
+     "classe_a_melhor": "inferior"
+    },
+    "permanencia": {
+     "media": -0.7999999999999999,
+     "ic95": [
+      -0.8388784728355261,
+      -0.7531613281594987
+     ],
+     "so_a": 5,
+     "so_b": 325,
+     "classe_a_melhor": "inferior"
+    }
+   },
+   "D_menos_B|C4": {
+    "erro": {
+     "media": 4.264443071065138,
+     "ic95": [
+      3.6427127534084085,
+      4.863608804869446
+     ],
+     "classe_a_melhor": "inferior"
+    },
+    "entrada": {
+     "media": -0.14750000000000002,
+     "ic95": [
+      -0.19608882267484753,
+      -0.09744351563361017
+     ],
+     "so_a": 25,
+     "so_b": 84,
+     "classe_a_melhor": "inferior"
+    },
+    "permanencia": {
+     "media": -0.065,
+     "ic95": [
+      -0.09856714577988553,
+      -0.03078608805096024
+     ],
+     "so_a": 11,
+     "so_b": 37,
+     "classe_a_melhor": "inconclusiva"
+    }
+   },
+   "D_menos_A|C4": {
+    "erro": {
+     "media": 12.338993457635924,
+     "ic95": [
+      11.62730723693449,
+      13.050284326642982
+     ],
+     "classe_a_melhor": "inferior"
+    },
+    "entrada": {
+     "media": -0.5625,
+     "ic95": [
+      -0.618018069270479,
+      -0.501384915804148
+     ],
+     "so_a": 21,
+     "so_b": 246,
+     "classe_a_melhor": "inferior"
+    },
+    "permanencia": {
+     "media": -0.715,
+     "ic95": [
+      -0.7593440815913497,
+      -0.6635414905479537
+     ],
+     "so_a": 6,
+     "so_b": 292,
+     "classe_a_melhor": "inferior"
+    }
+   },
+   "A_menos_convencional|C4": {
+    "erro": {
+     "media": -0.008301645577866721,
+     "ic95": [
+      -0.010835669264487322,
+      -0.0059277500902193405
+     ],
+     "classe_a_melhor": "equivalente"
+    },
+    "entrada": {
+     "media": 0.0,
+     "ic95": [
+      -0.006895043902237203,
+      0.006895043902237203
+     ],
+     "so_a": 0,
+     "so_b": 0,
+     "classe_a_melhor": "equivalente"
+    },
+    "permanencia": {
+     "media": -0.0025000000000000577,
+     "ic95": [
+      -0.010928730013447036,
+      0.005953605635337583
+     ],
+     "so_a": 0,
+     "so_b": 1,
+     "classe_a_melhor": "equivalente"
+    }
+   },
+   "D_menos_convencional|C4": {
+    "erro": {
+     "media": 12.330691812058058,
+     "ic95": [
+      11.619121870342001,
+      13.042962701526378
+     ],
+     "classe_a_melhor": "inferior"
+    },
+    "entrada": {
+     "media": -0.5625,
+     "ic95": [
+      -0.618018069270479,
+      -0.501384915804148
+     ],
+     "so_a": 21,
+     "so_b": 246,
+     "classe_a_melhor": "inferior"
+    },
+    "permanencia": {
+     "media": -0.7175,
+     "ic95": [
+      -0.7617259824368083,
+      -0.6661347140806047
+     ],
+     "so_a": 6,
+     "so_b": 293,
+     "classe_a_melhor": "inferior"
+    }
+   },
+   "B_menos_A|C4": {
+    "erro": {
+     "media": 8.074550386570788,
+     "ic95": [
+      7.39649186370199,
+      8.7761482630695
+     ],
+     "classe_a_melhor": "inferior"
+    },
+    "entrada": {
+     "media": -0.415,
+     "ic95": [
+      -0.47333148748326875,
+      -0.3525391592829004
+     ],
+     "so_a": 27,
+     "so_b": 193,
+     "classe_a_melhor": "inferior"
+    },
+    "permanencia": {
+     "media": -0.6499999999999999,
+     "ic95": [
+      -0.6992412123234155,
+      -0.5942911259850423
+     ],
+     "so_a": 11,
+     "so_b": 271,
+     "classe_a_melhor": "inferior"
+    }
+   }
+  },
+  "medias": [
+   {
+    "modelo": "A",
+    "familia": "nivel_A",
+    "condicao": "C0",
+    "erro_vetor": 0.004459852762333887,
+    "entrou_1.3": 1.0,
+    "permaneceu_1.3": 1.0
+   },
+   {
+    "modelo": "A",
+    "familia": "nivel_A",
+    "condicao": "C1",
+    "erro_vetor": 2.8127178363876033,
+    "entrou_1.3": 0.9525,
+    "permaneceu_1.3": 0.9025
+   },
+   {
+    "modelo": "A",
+    "familia": "nivel_A",
+    "condicao": "C4",
+    "erro_vetor": 3.5547979518940154,
+    "entrou_1.3": 0.8075,
+    "permaneceu_1.3": 0.7575
+   },
+   {
+    "modelo": "B",
+    "familia": "nivel_B",
+    "condicao": "C0",
+    "erro_vetor": 11.20099278139597,
+    "entrou_1.3": 0.39,
+    "permaneceu_1.3": 0.1
+   },
+   {
+    "modelo": "B",
+    "familia": "nivel_B",
+    "condicao": "C1",
+    "erro_vetor": 11.51541012671677,
+    "entrou_1.3": 0.4075,
+    "permaneceu_1.3": 0.1025
+   },
+   {
+    "modelo": "B",
+    "familia": "nivel_B",
+    "condicao": "C4",
+    "erro_vetor": 11.629348338464803,
+    "entrou_1.3": 0.3925,
+    "permaneceu_1.3": 0.1075
+   },
+   {
+    "modelo": "D",
+    "familia": "medida",
+    "condicao": "C0",
+    "erro_vetor": 15.274699862179364,
+    "entrou_1.3": 0.23,
+    "permaneceu_1.3": 0.07
+   },
+   {
+    "modelo": "D",
+    "familia": "medida",
+    "condicao": "C1",
+    "erro_vetor": 15.872098624148771,
+    "entrou_1.3": 0.2325,
+    "permaneceu_1.3": 0.04
+   },
+   {
+    "modelo": "D",
+    "familia": "medida",
+    "condicao": "C4",
+    "erro_vetor": 15.89379140952994,
+    "entrou_1.3": 0.245,
+    "permaneceu_1.3": 0.0425
+   },
+   {
+    "modelo": "convencional",
+    "familia": "",
+    "condicao": "C0",
+    "erro_vetor": 1.2744183400853995e-14,
+    "entrou_1.3": 1.0,
+    "permaneceu_1.3": 1.0
+   },
+   {
+    "modelo": "convencional",
+    "familia": "",
+    "condicao": "C1",
+    "erro_vetor": 2.8195553185022293,
+    "entrou_1.3": 0.9525,
+    "permaneceu_1.3": 0.9075
+   },
+   {
+    "modelo": "convencional",
+    "familia": "",
+    "condicao": "C4",
+    "erro_vetor": 3.563099597471882,
+    "entrou_1.3": 0.8075,
+    "permaneceu_1.3": 0.76
+   },
+   {
+    "modelo": "nulo",
+    "familia": "embaralhado_blocos",
+    "condicao": "C1",
+    "erro_vetor": 34.28074620040577,
+    "entrou_1.3": 0.22,
+    "permaneceu_1.3": 0.001
+   },
+   {
+    "modelo": "nulo",
+    "familia": "embaralhado_blocos",
+    "condicao": "C4",
+    "erro_vetor": 34.07785451909329,
+    "entrou_1.3": 0.241,
+    "permaneceu_1.3": 0.001
+   },
+   {
+    "modelo": "nulo",
+    "familia": "pesos_embaralhados",
+    "condicao": "C1",
+    "erro_vetor": 32.66894226550894,
+    "entrou_1.3": 0.278,
+    "permaneceu_1.3": 0.001
+   },
+   {
+    "modelo": "nulo",
+    "familia": "pesos_embaralhados",
+    "condicao": "C4",
+    "erro_vetor": 32.511221311829914,
+    "entrou_1.3": 0.281,
+    "permaneceu_1.3": 0.0
+   },
+   {
+    "modelo": "nulo",
+    "familia": "uniforme_blocos",
+    "condicao": "C1",
+    "erro_vetor": 27.26790821392163,
+    "entrou_1.3": 0.2575,
+    "permaneceu_1.3": 0.0
+   },
+   {
+    "modelo": "nulo",
+    "familia": "uniforme_blocos",
+    "condicao": "C4",
+    "erro_vetor": 27.312199246013023,
+    "entrou_1.3": 0.24,
+    "permaneceu_1.3": 0.0
+   },
+   {
+    "modelo": "nulo",
+    "familia": "uniforme_global",
+    "condicao": "C1",
+    "erro_vetor": 26.444040269360535,
+    "entrou_1.3": 0.2575,
+    "permaneceu_1.3": 0.0
+   },
+   {
+    "modelo": "nulo",
+    "familia": "uniforme_global",
+    "condicao": "C4",
+    "erro_vetor": 26.636349098097575,
+    "entrou_1.3": 0.3,
+    "permaneceu_1.3": 0.0
+   }
+  ]
+ },
+ "familias": [
+  "pesos_embaralhados",
+  "embaralhado_blocos"
+ ],
+ "metadados": {
+  "gerado_em": "2026-12-27T04:41:16.794242+00:00",
+  "duracao_s": 2585.739578,
+  "commit_git": "8e7da61e08aa8130f193469035f8b227caf021b0",
+  "plataforma": {
+   "sistema": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "omp": "1"
+  },
+  "config": {
+   "status": "congelado",
+   "saida": "resultados/generalizacao_soma",
+   "herda": {
+    "config/interface_fiacao.yaml": "6e1010f37a72160d59ed3f2ca33ba20c9458abe3bfe9045d33c6b59ac143aa9d",
+    "config/interface_soma.yaml": "f3f8f92d4bac57f027b8d1900fc72abfaf768556e7d13e9530713747c8468505",
+    "config/erro_distancia.yaml": "589a4cfba1ccf9cf69d9bbecbde482d1885822f7a572212944c6f14c62a97bd9",
+    "config/filtragem_equivalente.yaml": "7fb219077e074492e8bc581260b2826746f5fa3a4dd0898e1e976b77090200de",
+    "config/nulos.yaml": "f3007565ae83c4a610919e5cc61250f016cfdd700d9a4c49b9b4804e9609e715",
+    "resultados/interface_fiacao/final/regime.csv.gz": "ccd080f56bc7533cb51a8b6313511161a4fa8093109a4d4d5c99dd9190409514",
+    "resultados/interface_fiacao/final/decodificador.csv.gz": "514d8870d0208882b87176db2385fab32c970becbdbf475a82bdb441ece6ab3c",
+    "resultados/interface_fiacao/final/interfaces.json.gz": "37bde9174c8b2f241d800a54941957dbbba3972505be03716350a1266d92ef07",
+    "resultados/interface_fiacao/etapa3_interfaces.json": "0d74b430ab8441ecbd48756a77fc5a895cb466da899d3f91219a18b9d1e7af9a",
+    "resultados/interface_soma/etapa2_calibracao.json": "d1e3c0cb629869c331b66cab0a3fbbf92e5a5ab96f6955c09b45493bd29e39aa"
+   },
+   "dados_flywire": {
+    "data/processed/cx_v783_lim5/arestas.csv": "b35493fe02e697202df8d54713c2e27a801e61ea5e81613454417d5d5a9c31a9",
+    "data/processed/cx_v783_lim5/neuronios.csv": "3703f4ded8203c5782a2a31b3432616cb55bc941c85a70d6d53aff3a9d92a66a",
+    "data/processed/sinapses_v783/compartimentos_pfn.json": "c7d11cb797190b7fcf6ce73a5c024b79f7c4b8b202c60f639d323639e76738af",
+    "data/processed/fases_v783/fases_fb.csv": "91f205ebd71d80c8781535c0341c2e418b26e17aaa2035241d350fc98bc84a64",
+    "resultados/separacao_flywire_hemibrain/A1_flywire_validade_media/comparacao/conectoma/avaliacao_final.json": "2a6e49df6e777de8666da2c6da046358c6f7ec61a96eae04b4faee7a252a7751",
+    "resultados/separacao_flywire_hemibrain/A1_flywire_validade_media/comparacao/controle_fasores_ideais/avaliacao_final.json": "bedd32c33ccf1915799654a845da88ab51ed329b9a8169a1e2707181259f64d5",
+    "resultados/h2/flywire/A/calibracao_t2.json": "c94571a9e8e81fcc1164e583daf0de5e829b4bfa67c3b2eafc3113cb49ee3e58"
+   },
+   "conjuntos": {
+    "generalizacao": [
+     "flywire"
+    ],
+    "sensibilidade": [
+     "hemibrain",
+     "malecns"
+    ],
+    "relato_flywire": true
+   },
+   "calibracao": "interface_fiacao.yaml -> calibracao, sem mudança (funções de src/camada2/interface_nulos.py, congelado)",
+   "leituras": {
+    "L3": {
+     "fase": "anatomica",
+     "parametros": 12
+    },
+    "LW": {
+     "fase": "fiacao",
+     "parametros": 12
+    },
+    "LF": {
+     "fase": "funcional",
+     "parametros": "12 + uma fase por hΔB"
+    }
+   },
+   "relato_leituras": {
+    "ruido_rel": [
+     0.01,
+     0.05
+    ],
+    "realizacoes_ruido": 20,
+    "linear_otimo": "decodificador linear ótimo do PR #89 (19 hΔB + constante) na célula de L3, ruído 0, 1% e 5%",
+    "leituras_na_celula_de_L3": true
+   },
+   "avaliacao": "interface_fiacao.yaml -> avaliacao_estacionaria (grade regular, fora das amostras de calibração), sem mudança",
+   "metricas": [
+    "erro_cruzeiro",
+    "erro_geral"
+   ],
+   "G": {
+    "familias": [
+     "pesos_embaralhados",
+     "religado_graus",
+     "embaralhado_blocos",
+     "religado_blocos"
+    ],
+    "realizacoes": 200,
+    "regra": "estágio 1 do PR #89: p = (1 + nulos ≤ D)/(n + 1), Holm entre as 4 famílias por métrica; superior = p_Holm ≤ 0,05 E IC95 de mediana(nulos) − D todo acima de 1 m/100 m (bootstrap de fiações). Classes do PR #89. Um só conjunto: sem conjunção.",
+    "uniformes": [
+     "uniforme_global",
+     "uniforme_blocos"
+    ],
+    "missoes": {
+     "condicoes": [
+      "C1",
+      "C4"
+     ],
+     "voos_modelos": {
+      "C0": 100,
+      "C1": 400,
+      "C4": 400
+     },
+     "nulos": {
+      "realizacoes": 20,
+      "voos": 50
+     },
+     "uniformes_voos": 400,
+     "decidem": [
+      "erro",
+      "permanencia"
+     ],
+     "regra": "várias fiações: IC de média(nulos) − D reamostrando fiações e voos (ganho_cruzado do PR #89); uniformes: pareado por voo (bootstrap no erro, Bonett–Price na permanência). D × B, D × A, A × convencional e D × convencional: só relato, com as classes.",
+     "folga_energia": 1.3,
+     "sinal_lateral": "o do conjunto (FlyWire +1) para o circuito, o registro e a convencional; os conjuntos do PR #89 usam −1"
+    },
+    "leitura_final": "Generaliza ao FlyWire se D for superior às 4 famílias em erro_cruzeiro E, nas missões, superior em erro e permanência a toda família levada à missão e aos dois uniformes. Generaliza em parte se for superior a algumas famílias. Não generaliza se não for superior a nenhuma. erro_geral é decidido à parte (representação da velocidade em qualquer direção). Mesmo positivo, três animais não estimam a variação na espécie e o FlyWire tem defeitos de reconstrução conhecidos (LNO2 direito outlier_seg; contagens 2–10× menores na PB e no NO).\n"
+   },
+   "P": {
+    "principal": {
+     "amplitude": 0.3,
+     "forma": "aresta",
+     "realizacoes": 100
+    },
+    "relato": [
+     {
+      "amplitude": 0.15,
+      "forma": "aresta",
+      "realizacoes": 50
+     },
+     {
+      "amplitude": 0.5,
+      "forma": "aresta",
+      "realizacoes": 50
+     },
+     {
+      "amplitude": 0.3,
+      "forma": "bloco",
+      "realizacoes": 50
+     },
+     {
+      "amplitude": 0.3,
+      "forma": "aresta",
+      "realizacoes": 50,
+      "conjunto": "flywire"
+     }
+    ],
+    "nulos_referencia": "os nulos novos de L (100 por família, leitura L3), na mesma plataforma",
+    "P1_vantagem": "Por família e métrica: ganho = mediana(nulos) − mediana(D perturbado), IC95 reamostrando nulos e perturbações independentemente; e AUC = P(D perturbado < nulo), com IC95 pelo mesmo bootstrap. Superior se o IC do ganho fica todo acima de 1 m/100 m E o limite inferior do IC da AUC passa de 0,95. Senão, classe pelo IC do ganho (classes do PR #89). Conjunção nos dois conectomas.\n",
+    "P2_estabilidade": "mediana(D perturbado) − D, IC95 reamostrando perturbações, classes do PR #89 com margem 1 (equivalente = a perturbação não muda D além de 1 m/100 m). Conjunção nos dois conectomas.\n",
+    "leitura_final": "A vantagem resiste a ±30% se P1 for superior nas 4 famílias, nas duas métricas. P2 diz se o desempenho absoluto de D também resiste.\n"
+   },
+   "L": {
+    "familias": [
+     "pesos_embaralhados",
+     "religado_graus",
+     "embaralhado_blocos",
+     "religado_blocos"
+    ],
+    "realizacoes": 100,
+    "leituras_decidem": [
+     "L3",
+     "LW",
+     "LF"
+    ],
+    "regra": "a do estágio 1 do PR #89 em cada leitura e métrica: Holm entre as 4 famílias dentro de (conjunto, métrica, leitura); conjunção nos dois conectomas. Sem correção entre leituras nem entre métricas (declarado).",
+    "em_D": "L3 × LW × LF em D: uma fiação determinística, sem IC; só relato",
+    "leitura_final": "A vantagem não depende de supor a fase anatômica de D se D for superior às 4 famílias com LW nas duas métricas. Com LF (fases medidas na calibração), o PR #89 já mostrou nulos iguais a D em voo frontal: o resultado em erro_cruzeiro com LF não é previsão nova.\n"
+   },
+   "M": {
+    "M1_associacoes": {
+     "propriedades": [
+      "alinhamento_PFNd",
+      "alinhamento_PFNv",
+      "cv_total_por_hdb",
+      "alinhamento_fase_fiacao",
+      "fracao_arestas_originais",
+      "peso_PFN_PFN_rel",
+      "peso_hdb_rec_rel"
+     ]
+    },
+    "M2_necessidade": {
+     "blocos": [
+      "PFN_hdb",
+      "PFN_PFN",
+      "hdb_hdb",
+      "hdb_PFN"
+     ],
+     "embaralhar": 20,
+     "uniformizar": 1
+    },
+    "M3_suficiencia": {
+     "nulo": "religado_graus",
+     "realizacoes": 20,
+     "manipulacoes": [
+      "transplante_PFN_hdb",
+      "totais_hdb_iguais"
+     ]
+    }
+   },
+   "controles": {
+    "reproducao_pr89": {
+     "conjuntos": [
+      "hemibrain",
+      "malecns"
+     ],
+     "fiacoes": "D e a semente 17101 de cada família (já publicadas)",
+     "tolerancia_abs": 1e-05
+    },
+    "dinamica": {
+     "modelos": "D, B e A do FlyWire e D dos outros dois",
+     "tolerancia_rel": 0.001
+    },
+    "bussola_parada_D": {
+     "erro_cruzeiro_min": 50.0
+    },
+    "integridade": [
+     "completa",
+     "erro_finito",
+     "fiacoes_distintas",
+     "nenhuma_fiacao_publicada",
+     "graus_igual_graus_ei",
+     "perturbadas_diferentes_de_D",
+     "D_recalibrado_igual_ao_publicado"
+    ],
+    "pareamento_missoes": "mesma assinatura dos sinais filtrados por lote de voos em todos os modelos",
+    "conferencia_independente": "erro_cruzeiro e erro_geral recalculados por código independente, a partir das estimativas na grade gravadas para D, uniformes e as 10 primeiras fiações de cada família e conjunto (tolerância 1e-9); decisões recalculadas por código independente (classes iguais)"
+   },
+   "margens": {
+    "erro": 1.0,
+    "entrada": 0.05,
+    "permanencia": 0.05
+   },
+   "alfa": 0.05,
+   "bootstrap": 10000,
+   "semente_bootstrap": 19699,
+   "processos": 4,
+   "lote_voos": 50,
+   "congelado": {
+    "config/etapa3.yaml": "620d21349d445a5aed53cd4ea018fafdd32e94190d69ef3844563b0fc6fe449e",
+    "config/h2.yaml": "80a698e7a2c594155cfe0ed76059f9db7561dacd708cef37830a5f6e9d035a47",
+    "config/h3.yaml": "d047b97793fb5b2d6a628492dc75c4638202ba031539a1fce27bf5144be66213",
+    "config/hemibrain.yaml": "1e58920dd9aa0df444c2917ec05047ae46d7bdd0a16e98860ac13d7b3101688b",
+    "config/malecns.yaml": "f90cf50f7a16de4e1fd07065b29b2d165ff75d19afc51fc1184731ac6318369a",
+    "config/simulador.yaml": "cf88b85d1bac86b6fc62816edf9a1265f73b18f664a5ec9a088b548675976f62",
+    "data/processed/cx_hemibrain_lim5/arestas.csv": "45299d4038003c73f69256c7f406f763a3fb9ce2ade0ec181603d2b3362d22c4",
+    "data/processed/cx_hemibrain_lim5/compartimentos_pfn.json": "9096eea9cd2beb1607304898bd033c87f106f051a75011bbed9e79362c12f431",
+    "data/processed/cx_hemibrain_lim5/neuronios.csv": "208529ec43dba686de500d4e031472907376a58289b622cc25f968bd321e24f0",
+    "data/processed/cx_malecns_lim5/arestas.csv": "bff8c1b15fef651d92dfd1816f1bddbd0010a9fcdfdcf0b3dc5ef044c50bc74c",
+    "data/processed/cx_malecns_lim5/compartimentos_pfn.json": "c936f2de4d3dd0cc9e6a53dcd56b3764d4322b6f4d2433f6ca990174aea319b6",
+    "data/processed/cx_malecns_lim5/neuronios.csv": "b0bb874d0f72a3e09e6c48e43895f8ee5fa462c0c75a59dc106c985270e66383",
+    "data/processed/fases_hemibrain/fases_fb.csv": "ac3dae5ea17dfb1095d81ce314b4ba7394020aad43bc7bb6bf88efb3921db002",
+    "data/processed/fases_malecns/fases_fb.csv": "f41f112521662250553c290740d8d12bf4f617c7fb8a9b081b9c7e5cbdeab4f6",
+    "resultados/interface_fiacao/etapa3_interfaces.json": "0d74b430ab8441ecbd48756a77fc5a895cb466da899d3f91219a18b9d1e7af9a",
+    "scripts/generalizacao_soma_conferencia.py": "e8c6fc2bd44b0c350145e8b9cfa2d18fdd67450f534706ef9a8090bdcf827488",
+    "scripts/generalizacao_soma_tabelas.py": "c587922debb5ef2bcb50df67eb092f12e6e81d88298d4d0531b259eece0a1a2d",
+    "src/camada1/modelos_nulos.py": "0c04347bd4bd010be497f7872e9bf726286d524dcbc1343bd4ba6a21c98dd112",
+    "src/camada2/calibracao.py": "fdeead131413997fe32085d31a67530fcdf77298e08ed40c3c7300f94a608d47",
+    "src/camada2/circuito.py": "a88c6829490233afae818d090d2ed6f24682ef844add4eda2921ac2b0f779f28",
+    "src/camada2/compartimentos.py": "dc4d0fb05dc9f0315691954e3b6dff0b701c4899d9649b125d5e7829734423c9",
+    "src/camada2/controle_positivo.py": "494ab1e0e9e05e00fc9dc93df96fe6f8d9c23153a8b99e4eebfa87d94966106e",
+    "src/camada2/erro_distancia_diagnostico.py": "3078a9a08c03b9650a72de607732334e6d3ba4b5be36c20ff0adca0b3d54f327",
+    "src/camada2/etapa2_bussola.py": "e652ccc045385ae5734760c2148f944bf85467d5c7146c23d3968264bab3cb29",
+    "src/camada2/etapa3_deslocamento.py": "d7f8f7703a3b797d3a4dbabfe3577cd2e1b744069f4e5b68a67d66a31f6beebc",
+    "src/camada2/etapa3_dinamico.py": "2bc5036dc1b1f310764e27cfab38e393ade4d754dff07f3cf996000d10ca7333",
+    "src/camada2/etapa3_entradas.py": "0d87160eaa63b78cec4a009620da5ff8d63e6f3ee153659f68957b4ef297c9a5",
+    "src/camada2/filtragem_equivalente.py": "f25e26dcf6b45f6a583189da1704dbb9b43f60c3a6d94cadc4be0eca2675030c",
+    "src/camada2/generalizacao_soma.py": "c8bfd65902044f4624215550160434a219d1a69bea89ebe26b9cc212670de6f1",
+    "src/camada2/h2_substrato.py": "59dbb0cb3d3402dd434f9086e2e7d055ad49af7bd8c903e1cfbe822d606176f8",
+    "src/camada2/interface_avaliacao.py": "055aeb6b10ffdf464b62516d556e093e5366f8123a3928a24fe8b2aa7c1ee14b",
+    "src/camada2/interface_comparacao.py": "99deebdc6bee20bd93d2dc7193ef58a01b256ebca0b0d19cda2abe02ba40c98d",
+    "src/camada2/interface_decodificador.py": "d2bd89f4d1970deb7a4402dfdf2e959fb1713e65686f41337a3a2f50b1d17245",
+    "src/camada2/interface_ensaios.py": "3a437432c6c5464c1f792d2d8f75eb0a7a9ffeaf0a1f7a11589a22bc1c503ceb",
+    "src/camada2/interface_execucao.py": "8f01d186221687e51f7993530fba93f8eff1b97ba0aca7be567ef810029b5b55",
+    "src/camada2/interface_leitura.py": "504e7947e0357cf4b7d8e36e4bf5dab59e587cb1195a26670471c0673e72154e",
+    "src/camada2/interface_missao.py": "342501e2614d1d22221b5440f5a8fc2647e435ddaba7e3e7628ec43c6cc882b9",
+    "src/camada2/interface_nulos.py": "2794e425fc93508c6ecc63921b3e761e6885c7df3b409c56e4d19c32e125790a",
+    "src/camada2/interface_pareada.py": "bfff6ae7a903be60bf83701dca5080018052c63d5ccde7dcea08f23c2c457b8c",
+    "src/camada2/interface_prospectiva.py": "6e0a202502fb0589d394a35a06373014451e0d46cd400edc130e5e31478d1803",
+    "src/camada2/interface_soma.py": "261f12fec02d9f6cce12ddf863400c393e658e02811cbcd8bf5f14b3c903b80e",
+    "src/camada2/modelo_taxa.py": "11baaa8181bc1eba02233bb1c2eb298f84d74267f78919d925a4c33fddef8940",
+    "src/camada2/p3_seguir_pista.py": "b06cf0b415bfaed79f27bad5dd6582b055e636c97147c5ef630e12299e07b192",
+    "src/camada2/protocolos.py": "fddd0e27f4f96847531e9b10248b9b05ec3e1ca10e59a73bc8a244862eae1314",
+    "src/camada2/retorno_reto.py": "f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36",
+    "tests/test_generalizacao_soma.py": "19ff4205b69e8007b2e617b7ff7103bef877a373a11158bf025ea8c7e6a4a443"
+   },
+   "sementes": {
+    "calibracao": {
+     "inicio": 15001,
+     "n": 80
+    },
+    "ensaio_voos": {
+     "inicio": 15101,
+     "n": 100
+    },
+    "ensaio_nulos": {
+     "inicio": 17001,
+     "n": 50
+    },
+    "nulos": {
+     "inicio": 19001,
+     "n": 200
+    },
+    "perturbacao_030": {
+     "inicio": 19301,
+     "n": 100
+    },
+    "perturbacao_015": {
+     "inicio": 19401,
+     "n": 50
+    },
+    "perturbacao_050": {
+     "inicio": 19451,
+     "n": 50
+    },
+    "perturbacao_blocos_030": {
+     "inicio": 19551,
+     "n": 50
+    },
+    "mecanismo_blocos": {
+     "inicio": 19601,
+     "n": 20
+    },
+    "mecanismo_transplante": {
+     "inicio": 19621,
+     "n": 20
+    },
+    "ruido": {
+     "inicio": 19691,
+     "n": 1
+    },
+    "voos": {
+     "inicio": 21001,
+     "n": 400
+    }
+   },
+   "historico": [
+    {
+     "data": "2026-12-27",
+     "mudanca": "protocolo registrado antes de calcular qualquer erro do FlyWire (D, B, A ou nulos), de qualquer D perturbado e de qualquer fiação com as sementes 19001–21400. Já vistos: docs/separacao_flywire_hemibrain.md (T2 negativo no FlyWire), H2 do FlyWire (D limpo 80 m/100 m), PRs #76, #83, #84 e #89; a estrutura dos três subcircuitos (arestas e sinapses por bloco); o alinhamento da fase LW com a anatômica em D (0,93; 0,91; 0,82), calculado DEPOIS de fixar a definição; a reprodução de D e da semente 17101 do PR #89 na nuvem (diferenças ≤ 5e-7); no FlyWire, só que D carrega e que o ponto de operação na célula 0,5/todos atinge a folga pela regra; tempo de missão com sementes de custo, sem ler erros."
+    },
+    {
+     "data": "2026-12-27",
+     "mudanca": "CONGELAMENTO do código antes da execução final. Depois do registro (0b3fd78) só mudou implementação, nenhuma pergunta, regra, margem, tamanho ou semente: (1) as fiações da conferência independente gravam as métricas em precisão completa (o CSV guarda 9 algarismos); (2) uniformizar_* não sorteia (semente −1); (3) o ensaio troca a conferência nenhuma_fiacao_publicada por ensaio_acusou_fiacoes_publicadas, porque usa de propósito sementes publicadas (17001–17002). O ensaio rodou com 2 fiações por família e passou em todas as conferências, inclusive a reprodução do PR #89 (D e semente 17101). O ensaio calculou D, A e B do FlyWire com nulos já vistos; os erros não foram lidos. Custo estimado na nuvem (4 processos): regime cerca de 4 h; missões cerca de 1 h."
+    }
+   ]
+  },
+  "sha256": {
+   "config/erro_distancia.yaml": "589a4cfba1ccf9cf69d9bbecbde482d1885822f7a572212944c6f14c62a97bd9",
+   "src/camada2/retorno_reto.py": "f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36",
+   "src/camada2/erro_distancia_diagnostico.py": "3078a9a08c03b9650a72de607732334e6d3ba4b5be36c20ff0adca0b3d54f327",
+   "src/camada2/h2_substrato.py": "59dbb0cb3d3402dd434f9086e2e7d055ad49af7bd8c903e1cfbe822d606176f8",
+   "config/h2.yaml": "80a698e7a2c594155cfe0ed76059f9db7561dacd708cef37830a5f6e9d035a47",
+   "config/h3.yaml": "d047b97793fb5b2d6a628492dc75c4638202ba031539a1fce27bf5144be66213",
+   "config/simulador.yaml": "cf88b85d1bac86b6fc62816edf9a1265f73b18f664a5ec9a088b548675976f62",
+   "config/etapa3.yaml": "620d21349d445a5aed53cd4ea018fafdd32e94190d69ef3844563b0fc6fe449e",
+   "config/hemibrain.yaml": "1e58920dd9aa0df444c2917ec05047ae46d7bdd0a16e98860ac13d7b3101688b",
+   "data/processed/cx_hemibrain_lim5/arestas.csv": "45299d4038003c73f69256c7f406f763a3fb9ce2ade0ec181603d2b3362d22c4",
+   "data/processed/fases_hemibrain/fases_fb.csv": "ac3dae5ea17dfb1095d81ce314b4ba7394020aad43bc7bb6bf88efb3921db002",
+   "config/malecns.yaml": "f90cf50f7a16de4e1fd07065b29b2d165ff75d19afc51fc1184731ac6318369a",
+   "data/processed/cx_malecns_lim5/arestas.csv": "bff8c1b15fef651d92dfd1816f1bddbd0010a9fcdfdcf0b3dc5ef044c50bc74c",
+   "data/processed/fases_malecns/fases_fb.csv": "f41f112521662250553c290740d8d12bf4f617c7fb8a9b081b9c7e5cbdeab4f6"
+  },
+  "impressao": {
+   "config": "f249f3cc3d1748ebe55dd48784dcc4bcf4b38c3f52d759c82c50a6b6a29e000c",
+   "codigo": {
+    "config/etapa3.yaml": "620d21349d445a5aed53cd4ea018fafdd32e94190d69ef3844563b0fc6fe449e",
+    "config/h2.yaml": "80a698e7a2c594155cfe0ed76059f9db7561dacd708cef37830a5f6e9d035a47",
+    "config/h3.yaml": "d047b97793fb5b2d6a628492dc75c4638202ba031539a1fce27bf5144be66213",
+    "config/hemibrain.yaml": "1e58920dd9aa0df444c2917ec05047ae46d7bdd0a16e98860ac13d7b3101688b",
+    "config/malecns.yaml": "f90cf50f7a16de4e1fd07065b29b2d165ff75d19afc51fc1184731ac6318369a",
+    "config/simulador.yaml": "cf88b85d1bac86b6fc62816edf9a1265f73b18f664a5ec9a088b548675976f62",
+    "data/processed/cx_hemibrain_lim5/arestas.csv": "45299d4038003c73f69256c7f406f763a3fb9ce2ade0ec181603d2b3362d22c4",
+    "data/processed/cx_hemibrain_lim5/compartimentos_pfn.json": "9096eea9cd2beb1607304898bd033c87f106f051a75011bbed9e79362c12f431",
+    "data/processed/cx_hemibrain_lim5/neuronios.csv": "208529ec43dba686de500d4e031472907376a58289b622cc25f968bd321e24f0",
+    "data/processed/cx_malecns_lim5/arestas.csv": "bff8c1b15fef651d92dfd1816f1bddbd0010a9fcdfdcf0b3dc5ef044c50bc74c",
+    "data/processed/cx_malecns_lim5/compartimentos_pfn.json": "c936f2de4d3dd0cc9e6a53dcd56b3764d4322b6f4d2433f6ca990174aea319b6",
+    "data/processed/cx_malecns_lim5/neuronios.csv": "b0bb874d0f72a3e09e6c48e43895f8ee5fa462c0c75a59dc106c985270e66383",
+    "data/processed/fases_hemibrain/fases_fb.csv": "ac3dae5ea17dfb1095d81ce314b4ba7394020aad43bc7bb6bf88efb3921db002",
+    "data/processed/fases_malecns/fases_fb.csv": "f41f112521662250553c290740d8d12bf4f617c7fb8a9b081b9c7e5cbdeab4f6",
+    "resultados/interface_fiacao/etapa3_interfaces.json": "0d74b430ab8441ecbd48756a77fc5a895cb466da899d3f91219a18b9d1e7af9a",
+    "scripts/generalizacao_soma_conferencia.py": "e8c6fc2bd44b0c350145e8b9cfa2d18fdd67450f534706ef9a8090bdcf827488",
+    "scripts/generalizacao_soma_tabelas.py": "c587922debb5ef2bcb50df67eb092f12e6e81d88298d4d0531b259eece0a1a2d",
+    "src/camada1/modelos_nulos.py": "0c04347bd4bd010be497f7872e9bf726286d524dcbc1343bd4ba6a21c98dd112",
+    "src/camada2/calibracao.py": "fdeead131413997fe32085d31a67530fcdf77298e08ed40c3c7300f94a608d47",
+    "src/camada2/circuito.py": "a88c6829490233afae818d090d2ed6f24682ef844add4eda2921ac2b0f779f28",
+    "src/camada2/compartimentos.py": "dc4d0fb05dc9f0315691954e3b6dff0b701c4899d9649b125d5e7829734423c9",
+    "src/camada2/controle_positivo.py": "494ab1e0e9e05e00fc9dc93df96fe6f8d9c23153a8b99e4eebfa87d94966106e",
+    "src/camada2/erro_distancia_diagnostico.py": "3078a9a08c03b9650a72de607732334e6d3ba4b5be36c20ff0adca0b3d54f327",
+    "src/camada2/etapa2_bussola.py": "e652ccc045385ae5734760c2148f944bf85467d5c7146c23d3968264bab3cb29",
+    "src/camada2/etapa3_deslocamento.py": "d7f8f7703a3b797d3a4dbabfe3577cd2e1b744069f4e5b68a67d66a31f6beebc",
+    "src/camada2/etapa3_dinamico.py": "2bc5036dc1b1f310764e27cfab38e393ade4d754dff07f3cf996000d10ca7333",
+    "src/camada2/etapa3_entradas.py": "0d87160eaa63b78cec4a009620da5ff8d63e6f3ee153659f68957b4ef297c9a5",
+    "src/camada2/filtragem_equivalente.py": "f25e26dcf6b45f6a583189da1704dbb9b43f60c3a6d94cadc4be0eca2675030c",
+    "src/camada2/generalizacao_soma.py": "c8bfd65902044f4624215550160434a219d1a69bea89ebe26b9cc212670de6f1",
+    "src/camada2/h2_substrato.py": "59dbb0cb3d3402dd434f9086e2e7d055ad49af7bd8c903e1cfbe822d606176f8",
+    "src/camada2/interface_avaliacao.py": "055aeb6b10ffdf464b62516d556e093e5366f8123a3928a24fe8b2aa7c1ee14b",
+    "src/camada2/interface_comparacao.py": "99deebdc6bee20bd93d2dc7193ef58a01b256ebca0b0d19cda2abe02ba40c98d",
+    "src/camada2/interface_decodificador.py": "d2bd89f4d1970deb7a4402dfdf2e959fb1713e65686f41337a3a2f50b1d17245",
+    "src/camada2/interface_ensaios.py": "3a437432c6c5464c1f792d2d8f75eb0a7a9ffeaf0a1f7a11589a22bc1c503ceb",
+    "src/camada2/interface_execucao.py": "8f01d186221687e51f7993530fba93f8eff1b97ba0aca7be567ef810029b5b55",
+    "src/camada2/interface_leitura.py": "504e7947e0357cf4b7d8e36e4bf5dab59e587cb1195a26670471c0673e72154e",
+    "src/camada2/interface_missao.py": "342501e2614d1d22221b5440f5a8fc2647e435ddaba7e3e7628ec43c6cc882b9",
+    "src/camada2/interface_nulos.py": "2794e425fc93508c6ecc63921b3e761e6885c7df3b409c56e4d19c32e125790a",
+    "src/camada2/interface_pareada.py": "bfff6ae7a903be60bf83701dca5080018052c63d5ccde7dcea08f23c2c457b8c",
+    "src/camada2/interface_prospectiva.py": "6e0a202502fb0589d394a35a06373014451e0d46cd400edc130e5e31478d1803",
+    "src/camada2/interface_soma.py": "261f12fec02d9f6cce12ddf863400c393e658e02811cbcd8bf5f14b3c903b80e",
+    "src/camada2/modelo_taxa.py": "11baaa8181bc1eba02233bb1c2eb298f84d74267f78919d925a4c33fddef8940",
+    "src/camada2/p3_seguir_pista.py": "b06cf0b415bfaed79f27bad5dd6582b055e636c97147c5ef630e12299e07b192",
+    "src/camada2/protocolos.py": "fddd0e27f4f96847531e9b10248b9b05ec3e1ca10e59a73bc8a244862eae1314",
+    "src/camada2/retorno_reto.py": "f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36",
+    "tests/test_generalizacao_soma.py": "19ff4205b69e8007b2e617b7ff7103bef877a373a11158bf025ea8c7e6a4a443"
+   }
+  }
+ },
+ "sha256_saidas": {
+  "fiacoes.json.gz": "8cf2d34c969618f3e7e32f2a98d91db155afc6638f7250a77d39773655385a63",
+  "missoes.csv.gz": "fc882c42a564ad80810a03f92f8debe9633e24958ac3aa47b5eeee0a7274040f",
+  "regime.csv.gz": "851db599da297669db40dfb42e5f5ed476400e7618b6243c3877918df77c870f"
+ }
+}

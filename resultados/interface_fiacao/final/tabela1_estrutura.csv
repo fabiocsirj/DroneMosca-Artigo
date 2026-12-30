@@ -1,0 +1,15 @@
+conjunto,familia,total_PFNd,vetorial_PFNd,total_PFNv,vetorial_PFNv,cv_total_por_hdb
+hemibrain,embaralhado_blocos,0.4203,0.021898,0.070843,0.063281,0.18188
+hemibrain,medida,0.41581,0.085239,0.069247,0.064412,0.035913
+hemibrain,pesos_embaralhados,0.22251,0.014437,0.058393,0.052117,0.2398
+hemibrain,religado_blocos,0.4199,0.028178,0.070879,0.0097411,0.18665
+hemibrain,religado_graus,0.21141,0.018525,0.10606,0.011675,0.23345
+hemibrain,uniforme_blocos,0.42023,0.0089852,0.070854,0.063267,0.1188
+hemibrain,uniforme_global,0.22301,0.0047683,0.058694,0.05241,0.12557
+malecns,embaralhado_blocos,0.46962,0.028827,0.10114,0.085773,0.24236
+malecns,medida,0.46093,0.097567,0.099853,0.090522,0.028563
+malecns,pesos_embaralhados,0.2462,0.018645,0.075129,0.064494,0.28079
+malecns,religado_blocos,0.46974,0.035644,0.10096,0.01377,0.24316
+malecns,religado_graus,0.2365,0.022355,0.12363,0.013673,0.26527
+malecns,uniforme_blocos,0.46963,0.016071,0.10103,0.08558,0.19207
+malecns,uniforme_global,0.24697,0.0084515,0.075063,0.063587,0.19283

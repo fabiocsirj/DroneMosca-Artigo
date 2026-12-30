@@ -1,0 +1,22 @@
+{
+  "fonte": "traced-roi-connections.csv (ROIs primárias)",
+  "config": {
+    "roi_ganho": "^NO"
+  },
+  "fracao_ganho": {
+    "PFNd|PFNd": 0.9254850807109082,
+    "PFNd|PFNv": 0.9047619047619048,
+    "PFNv|PFNd": 0.1485148514851485,
+    "PFNv|PFNv": 0.9828771929824561,
+    "hDeltaB|PFNd": 0.0,
+    "hDeltaB|PFNv": 0.0
+  },
+  "n_sinapses": {
+    "PFNd|PFNd": 6133,
+    "PFNd|PFNv": 21,
+    "PFNv|PFNd": 202,
+    "PFNv|PFNv": 7125,
+    "hDeltaB|PFNd": 222,
+    "hDeltaB|PFNv": 17
+  }
+}

@@ -1,0 +1,1010 @@
+{
+ "escolhas": {
+  "hemibrain|A|comum": {
+   "conjunto": "hemibrain",
+   "nivel": "A",
+   "ponto": "anterior",
+   "fracao": 0.5,
+   "alvo": "todos",
+   "leitura": "um_ganho",
+   "convergiu": 1.0,
+   "J_m": 47.51592171540214,
+   "erro_cruzeiro_m_por_100m": 2.0937305806656474,
+   "erro_cruzeiro_m_s": 0.2512476696798777,
+   "erro_manobra_m_s": 0.09402169545278112,
+   "repouso_m_s": 3.700273799147735e-14,
+   "coef": [
+    [
+     195.41023748387533,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     195.41023748387533,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 20.264393796653234,
+    "g_no": 4.31151842190748,
+    "g_bussola": 71.9979876789577,
+    "entrada_tonica": 6.407953886879175,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "hemibrain|A|por_modelo": {
+   "conjunto": "hemibrain",
+   "nivel": "A",
+   "ponto": "regime",
+   "fracao": 1.0,
+   "alvo": "todos",
+   "leitura": "um_ganho",
+   "convergiu": 1.0,
+   "J_m": 0.10161498635278084,
+   "erro_cruzeiro_m_por_100m": 0.00445700314364065,
+   "erro_cruzeiro_m_s": 0.000534840377236878,
+   "erro_manobra_m_s": 0.0002079150941992543,
+   "repouso_m_s": 9.377902816967928e-14,
+   "coef": [
+    [
+     426.64129026259485,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     426.64129026259485,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 8.764937261787953,
+    "g_no": 4.31151842190748,
+    "g_bussola": 39.97680072812804,
+    "entrada_tonica": 7.116018207427512,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "hemibrain|A|por_modelo_leitura": {
+   "conjunto": "hemibrain",
+   "nivel": "A",
+   "ponto": "regime",
+   "fracao": 1.0,
+   "alvo": "todos",
+   "leitura": "calibrada",
+   "convergiu": 1.0,
+   "J_m": 0.10432224321441798,
+   "erro_cruzeiro_m_por_100m": 0.004560021988736463,
+   "erro_cruzeiro_m_s": 0.0005472026386483756,
+   "erro_manobra_m_s": 0.00021869641999334609,
+   "repouso_m_s": 9.378012867796937e-14,
+   "coef": [
+    [
+     426.643524427613,
+     -0.0066828913721336996,
+     0.0006505360464140451,
+     -0.00016050230954901557,
+     6.997391120424195e-05,
+     -0.00017903674362465581
+    ],
+    [
+     -0.005934872139340804,
+     426.6374846221819,
+     -3.916401269840867e-06,
+     -0.00042574469600890576,
+     0.00127001257627206,
+     -0.0003165268613700923
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 8.764937261787953,
+    "g_no": 4.31151842190748,
+    "g_bussola": 39.97680072812804,
+    "entrada_tonica": 7.116018207427512,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "hemibrain|B|comum": {
+   "conjunto": "hemibrain",
+   "nivel": "B",
+   "ponto": "anterior",
+   "fracao": 0.5,
+   "alvo": "todos",
+   "leitura": "um_ganho",
+   "convergiu": 1.0,
+   "J_m": 407.01180564529307,
+   "erro_cruzeiro_m_por_100m": 16.54661949419759,
+   "erro_cruzeiro_m_s": 1.9855943393037108,
+   "erro_manobra_m_s": 1.2679891595810553,
+   "repouso_m_s": 0.43997503743599464,
+   "coef": [
+    [
+     168.90441975405867,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     168.90441975405867,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 22.94562615804105,
+    "g_no": 4.31151842190748,
+    "g_bussola": 65.37296887970415,
+    "entrada_tonica": 5.254470014162775,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "hemibrain|B|por_modelo": {
+   "conjunto": "hemibrain",
+   "nivel": "B",
+   "ponto": "regime",
+   "fracao": 0.5,
+   "alvo": "todos",
+   "leitura": "um_ganho",
+   "convergiu": 1.0,
+   "J_m": 407.3717883820799,
+   "erro_cruzeiro_m_por_100m": 16.570415629774182,
+   "erro_cruzeiro_m_s": 1.9884498755729019,
+   "erro_manobra_m_s": 1.2660568250822295,
+   "repouso_m_s": 0.4373379727739829,
+   "coef": [
+    [
+     171.79086963387158,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     171.79086963387158,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 22.549011379479875,
+    "g_no": 4.31151842190748,
+    "g_bussola": 65.37296887969981,
+    "entrada_tonica": 5.254470014162426,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "hemibrain|B|por_modelo_leitura": {
+   "conjunto": "hemibrain",
+   "nivel": "B",
+   "ponto": "regime",
+   "fracao": 0.75,
+   "alvo": "pfn",
+   "leitura": "calibrada",
+   "convergiu": 1.0,
+   "J_m": 99.56481337129264,
+   "erro_cruzeiro_m_por_100m": 3.983244629229899,
+   "erro_cruzeiro_m_s": 0.4779893555075878,
+   "erro_manobra_m_s": 0.3316650808952694,
+   "repouso_m_s": 0.03527992414537055,
+   "coef": [
+    [
+     67.17490502874038,
+     1.6132050411436991,
+     10.83889687005989,
+     -2.310089296749108,
+     -13.852832256109593,
+     -2.871448020832145
+    ],
+    [
+     0.6603209436335257,
+     64.89708797999046,
+     0.9515786345558119,
+     9.984428024818248,
+     -5.877424307669166,
+     -14.81473068622366
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 62.83610920281669,
+    "g_no": 4.31151842190748,
+    "g_bussola": 49.21164824990836,
+    "entrada_tonica": 5.933212178702561,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "hemibrain|D|comum": {
+   "conjunto": "hemibrain",
+   "nivel": "D",
+   "ponto": "anterior",
+   "fracao": 0.5,
+   "alvo": "todos",
+   "leitura": "um_ganho",
+   "convergiu": 1.0,
+   "J_m": 330.52963816396806,
+   "erro_cruzeiro_m_por_100m": 11.369650104709875,
+   "erro_cruzeiro_m_s": 1.3643580125651849,
+   "erro_manobra_m_s": 1.7189431765195031,
+   "repouso_m_s": 0.9536531084932388,
+   "coef": [
+    [
+     244.57216220628297,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     244.57216220628297,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 44.16253146183324,
+    "g_no": 4.31151842190748,
+    "g_bussola": 43.635349144032,
+    "entrada_tonica": 3.5072697104631962,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "hemibrain|D|por_modelo": {
+   "conjunto": "hemibrain",
+   "nivel": "D",
+   "ponto": "regime",
+   "fracao": 0.5,
+   "alvo": "pfn",
+   "leitura": "um_ganho",
+   "convergiu": 1.0,
+   "J_m": 277.3762208233398,
+   "erro_cruzeiro_m_por_100m": 10.065005820734774,
+   "erro_cruzeiro_m_s": 1.2078006984881728,
+   "erro_manobra_m_s": 1.2679344024770174,
+   "repouso_m_s": 0.06460355628363039,
+   "coef": [
+    [
+     142.20680649955173,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     142.20680649955173,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 79.087813340751,
+    "g_no": 4.31151842190748,
+    "g_bussola": 43.2101939094913,
+    "entrada_tonica": 3.4730970934084433,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "hemibrain|D|por_modelo_leitura": {
+   "conjunto": "hemibrain",
+   "nivel": "D",
+   "ponto": "regime",
+   "fracao": 0.75,
+   "alvo": "pfn",
+   "leitura": "calibrada",
+   "convergiu": 1.0,
+   "J_m": 103.64257665632682,
+   "erro_cruzeiro_m_por_100m": 1.9640545096446393,
+   "erro_cruzeiro_m_s": 0.2356865411573567,
+   "erro_manobra_m_s": 1.0726913101202666,
+   "repouso_m_s": 0.04414584694133512,
+   "coef": [
+    [
+     165.61286388635796,
+     -7.195971056765825,
+     -5.31607380614594,
+     -5.595134422359682,
+     2.3580199444493952,
+     2.33703931201441
+    ],
+    [
+     -8.496729520482896,
+     145.88964082853084,
+     1.2696840480366043,
+     -0.010713976887212977,
+     2.670124378808908,
+     -10.568481536236696
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 78.68905360879867,
+    "g_no": 4.31151842190748,
+    "g_bussola": 28.79132610012776,
+    "entrada_tonica": 3.47123196912213,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "malecns|A|comum": {
+   "conjunto": "malecns",
+   "nivel": "A",
+   "ponto": "anterior",
+   "fracao": 0.5,
+   "alvo": "todos",
+   "leitura": "um_ganho",
+   "convergiu": 1.0,
+   "J_m": 34.40046847528888,
+   "erro_cruzeiro_m_por_100m": 1.510066386307696,
+   "erro_cruzeiro_m_s": 0.1812079663569235,
+   "erro_manobra_m_s": 0.06998557848115708,
+   "repouso_m_s": 2.0546865330026745e-14,
+   "coef": [
+    [
+     134.65168037469488,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     134.65168037469488,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 25.365102425973358,
+    "g_no": 3.3722847498298756,
+    "g_bussola": 116.56878387188803,
+    "entrada_tonica": 5.694340300319823,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "malecns|A|por_modelo": {
+   "conjunto": "malecns",
+   "nivel": "A",
+   "ponto": "regime",
+   "fracao": 1.0,
+   "alvo": "todos",
+   "leitura": "um_ganho",
+   "convergiu": 1.0,
+   "J_m": 0.10161540666405108,
+   "erro_cruzeiro_m_por_100m": 0.00445702184692605,
+   "erro_cruzeiro_m_s": 0.000534842621631126,
+   "erro_manobra_m_s": 0.00020791586495737835,
+   "repouso_m_s": 6.091865311988198e-14,
+   "coef": [
+    [
+     277.5830889762761,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     277.5830889762761,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 11.698301231670232,
+    "g_no": 3.3722847498298756,
+    "g_bussola": 68.09749506373971,
+    "entrada_tonica": 6.653072934490806,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "malecns|A|por_modelo_leitura": {
+   "conjunto": "malecns",
+   "nivel": "A",
+   "ponto": "regime",
+   "fracao": 1.0,
+   "alvo": "todos",
+   "leitura": "calibrada",
+   "convergiu": 1.0,
+   "J_m": 0.10432260162879964,
+   "erro_cruzeiro_m_por_100m": 0.004560038847840621,
+   "erro_cruzeiro_m_s": 0.0005472046617408746,
+   "erro_manobra_m_s": 0.00021869677386386375,
+   "repouso_m_s": 6.091934811374622e-14,
+   "coef": [
+    [
+     277.5845426044988,
+     -0.004348035948065458,
+     0.0006618078870742659,
+     -0.00016328899714798648,
+     7.118939388748864e-05,
+     -0.00018213826462415848
+    ],
+    [
+     -0.0038613713670627757,
+     277.58061291197646,
+     -3.9720616062382715e-06,
+     -0.0004331168665499103,
+     0.0012919929663728288,
+     -0.00032202440096636023
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 11.698301231670232,
+    "g_no": 3.3722847498298756,
+    "g_bussola": 68.09749506373971,
+    "entrada_tonica": 6.653072934490806,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "malecns|B|comum": {
+   "conjunto": "malecns",
+   "nivel": "B",
+   "ponto": "anterior",
+   "fracao": 0.5,
+   "alvo": "todos",
+   "leitura": "um_ganho",
+   "convergiu": 1.0,
+   "J_m": 421.259578214499,
+   "erro_cruzeiro_m_por_100m": 16.057603418872915,
+   "erro_cruzeiro_m_s": 1.92691241026475,
+   "erro_manobra_m_s": 1.6684574267771175,
+   "repouso_m_s": 0.9815884954818695,
+   "coef": [
+    [
+     143.0710069536967,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     143.0710069536967,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 23.30756258820907,
+    "g_no": 3.3722847498298756,
+    "g_bussola": 101.00287865740414,
+    "entrada_tonica": 4.77712741809018,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "malecns|B|por_modelo": {
+   "conjunto": "malecns",
+   "nivel": "B",
+   "ponto": "regime",
+   "fracao": 0.5,
+   "alvo": "todos",
+   "leitura": "um_ganho",
+   "convergiu": 1.0,
+   "J_m": 421.4875199368671,
+   "erro_cruzeiro_m_por_100m": 16.07165639008998,
+   "erro_cruzeiro_m_s": 1.9285987668107978,
+   "erro_manobra_m_s": 1.6675721308073654,
+   "repouso_m_s": 0.9809614937154404,
+   "coef": [
+    [
+     144.8541464515642,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     144.8541464515642,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 23.012954240068176,
+    "g_no": 3.3722847498298756,
+    "g_bussola": 101.00287865739749,
+    "entrada_tonica": 4.777127418089865,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "malecns|B|por_modelo_leitura": {
+   "conjunto": "malecns",
+   "nivel": "B",
+   "ponto": "regime",
+   "fracao": 0.75,
+   "alvo": "pfn",
+   "leitura": "calibrada",
+   "convergiu": 1.0,
+   "J_m": 77.09768769723092,
+   "erro_cruzeiro_m_por_100m": 2.2773883265530217,
+   "erro_cruzeiro_m_s": 0.2732865991863626,
+   "erro_manobra_m_s": 0.5258318676102866,
+   "repouso_m_s": 0.0,
+   "coef": [
+    [
+     65.83884179284036,
+     3.0493066838687852,
+     12.470277290415385,
+     -3.9363825479396555,
+     -13.429139431688483,
+     -0.4857107449906606
+    ],
+    [
+     0.8802592298768808,
+     67.07488616358475,
+     1.8318482802719072,
+     13.764651771356728,
+     -10.996175294101391,
+     -17.26387201792371
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 54.6569147373669,
+    "g_no": 3.3722847498298756,
+    "g_bussola": 77.78005236235458,
+    "entrada_tonica": 5.51813808170292,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "malecns|D|comum": {
+   "conjunto": "malecns",
+   "nivel": "D",
+   "ponto": "anterior",
+   "fracao": 0.5,
+   "alvo": "todos",
+   "leitura": "um_ganho",
+   "convergiu": 1.0,
+   "J_m": 317.07442910684756,
+   "erro_cruzeiro_m_por_100m": 9.675750462047423,
+   "erro_cruzeiro_m_s": 1.1610900554456907,
+   "erro_manobra_m_s": 2.059323019381621,
+   "repouso_m_s": 1.7541846801323018,
+   "coef": [
+    [
+     262.94226119205246,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     262.94226119205246,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 30.537826785957225,
+    "g_no": 3.3722847498298756,
+    "g_bussola": 74.39530835587132,
+    "entrada_tonica": 3.518670676007051,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "malecns|D|por_modelo": {
+   "conjunto": "malecns",
+   "nivel": "D",
+   "ponto": "regime",
+   "fracao": 0.5,
+   "alvo": "pfn",
+   "leitura": "um_ganho",
+   "convergiu": 1.0,
+   "J_m": 308.8626785223015,
+   "erro_cruzeiro_m_por_100m": 12.506651872573128,
+   "erro_cruzeiro_m_s": 1.5007982247087752,
+   "erro_manobra_m_s": 0.9788265174038584,
+   "repouso_m_s": 0.0,
+   "coef": [
+    [
+     150.25128959099396,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     150.25128959099396,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 54.76247088355938,
+    "g_no": 3.3722847498298756,
+    "g_bussola": 72.61290582612936,
+    "entrada_tonica": 3.434368484741936,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  },
+  "malecns|D|por_modelo_leitura": {
+   "conjunto": "malecns",
+   "nivel": "D",
+   "ponto": "regime",
+   "fracao": 0.75,
+   "alvo": "pfn",
+   "leitura": "calibrada",
+   "convergiu": 1.0,
+   "J_m": 83.95317418505195,
+   "erro_cruzeiro_m_por_100m": 2.212660892556992,
+   "erro_cruzeiro_m_s": 0.265519307106839,
+   "erro_manobra_m_s": 0.6616657913878091,
+   "repouso_m_s": 0.0,
+   "coef": [
+    [
+     160.23913747879226,
+     1.1436243919291675,
+     4.981630823349377,
+     0.7539182554709081,
+     -1.3466457515419594,
+     -7.108825109705681
+    ],
+    [
+     12.761325938654988,
+     169.1951926357704,
+     9.531420278785204,
+     6.367168583299044,
+     -6.453519540359345,
+     -9.257925301084972
+    ]
+   ],
+   "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 60.538945965232514,
+    "g_no": 3.3722847498298756,
+    "g_bussola": 48.09585632578548,
+    "entrada_tonica": 3.412180479475764,
+    "base_vel": 1.0,
+    "ganho_vel": 1.0,
+    "_convergiu": 1.0
+   }
+  }
+ },
+ "controles_negativos": [
+  {
+   "conjunto": "hemibrain",
+   "nivel": "A",
+   "original": 0.004560021988736463,
+   "bussola_parada": 98.53981635704712,
+   "permutada_mediana": 2.229365536067557,
+   "permutada_min": 0.36245146972657616,
+   "permutada_max": 57.837270453706005,
+   "permutadas_dentro_de_5": 0.9
+  },
+  {
+   "conjunto": "hemibrain",
+   "nivel": "B",
+   "original": 3.983244629229899,
+   "bussola_parada": 98.53871717368656,
+   "permutada_mediana": 6.036925387037879,
+   "permutada_min": 3.9818571064064003,
+   "permutada_max": 72.90809047376821,
+   "permutadas_dentro_de_5": 0.4
+  },
+  {
+   "conjunto": "hemibrain",
+   "nivel": "D",
+   "original": 1.9640545096446393,
+   "bussola_parada": 98.53127097868564,
+   "permutada_mediana": 33.80612683798523,
+   "permutada_min": 15.917786833229139,
+   "permutada_max": 54.90254745118099,
+   "permutadas_dentro_de_5": 0.0
+  },
+  {
+   "conjunto": "malecns",
+   "nivel": "A",
+   "original": 0.004560038847840621,
+   "bussola_parada": 98.53981635704712,
+   "permutada_mediana": 2.5675572938804287,
+   "permutada_min": 0.4150526947609061,
+   "permutada_max": 57.835036347662815,
+   "permutadas_dentro_de_5": 0.9
+  },
+  {
+   "conjunto": "malecns",
+   "nivel": "B",
+   "original": 2.2773883265530217,
+   "bussola_parada": 98.53981635704712,
+   "permutada_mediana": 5.217477417137058,
+   "permutada_min": 2.4331615147687127,
+   "permutada_max": 34.50201560643044,
+   "permutadas_dentro_de_5": 0.5
+  },
+  {
+   "conjunto": "malecns",
+   "nivel": "D",
+   "original": 2.212660892556992,
+   "bussola_parada": 98.5312514818977,
+   "permutada_mediana": 28.47958361482236,
+   "permutada_min": 12.259873698343254,
+   "permutada_max": 72.45651673844411,
+   "permutadas_dentro_de_5": 0.0
+  }
+ ],
+ "bussola_parada_reprova": true,
+ "permutada_reprova": false,
+ "metadados": {
+  "gerado_em": "2026-12-25T15:48:39.228870+00:00",
+  "duracao_s": 0.028438,
+  "commit_git": "70173b7512817590170e4d0e5e877b4794ddce9a",
+  "plataforma": {
+   "sistema": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+   "python": "3.12.3",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "omp": "1"
+  },
+  "config": {
+   "status": "rascunho",
+   "saida": "resultados/interface_soma",
+   "herda": {
+    "config/erro_distancia.yaml": "589a4cfba1ccf9cf69d9bbecbde482d1885822f7a572212944c6f14c62a97bd9",
+    "src/camada2/retorno_reto.py": "f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36",
+    "config/filtragem_equivalente.yaml": "7fb219077e074492e8bc581260b2826746f5fa3a4dd0898e1e976b77090200de",
+    "src/camada2/filtragem_equivalente.py": "f25e26dcf6b45f6a583189da1704dbb9b43f60c3a6d94cadc4be0eca2675030c"
+   },
+   "conjuntos": [
+    "hemibrain",
+    "malecns"
+   ],
+   "niveis": [
+    "A",
+    "B",
+    "D"
+   ],
+   "distancia_m": 2000,
+   "filtro": "robusto",
+   "etapa1": {
+    "passo_rumo_graus": 5,
+    "fracoes_tonica": [
+     0.0,
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ],
+    "alvos_tonica": [
+     "todos",
+     "pfn"
+    ],
+    "rapidez_rel": [
+     0.0,
+     0.1,
+     0.2,
+     0.4,
+     0.6,
+     0.8,
+     1.0
+    ],
+    "theta_graus": [
+     0,
+     45,
+     90,
+     135,
+     180,
+     225,
+     270,
+     315
+    ],
+    "colunas_A": [
+     8,
+     16,
+     32
+    ],
+    "ponto_fixo": {
+     "tolerancia": 1e-12,
+     "iteracoes": 20000,
+     "amortecimento": 0.5
+    },
+    "ponto_operacao": {
+     "tolerancia": 0.001,
+     "iteracoes": 60
+    },
+    "conferencia_simulacao_max": 0.001,
+    "histerese": {
+     "cruzeiro_s": 10,
+     "parado_s": 60
+    }
+   },
+   "etapa2": {
+    "estrategias": {
+     "comum": {
+      "ponto": "anterior",
+      "fracao": 0.5,
+      "alvo": "todos",
+      "leitura": "um_ganho"
+     },
+     "por_modelo": {
+      "ponto": "selecionado",
+      "leitura": "um_ganho"
+     },
+     "por_modelo_leitura": {
+      "ponto": "selecionado",
+      "leitura": "calibrada"
+     }
+    },
+    "grade": {
+     "fracao": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+     ],
+     "alvo": [
+      "todos",
+      "pfn"
+     ]
+    },
+    "manobras_por_semente": 4,
+    "tempo_cruzeiro_s": 166.6667,
+    "tempo_manobra_s": 60.0,
+    "empate_m": 1.0,
+    "controles_negativos_erro_min": 50.0,
+    "permutacoes": 20,
+    "desenvolvimento": {
+     "condicoes": [
+      "C0",
+      "C1",
+      "C4"
+     ],
+     "voos": 100
+    }
+   },
+   "missao_continua": {
+    "aceleracao_m_s2": 2.0,
+    "ganho_posicao_por_s": 0.5
+   },
+   "sementes": {
+    "calibracao": {
+     "inicio": 15001,
+     "n": 80
+    },
+    "controle": {
+     "inicio": 15101,
+     "n": 100
+    },
+    "custo": {
+     "inicio": 15201,
+     "n": 200
+    },
+    "final": {
+     "inicio": 15501,
+     "n": 800
+    }
+   },
+   "historico": [
+    {
+     "data": "2026-12-25",
+     "mudanca": "plano da etapa 1 registrado antes de simular. A grade, a função de custo e o desempate da etapa 2 entram em emenda própria, depois da etapa 1 e antes de calibrar. Já vistos: PRs #69, #76, #81 e #83, inclusive tônica 0 a 1 em A e B, D com 0,5 e 1, e a leitura residual em repouso."
+    },
+    {
+     "data": "2026-12-25",
+     "mudanca": "a primeira execução da etapa 1 foi interrompida por mim, sem gravar nem ler resultados: o ponto de operação por simulações de 3 s era lento demais. Passa a ser resolvido no regime, com a mesma regra. A interface comum da etapa 2 usa a função original."
+    },
+    {
+     "data": "2026-12-25",
+     "mudanca": "etapa 2 registrada depois de ver a etapa 1 e antes de calibrar: três estratégias, grade, custo J e desempate."
+    },
+    {
+     "data": "2026-12-25",
+     "mudanca": "calibração executada. O controle com hΔB permutados NÃO reprovou em A e B (1,9 a 4,8 m/100 m; limiar 50): permutar a leitura equivale a permutar as linhas da fiação, e a leitura recalibrada desfaz isso. Limiar mantido, falha relatada e 20 permutações no lugar de 1 para medir o efeito. O controle com a bússola parada reprovou (98,5). Nenhuma escolha de interface mudou."
+    }
+   ]
+  },
+  "sha256": {
+   "config/erro_distancia.yaml": "589a4cfba1ccf9cf69d9bbecbde482d1885822f7a572212944c6f14c62a97bd9",
+   "src/camada2/retorno_reto.py": "f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36",
+   "src/camada2/erro_distancia_diagnostico.py": "3078a9a08c03b9650a72de607732334e6d3ba4b5be36c20ff0adca0b3d54f327",
+   "src/camada2/h2_substrato.py": "59dbb0cb3d3402dd434f9086e2e7d055ad49af7bd8c903e1cfbe822d606176f8",
+   "config/h2.yaml": "80a698e7a2c594155cfe0ed76059f9db7561dacd708cef37830a5f6e9d035a47",
+   "config/h3.yaml": "d047b97793fb5b2d6a628492dc75c4638202ba031539a1fce27bf5144be66213",
+   "config/simulador.yaml": "cf88b85d1bac86b6fc62816edf9a1265f73b18f664a5ec9a088b548675976f62",
+   "config/etapa3.yaml": "620d21349d445a5aed53cd4ea018fafdd32e94190d69ef3844563b0fc6fe449e",
+   "config/hemibrain.yaml": "1e58920dd9aa0df444c2917ec05047ae46d7bdd0a16e98860ac13d7b3101688b",
+   "data/processed/cx_hemibrain_lim5/arestas.csv": "45299d4038003c73f69256c7f406f763a3fb9ce2ade0ec181603d2b3362d22c4",
+   "data/processed/fases_hemibrain/fases_fb.csv": "ac3dae5ea17dfb1095d81ce314b4ba7394020aad43bc7bb6bf88efb3921db002",
+   "config/malecns.yaml": "f90cf50f7a16de4e1fd07065b29b2d165ff75d19afc51fc1184731ac6318369a",
+   "data/processed/cx_malecns_lim5/arestas.csv": "bff8c1b15fef651d92dfd1816f1bddbd0010a9fcdfdcf0b3dc5ef044c50bc74c",
+   "data/processed/fases_malecns/fases_fb.csv": "f41f112521662250553c290740d8d12bf4f617c7fb8a9b081b9c7e5cbdeab4f6"
+  }
+ }
+}

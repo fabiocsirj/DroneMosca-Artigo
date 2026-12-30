@@ -1,0 +1,23 @@
+# Controle POSITIVO da etapa 2: anel idealizado (NÃO é conectoma) rodado no MESMO simulador,
+# com os mesmos protocolos e critérios. Pergunta: esta implementação consegue reconhecer uma
+# bússola quando ela existe? Não prova que a parametrização seja adequada ao conectoma.
+# Estrutura de livro-texto de atrator em anel, respeitando a separação E/I (Dale):
+#   EPG (excitatório, ACh) -> PEN da mesma fase (local)
+#   PEN (excitatório, ACh) -> EPG na fase deslocada: PB esquerda -deslocamento, PB direita +deslocamento
+#                             (sinal igual ao medido na 2.1) -> estrutura DIRECIONAL para a rotação
+#   EPG -> Delta7 (local); Delta7 (inibitório, glutamato) -> EPG e PEN com inibição AMPLA
+# Pesos de cada projeção normalizados para somar 1 por neurônio pós (os ganhos g_exc/g_inh da
+# etapa 2 fazem a escala, como no conectoma normalizado).
+
+posicoes: 16                 # posições igualmente espaçadas no anel (fases uniformes)
+epg_por_posicao: 3
+pen_por_posicao_e_lado: 1    # um PEN por posição em cada metade da PB
+delta7_por_posicao: 1
+largura_epg_pen_graus: 22.5          # desvio-padrão circular (von Mises) das projeções locais
+largura_pen_epg_graus: 22.5
+largura_epg_delta7_graus: 22.5
+deslocamento_pen_graus: 45.0
+# Perfil da inibição Delta7 -> alvo, em função da diferença de fase d:
+#   cosseno  -> (1 - cos d)/2  (zero na própria fase, máximo no lado oposto)
+#   uniforme -> constante
+perfil_inibicao: cosseno

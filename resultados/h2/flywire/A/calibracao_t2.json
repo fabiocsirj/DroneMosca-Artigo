@@ -1,0 +1,47 @@
+{
+  "n_elegiveis": 88,
+  "commit_git": "f0639511f45f066f2ababa284430882060a0146b",
+  "conjunto": "flywire",
+  "parametros": {
+    "g_inh": 1.0,
+    "g_exc": 7.1032698910916805,
+    "g_no": 7.089394044014511,
+    "g_bussola": 1950.5808738675858,
+    "entrada_tonica": 0.9928144898126189,
+    "base_vel": 0.20558846026724104,
+    "ganho_vel": 0.9404283142636697
+  },
+  "validacao_desenho": {
+    "elegivel": true,
+    "erro_principal_graus": 10.320595966665088,
+    "beneficio_graus": 79.67940403333492,
+    "beneficio_positivo_trajetorias": 5,
+    "beneficio_N_graus": 79.67940403333492,
+    "beneficio_E_graus": 106.56150277478221,
+    "n_trajetorias": 5,
+    "erro_frente_V_graus": 9.210263705790526,
+    "validade_min_V": 0.9849246231155779,
+    "spearman_amp_rapidez_V": 0.49453351801342577,
+    "erro_disc_E": 105.31631568298226,
+    "erro_disc_N": 90.0,
+    "erro_disc_V": 10.320595966665088,
+    "validade_min_E": 0.9849246231155779,
+    "validade_min_N": 0.0,
+    "sec_erro_fase_validos_disc_V": 9.19773144427944,
+    "sec_erro_fase_definida_disc_V": 10.21285267562715,
+    "sec_cobertura_valida_disc_V": 0.9860542197585003,
+    "sec_cobertura_valida_disc_V_min": 0.970889063729347,
+    "sec_fase_indefinida_disc_V": 0.0,
+    "sec_amplitude_mediana_V": 0.06334298421373791,
+    "sec_modulacao_rel_mediana_V": 0.2964108175795616,
+    "sec_beneficio_E_fase": 108.26318112755261,
+    "sec_beneficio_E_fase_positivo_trajetorias": 5
+  },
+  "criterio": {
+    "erro": true,
+    "beneficio": true,
+    "consistencia": true,
+    "validade": true,
+    "passa": true
+  }
+}

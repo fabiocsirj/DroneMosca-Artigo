@@ -1,0 +1,15 @@
+conjunto,rede,frontal,multidirecional,ganho_frontal,ic_frontal_inf,ic_frontal_sup,ganho_multidirecional,ic_multidirecional_inf,ic_multidirecional_sup
+Hemibrain,D,2.30909,21.0984,,,,,,
+Hemibrain,Embaralhamento global,24.3023,139.31,21.9932,18.4157,29.4908,118.211,108.493,124.37
+Hemibrain,Religação por graus,18.5328,118.302,16.2237,13.9806,17.7602,97.2032,89.8222,105.254
+Hemibrain,Embaralhamento em blocos,27.5298,122.172,25.2207,20.5751,32.5674,101.074,95.9374,106.956
+Hemibrain,Religação em blocos,19.3982,115.779,17.0891,14.9456,20.8133,94.6805,89.0108,98.2197
+Hemibrain,B,4.27612,6.95017,,,,,,
+Hemibrain,A,0.00469791,0.00476021,,,,,,
+Male CNS,D,2.72258,13.5579,,,,,,
+Male CNS,Embaralhamento global,26.3276,136.909,23.605,19.5083,26.243,123.351,114.557,129.961
+Male CNS,Religação por graus,21.691,119.436,18.9684,16.0445,21.1388,105.878,99.9765,110.014
+Male CNS,Embaralhamento em blocos,26.1599,141.29,23.4373,21.2047,28.6809,127.732,119.703,136.373
+Male CNS,Religação em blocos,21.1916,119.123,18.4691,14.5138,22.3301,105.565,97.839,109.457
+Male CNS,B,2.52916,10.2609,,,,,,
+Male CNS,A,0.00469792,0.00476019,,,,,,

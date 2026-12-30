@@ -1,0 +1,12 @@
+inicio 2026-12-27T04:41:15Z
+27/12 04:49 missoes: 50/184
+27/12 05:00 missoes: 100/184
+27/12 05:14 missoes: 150/184
+27/12 05:24 missoes: 184/184
+{
+ "completa": true,
+ "erro_finito": true,
+ "permaneceu_implica_parou_implica_entrou": true,
+ "sinais_identicos": true
+}
+fim 2026-12-27T05:24:22Z

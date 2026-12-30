@@ -1,0 +1,1452 @@
+{
+ "conferencias": {
+  "completa": true,
+  "erro_finito": true,
+  "permaneceu_implica_parou_implica_entrou": true,
+  "mais_energia_nao_reduz_entrada": true,
+  "sinais_identicos": true
+ },
+ "decisoes": {
+  "embaralhado_blocos|C1|erro": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 35.202055517962755,
+     "ic95": [
+      25.370516013136022,
+      45.31334040967651
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 23.314126173227887,
+     "ic95": [
+      15.358059801443705,
+      32.280240172594674
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "embaralhado_blocos|C1|entrada": {
+   "decide": false,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.5935,
+     "ic95": [
+      0.4899875,
+      0.6900124999999998
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.46,
+     "ic95": [
+      0.363,
+      0.5509999999999999
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "embaralhado_blocos|C1|permanencia": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.838,
+     "ic95": [
+      0.763,
+      0.906
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.6415000000000001,
+     "ic95": [
+      0.5435,
+      0.736
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "pesos_embaralhados|C1|erro": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 26.08868567829665,
+     "ic95": [
+      17.966961019096438,
+      34.68840556193556
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 21.831737865756207,
+     "ic95": [
+      15.202549962867105,
+      29.462906485104796
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "pesos_embaralhados|C1|entrada": {
+   "decide": false,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.548,
+     "ic95": [
+      0.441,
+      0.6510124999999999
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.47550000000000003,
+     "ic95": [
+      0.3815,
+      0.5685
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "pesos_embaralhados|C1|permanencia": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.848,
+     "ic95": [
+      0.7764875000000001,
+      0.9145000000000001
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.668,
+     "ic95": [
+      0.575,
+      0.758
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "religado_blocos|C1|erro": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 26.43093204449142,
+     "ic95": [
+      18.610960109423193,
+      34.772801518742675
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 23.57583346455464,
+     "ic95": [
+      16.589145468035074,
+      30.945348876936613
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "religado_blocos|C1|entrada": {
+   "decide": false,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.6255,
+     "ic95": [
+      0.533,
+      0.7125
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.5195000000000001,
+     "ic95": [
+      0.41750000000000004,
+      0.6174999999999999
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "religado_blocos|C1|permanencia": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.8515,
+     "ic95": [
+      0.7795000000000001,
+      0.918
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.6795000000000001,
+     "ic95": [
+      0.589,
+      0.77
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "religado_graus|C1|erro": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 20.967857515253268,
+     "ic95": [
+      15.631938783738704,
+      26.93569309838223
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 17.92505555000683,
+     "ic95": [
+      12.740393472672979,
+      24.02321659459801
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "religado_graus|C1|entrada": {
+   "decide": false,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.621,
+     "ic95": [
+      0.5209999999999999,
+      0.7095
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.5025000000000001,
+     "ic95": [
+      0.4084875,
+      0.594
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "religado_graus|C1|permanencia": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.8525,
+     "ic95": [
+      0.78,
+      0.9175000000000001
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.6765000000000001,
+     "ic95": [
+      0.5845,
+      0.7665000000000001
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "uniforme_blocos|C1|erro": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 8.909352990033845,
+     "ic95": [
+      7.78886234808439,
+      10.06456630688087
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 15.813495008826779,
+     "ic95": [
+      14.352856613076904,
+      17.26929560489634
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    }
+   }
+  },
+  "uniforme_blocos|C1|entrada": {
+   "decide": false,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.24,
+     "ic95": [
+      0.129430115235612,
+      0.34115812005850565
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.52,
+     "ic95": [
+      0.39533117089311587,
+      0.624276672244139
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    }
+   }
+  },
+  "uniforme_blocos|C1|permanencia": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.76,
+     "ic95": [
+      0.6522011954240101,
+      0.8379948830073622
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.68,
+     "ic95": [
+      0.5712326612542311,
+      0.7621006720791024
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    }
+   }
+  },
+  "uniforme_global|C1|erro": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 17.55395616348111,
+     "ic95": [
+      15.412945393716605,
+      19.7143501880445
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 18.135376293504684,
+     "ic95": [
+      16.532645836693792,
+      19.707008668911207
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    }
+   }
+  },
+  "uniforme_global|C1|entrada": {
+   "decide": false,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.64,
+     "ic95": [
+      0.5260582067792843,
+      0.7288437540050294
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.6100000000000001,
+     "ic95": [
+      0.4884619222505858,
+      0.7076165091219632
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    }
+   }
+  },
+  "uniforme_global|C1|permanencia": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.86,
+     "ic95": [
+      0.7675103412964668,
+      0.9187641685074548
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.68,
+     "ic95": [
+      0.5712326612542311,
+      0.7621006720791024
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    }
+   }
+  },
+  "embaralhado_blocos|C4|erro": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 34.34686439110956,
+     "ic95": [
+      24.611899184345006,
+      44.337341637519785
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 22.68002230459014,
+     "ic95": [
+      14.765246178170333,
+      31.617572046538548
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "embaralhado_blocos|C4|entrada": {
+   "decide": false,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.45549999999999996,
+     "ic95": [
+      0.3439875,
+      0.5625
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.35350000000000004,
+     "ic95": [
+      0.248,
+      0.4555
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "embaralhado_blocos|C4|permanencia": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.611,
+     "ic95": [
+      0.514,
+      0.705
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.5405,
+     "ic95": [
+      0.43848750000000003,
+      0.6395000000000001
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "pesos_embaralhados|C4|erro": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 25.333853540174708,
+     "ic95": [
+      17.19252601827882,
+      33.84013746688913
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 21.23224263179138,
+     "ic95": [
+      14.606594762123462,
+      28.836503973106254
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "pesos_embaralhados|C4|entrada": {
+   "decide": false,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.38749999999999996,
+     "ic95": [
+      0.269,
+      0.504
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.35450000000000004,
+     "ic95": [
+      0.2445,
+      0.4605
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "pesos_embaralhados|C4|permanencia": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.619,
+     "ic95": [
+      0.523,
+      0.712
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.569,
+     "ic95": [
+      0.4725,
+      0.6635000000000001
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "religado_blocos|C4|erro": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 25.537721864021464,
+     "ic95": [
+      17.803424673439643,
+      33.88491008998213
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 22.859754093555814,
+     "ic95": [
+      15.930752825971982,
+      30.20922543372176
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "religado_blocos|C4|entrada": {
+   "decide": false,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.48,
+     "ic95": [
+      0.36950000000000005,
+      0.5865
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.3970000000000001,
+     "ic95": [
+      0.2809875,
+      0.509
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "religado_blocos|C4|permanencia": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.6215,
+     "ic95": [
+      0.5255000000000001,
+      0.7135
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.579,
+     "ic95": [
+      0.48,
+      0.6745125
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "religado_graus|C4|erro": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 20.1458075448393,
+     "ic95": [
+      14.859492113647132,
+      26.138643161679603
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 17.313089713486356,
+     "ic95": [
+      12.158885254968133,
+      23.391024509039674
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "religado_graus|C4|entrada": {
+   "decide": false,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.46499999999999997,
+     "ic95": [
+      0.35600000000000004,
+      0.5665124999999999
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.36850000000000005,
+     "ic95": [
+      0.2665,
+      0.469
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "religado_graus|C4|permanencia": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.6265000000000001,
+     "ic95": [
+      0.5294875000000001,
+      0.7185
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.5765,
+     "ic95": [
+      0.4785,
+      0.67
+     ],
+     "classe": "superior",
+     "fiacoes": 20,
+     "voos": 100
+    }
+   }
+  },
+  "uniforme_blocos|C4|erro": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 8.674471165668262,
+     "ic95": [
+      7.625913368665687,
+      9.761058744519213
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 15.42562378131861,
+     "ic95": [
+      13.831933632205748,
+      17.019373118088204
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    }
+   }
+  },
+  "uniforme_blocos|C4|entrada": {
+   "decide": false,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.16000000000000003,
+     "ic95": [
+      0.05251411563171447,
+      0.26121137456436394
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.38000000000000006,
+     "ic95": [
+      0.24825219361892775,
+      0.49684584559675843
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    }
+   }
+  },
+  "uniforme_blocos|C4|permanencia": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.5700000000000001,
+     "ic95": [
+      0.4550837576944482,
+      0.6625633011290812
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.57,
+     "ic95": [
+      0.4550837576944482,
+      0.6625633011290812
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    }
+   }
+  },
+  "uniforme_global|C4|erro": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 17.112427601468056,
+     "ic95": [
+      15.02808132267828,
+      19.22837980275205
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 17.733114138029524,
+     "ic95": [
+      15.987781147778096,
+      19.449153042098658
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    }
+   }
+  },
+  "uniforme_global|C4|entrada": {
+   "decide": false,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.48,
+     "ic95": [
+      0.3562420438067491,
+      0.5849344267814863
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.4700000000000001,
+     "ic95": [
+      0.337232355277736,
+      0.5843362721732444
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    }
+   }
+  },
+  "uniforme_global|C4|permanencia": {
+   "decide": true,
+   "decisao": "superior",
+   "por_conjunto": {
+    "hemibrain": {
+     "ganho": 0.63,
+     "ic95": [
+      0.5195015862155772,
+      0.7157925314314817
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    },
+    "malecns": {
+     "ganho": 0.58,
+     "ic95": [
+      0.46874540266530884,
+      0.6685094992954757
+     ],
+     "classe": "superior",
+     "fiacoes": 1,
+     "voos": 100
+    }
+   }
+  }
+ },
+ "familias": [
+  "pesos_embaralhados",
+  "religado_graus",
+  "embaralhado_blocos",
+  "religado_blocos"
+ ],
+ "metadados": {
+  "gerado_em": "2026-12-26T05:31:41.278316+00:00",
+  "duracao_s": 15947.08585,
+  "commit_git": "b75a11a650a93ffe040d515fb43ca631ac6fdcb1",
+  "plataforma": {
+   "sistema": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+   "python": "3.12.3",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "omp": "1"
+  },
+  "config": {
+   "status": "congelado",
+   "saida": "resultados/interface_fiacao",
+   "herda": {
+    "config/erro_distancia.yaml": "589a4cfba1ccf9cf69d9bbecbde482d1885822f7a572212944c6f14c62a97bd9",
+    "config/filtragem_equivalente.yaml": "7fb219077e074492e8bc581260b2826746f5fa3a4dd0898e1e976b77090200de",
+    "config/interface_soma.yaml": "f3f8f92d4bac57f027b8d1900fc72abfaf768556e7d13e9530713747c8468505",
+    "config/nulos.yaml": "f3007565ae83c4a610919e5cc61250f016cfdd700d9a4c49b9b4804e9609e715",
+    "src/camada1/modelos_nulos.py": "0c04347bd4bd010be497f7872e9bf726286d524dcbc1343bd4ba6a21c98dd112",
+    "src/camada2/retorno_reto.py": "f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36",
+    "src/camada2/filtragem_equivalente.py": "f25e26dcf6b45f6a583189da1704dbb9b43f60c3a6d94cadc4be0eca2675030c",
+    "src/camada2/interface_soma.py": "261f12fec02d9f6cce12ddf863400c393e658e02811cbcd8bf5f14b3c903b80e",
+    "src/camada2/interface_leitura.py": "504e7947e0357cf4b7d8e36e4bf5dab59e587cb1195a26670471c0673e72154e",
+    "src/camada2/interface_missao.py": "342501e2614d1d22221b5440f5a8fc2647e435ddaba7e3e7628ec43c6cc882b9",
+    "src/camada2/interface_comparacao.py": "99deebdc6bee20bd93d2dc7193ef58a01b256ebca0b0d19cda2abe02ba40c98d",
+    "resultados/interface_soma/etapa2_calibracao.json": "d1e3c0cb629869c331b66cab0a3fbbf92e5a5ab96f6955c09b45493bd29e39aa",
+    "resultados/interface_fiacao/etapa2_interfaces.json": "39ca89639ef4e10fbd4e6ad699e9d9623647bf00e80c594b8ce538ebb6ca6754"
+   },
+   "conjuntos": [
+    "hemibrain",
+    "malecns"
+   ],
+   "etapa1": {
+    "condicoes": [
+     "C0",
+     "C1",
+     "C4"
+    ],
+    "voos": 100,
+    "modalidade_separada": [
+     "C4"
+    ],
+    "folga_principal": 1.3,
+    "folgas_energia": [
+     1.3,
+     1.4,
+     1.5
+    ],
+    "consumo_pairado_rel": [
+     0.8,
+     1.0,
+     1.2
+    ]
+   },
+   "leituras": {
+    "L0": {
+     "atributos": [
+      "z"
+     ],
+     "forma": "um_ganho",
+     "parametros": 1
+    },
+    "L1": {
+     "atributos": [
+      "z"
+     ],
+     "forma": "livre",
+     "parametros": 4
+    },
+    "L1c": {
+     "atributos": [
+      "z",
+      "constante"
+     ],
+     "forma": "livre",
+     "parametros": 6
+    },
+    "L2": {
+     "atributos": [
+      "pfn"
+     ],
+     "forma": "livre",
+     "parametros": 8
+    },
+    "L3": {
+     "atributos": [
+      "z",
+      "pfn"
+     ],
+     "forma": "livre",
+     "parametros": 12
+    },
+    "teto_hdb": {
+     "atributos": [
+      "hdb"
+     ],
+     "forma": "ridge",
+     "parametros": "2 x numero de hDeltaB",
+     "lambda_rel": 0.0001
+    }
+   },
+   "principal": "L3",
+   "etapa2": {
+    "permutacoes_hdb": 20,
+    "permutacoes_grupos_pfn": 20,
+    "ruido_taxas_rel": [
+     0.0,
+     0.01,
+     0.05
+    ],
+    "missoes": {
+     "leituras": [
+      "L0",
+      "L1",
+      "L2",
+      "L3"
+     ],
+     "niveis": [
+      "A",
+      "B",
+      "D"
+     ],
+     "condicoes": [
+      "C1",
+      "C4"
+     ],
+     "voos": 100
+    }
+   },
+   "calibracao": {
+    "amostras": "as 80 sementes de calibração do PR #84: metade ajusta, metade seleciona",
+    "regra_ponto": {
+     "iteracoes": 15
+    },
+    "bisseccao": {
+     "iteracoes": 40,
+     "tolerancia_log": 0.001,
+     "tolerancia_alvo": 0.002,
+     "tolerancia_ponto_fixo": 1e-08,
+     "iteracoes_ponto_fixo": 3000,
+     "poda_apos": 60,
+     "condicoes_mantidas": 16,
+     "varredura_g_exc": [
+      0.05,
+      20,
+      8
+     ],
+     "escala_max": 10000.0
+    },
+    "taxa_min_ativa": 0.001
+   },
+   "nulos": {
+    "familias_h1a": [
+     "pesos_embaralhados",
+     "religado_graus"
+    ],
+    "familias_bloco": [
+     "embaralhado_blocos",
+     "religado_blocos"
+    ],
+    "uniformes": [
+     "uniforme_global",
+     "uniforme_blocos"
+    ],
+    "realizacoes": 50,
+    "comparacoes": {
+     "A": "interface de D fixa",
+     "B": "recalibrada em cada nulo (principal)"
+    },
+    "erro_sem_calibracao": 100.0,
+    "missoes": {
+     "realizacoes": 10,
+     "voos": 50,
+     "condicao": "C4",
+     "leitura": "L3"
+    }
+   },
+   "avaliacao_estacionaria": {
+    "cruzeiro": {
+     "passo_rumo_graus": 5,
+     "inicio_graus": 2.5
+    },
+    "geral": {
+     "passo_rumo_graus": 15,
+     "inicio_graus": 7.5,
+     "theta_graus": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330
+     ],
+     "rapidez_m_s": [
+      3,
+      6,
+      9,
+      12,
+      15
+     ]
+    }
+   },
+   "etapa4": {
+    "modelos": [
+     "A",
+     "B",
+     "D"
+    ],
+    "leituras": [
+     "L0",
+     "L1",
+     "L3"
+    ],
+    "ajustes": [
+     "misto",
+     "so_cruzeiro",
+     "so_manobra"
+    ],
+    "trajetorias": {
+     "n": 40,
+     "segmento_s": 20,
+     "segmentos": 6,
+     "giro_graus_s": 45.0,
+     "aceleracao_m_s2": 2.0,
+     "tipos": [
+      "rapidez",
+      "rumo",
+      "corpo",
+      "completo",
+      "parada"
+     ]
+    },
+    "atraso": {
+     "max_s": 2.0,
+     "passo_s": 0.02
+    }
+   },
+   "decodificador_livre": {
+    "interface": "a escolhida para L3 em cada fiação; nada é recalibrado no circuito",
+    "ruidos_rel": [
+     0.0,
+     0.01,
+     0.05
+    ],
+    "realizacoes_ruido": 20,
+    "lambda_minimo": 1e-09,
+    "decodificadores": {
+     "L3": "12 parâmetros, fase anatômica de cada hΔB",
+     "L3_fase_funcional": "12 parâmetros + 19 fases medidas na calibração (primeiro harmônico em cruzeiro)",
+     "linear_otimo": "19 hΔB + constante, 40 parâmetros; regularização igual à variância do ruído, que é o ótimo linear para esse ruído"
+    },
+    "previsao": "se a vantagem de D vem só da fase suposta, ela some com as fases funcionais; se vem da representação, ela permanece e cresce com o ruído"
+   },
+   "etapa5": {
+    "margens": {
+     "erro": 1.0,
+     "entrada": 0.05,
+     "permanencia": 0.05
+    },
+    "alfa": 0.05,
+    "estagio1": {
+     "familias": [
+      "pesos_embaralhados",
+      "religado_graus",
+      "embaralhado_blocos",
+      "religado_blocos"
+     ],
+     "realizacoes": 200,
+     "metricas": [
+      "erro_cruzeiro",
+      "erro_geral"
+     ],
+     "sensibilidade": {
+      "decodificador": "linear_otimo",
+      "ruido_rel": 0.01
+     }
+    },
+    "estagio2": {
+     "voos": {
+      "C0": 200,
+      "C1": 800,
+      "C4": 800
+     }
+    },
+    "estagio3": {
+     "realizacoes": 20,
+     "voos": 100,
+     "condicoes": [
+      "C1",
+      "C4"
+     ],
+     "decidem": [
+      "erro",
+      "permanencia"
+     ]
+    },
+    "processos": 4,
+    "lote_voos": 50,
+    "bootstrap": 10000,
+    "semente_bootstrap": 17699,
+    "congelado": {
+     "config/etapa3.yaml": "620d21349d445a5aed53cd4ea018fafdd32e94190d69ef3844563b0fc6fe449e",
+     "config/h2.yaml": "80a698e7a2c594155cfe0ed76059f9db7561dacd708cef37830a5f6e9d035a47",
+     "config/hemibrain.yaml": "1e58920dd9aa0df444c2917ec05047ae46d7bdd0a16e98860ac13d7b3101688b",
+     "config/malecns.yaml": "f90cf50f7a16de4e1fd07065b29b2d165ff75d19afc51fc1184731ac6318369a",
+     "config/simulador.yaml": "cf88b85d1bac86b6fc62816edf9a1265f73b18f664a5ec9a088b548675976f62",
+     "data/processed/cx_hemibrain_lim5/arestas.csv": "45299d4038003c73f69256c7f406f763a3fb9ce2ade0ec181603d2b3362d22c4",
+     "data/processed/cx_hemibrain_lim5/compartimentos_pfn.json": "9096eea9cd2beb1607304898bd033c87f106f051a75011bbed9e79362c12f431",
+     "data/processed/cx_hemibrain_lim5/neuronios.csv": "208529ec43dba686de500d4e031472907376a58289b622cc25f968bd321e24f0",
+     "data/processed/cx_malecns_lim5/arestas.csv": "bff8c1b15fef651d92dfd1816f1bddbd0010a9fcdfdcf0b3dc5ef044c50bc74c",
+     "data/processed/cx_malecns_lim5/compartimentos_pfn.json": "c936f2de4d3dd0cc9e6a53dcd56b3764d4322b6f4d2433f6ca990174aea319b6",
+     "data/processed/cx_malecns_lim5/neuronios.csv": "b0bb874d0f72a3e09e6c48e43895f8ee5fa462c0c75a59dc106c985270e66383",
+     "data/processed/fases_hemibrain/fases_fb.csv": "ac3dae5ea17dfb1095d81ce314b4ba7394020aad43bc7bb6bf88efb3921db002",
+     "data/processed/fases_malecns/fases_fb.csv": "f41f112521662250553c290740d8d12bf4f617c7fb8a9b081b9c7e5cbdeab4f6",
+     "resultados/interface_fiacao/etapa3_interfaces.json": "0d74b430ab8441ecbd48756a77fc5a895cb466da899d3f91219a18b9d1e7af9a",
+     "src/camada1/modelos_nulos.py": "0c04347bd4bd010be497f7872e9bf726286d524dcbc1343bd4ba6a21c98dd112",
+     "src/camada2/calibracao.py": "fdeead131413997fe32085d31a67530fcdf77298e08ed40c3c7300f94a608d47",
+     "src/camada2/circuito.py": "a88c6829490233afae818d090d2ed6f24682ef844add4eda2921ac2b0f779f28",
+     "src/camada2/compartimentos.py": "dc4d0fb05dc9f0315691954e3b6dff0b701c4899d9649b125d5e7829734423c9",
+     "src/camada2/controle_positivo.py": "494ab1e0e9e05e00fc9dc93df96fe6f8d9c23153a8b99e4eebfa87d94966106e",
+     "src/camada2/erro_distancia_diagnostico.py": "3078a9a08c03b9650a72de607732334e6d3ba4b5be36c20ff0adca0b3d54f327",
+     "src/camada2/etapa2_bussola.py": "e652ccc045385ae5734760c2148f944bf85467d5c7146c23d3968264bab3cb29",
+     "src/camada2/etapa3_deslocamento.py": "d7f8f7703a3b797d3a4dbabfe3577cd2e1b744069f4e5b68a67d66a31f6beebc",
+     "src/camada2/etapa3_dinamico.py": "2bc5036dc1b1f310764e27cfab38e393ade4d754dff07f3cf996000d10ca7333",
+     "src/camada2/etapa3_entradas.py": "0d87160eaa63b78cec4a009620da5ff8d63e6f3ee153659f68957b4ef297c9a5",
+     "src/camada2/filtragem_equivalente.py": "f25e26dcf6b45f6a583189da1704dbb9b43f60c3a6d94cadc4be0eca2675030c",
+     "src/camada2/h2_substrato.py": "59dbb0cb3d3402dd434f9086e2e7d055ad49af7bd8c903e1cfbe822d606176f8",
+     "src/camada2/interface_avaliacao.py": "055aeb6b10ffdf464b62516d556e093e5366f8123a3928a24fe8b2aa7c1ee14b",
+     "src/camada2/interface_comparacao.py": "99deebdc6bee20bd93d2dc7193ef58a01b256ebca0b0d19cda2abe02ba40c98d",
+     "src/camada2/interface_decodificador.py": "d2bd89f4d1970deb7a4402dfdf2e959fb1713e65686f41337a3a2f50b1d17245",
+     "src/camada2/interface_ensaios.py": "3a437432c6c5464c1f792d2d8f75eb0a7a9ffeaf0a1f7a11589a22bc1c503ceb",
+     "src/camada2/interface_execucao.py": "8f01d186221687e51f7993530fba93f8eff1b97ba0aca7be567ef810029b5b55",
+     "src/camada2/interface_leitura.py": "504e7947e0357cf4b7d8e36e4bf5dab59e587cb1195a26670471c0673e72154e",
+     "src/camada2/interface_missao.py": "342501e2614d1d22221b5440f5a8fc2647e435ddaba7e3e7628ec43c6cc882b9",
+     "src/camada2/interface_nulos.py": "2794e425fc93508c6ecc63921b3e761e6885c7df3b409c56e4d19c32e125790a",
+     "src/camada2/interface_pareada.py": "bfff6ae7a903be60bf83701dca5080018052c63d5ccde7dcea08f23c2c457b8c",
+     "src/camada2/interface_prospectiva.py": "6e0a202502fb0589d394a35a06373014451e0d46cd400edc130e5e31478d1803",
+     "src/camada2/interface_soma.py": "261f12fec02d9f6cce12ddf863400c393e658e02811cbcd8bf5f14b3c903b80e",
+     "src/camada2/modelo_taxa.py": "11baaa8181bc1eba02233bb1c2eb298f84d74267f78919d925a4c33fddef8940",
+     "src/camada2/p3_seguir_pista.py": "b06cf0b415bfaed79f27bad5dd6582b055e636c97147c5ef630e12299e07b192",
+     "src/camada2/protocolos.py": "fddd0e27f4f96847531e9b10248b9b05ec3e1ca10e59a73bc8a244862eae1314",
+     "src/camada2/retorno_reto.py": "f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36"
+    }
+   },
+   "sementes": {
+    "calibracao": {
+     "inicio": 15001,
+     "n": 80
+    },
+    "desenvolvimento": {
+     "inicio": 15101,
+     "n": 100
+    },
+    "custo": {
+     "inicio": 15201,
+     "n": 200
+    },
+    "nulos_exploracao": {
+     "inicio": 17001,
+     "n": 50
+    },
+    "nulos_custo": {
+     "inicio": 17061,
+     "n": 4
+    },
+    "nulos_final": {
+     "inicio": 17101,
+     "n": 200
+    },
+    "trajetorias": {
+     "inicio": 17401,
+     "n": 40
+    },
+    "grupos_pfn": {
+     "inicio": 17501,
+     "n": 20
+    },
+    "ruido": {
+     "inicio": 17601,
+     "n": 1
+    },
+    "final": {
+     "inicio": 15501,
+     "n": 800
+    }
+   },
+   "historico": [
+    {
+     "data": "2026-12-25",
+     "mudanca": "plano registrado antes de simular. Já vistos: tudo o que está nos PRs #76, #83 e #84; o T2 da H1a com as sementes de nulos 1–10; a estrutura do subcircuito; e, em 2 nulos da H1a (semente 1), só as taxas máximas da busca do ponto de operação, que revelaram o salto. Nenhum erro de nulo com esta interface foi calculado."
+    },
+    {
+     "data": "2026-12-25",
+     "mudanca": "ANTES de calcular qualquer erro de nulo: a bissecção foi acelerada (sem amortecimento, condições mais ativas, secante) e mostrou que os 2 nulos em que a busca do PR #84 falhava ATINGEM a folga. A falha era da busca, não da fiação, ao contrário do que supus no plano. O caso de alvo inalcançável continua previsto."
+    },
+    {
+     "data": "2026-12-25",
+     "mudanca": "bloco etapa5 escrito depois de ver as ablações da etapa 2 (A, B e D) e ANTES de qualquer erro de nulo."
+    },
+    {
+     "data": "2026-12-25",
+     "mudanca": "PÓS-HOC: bloco decodificador_livre, motivado pelo teto_hdb dos nulos na etapa 3 (cerca de 2 m/100 m em cruzeiro contra 0,3 a 0,5 de D). Não muda nenhuma regra da etapa 5."
+    },
+    {
+     "data": "2026-12-25",
+     "mudanca": "PÓS-HOC, depois de ver os nulos exploratórios e o diagnóstico do decodificador: erro_geral entra como segunda métrica decisória do estágio 1. Em cruzeiro a velocidade é constante e basta um código de rumo; com a fase funcional, muitos religados igualam D. A regra para erro_cruzeiro não mudou."
+    },
+    {
+     "data": "2026-12-25",
+     "mudanca": "PÓS-HOC, depois das missões exploratórias: um estimador que lê velocidade zero entra em R em 85 a 100% dos voos. A entrada vira relato nas perguntas sobre fiações e leituras; G1 a G5 não mudam. Estágio 2 passa de 200 para 100 voos: a variação entre fiações domina e o efeito é muito maior que a margem."
+    },
+    {
+     "data": "2026-12-25",
+     "mudanca": "revisão antes do congelamento, só com dados sintéticos, de controle e de desenvolvimento. Estágios renomeados para os do protocolo e correções de implementação listadas em docs/interface_fiacao_prerregistro.md. Nenhuma pergunta, métrica, margem, semente, tamanho ou regra mudou."
+    },
+    {
+     "data": "2026-12-25",
+     "mudanca": "CONGELAMENTO, com a aprovação expressa de Fabio: duas métricas no estágio 1, 200 fiações por família, leitura de 12 parâmetros, margens, entrada como relato em F e L, e os três estágios. Libera as sementes 15501-16300 e 17101-17300."
+    }
+   ]
+  },
+  "sha256": {
+   "config/erro_distancia.yaml": "589a4cfba1ccf9cf69d9bbecbde482d1885822f7a572212944c6f14c62a97bd9",
+   "src/camada2/retorno_reto.py": "f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36",
+   "src/camada2/erro_distancia_diagnostico.py": "3078a9a08c03b9650a72de607732334e6d3ba4b5be36c20ff0adca0b3d54f327",
+   "src/camada2/h2_substrato.py": "59dbb0cb3d3402dd434f9086e2e7d055ad49af7bd8c903e1cfbe822d606176f8",
+   "config/h2.yaml": "80a698e7a2c594155cfe0ed76059f9db7561dacd708cef37830a5f6e9d035a47",
+   "config/h3.yaml": "d047b97793fb5b2d6a628492dc75c4638202ba031539a1fce27bf5144be66213",
+   "config/simulador.yaml": "cf88b85d1bac86b6fc62816edf9a1265f73b18f664a5ec9a088b548675976f62",
+   "config/etapa3.yaml": "620d21349d445a5aed53cd4ea018fafdd32e94190d69ef3844563b0fc6fe449e",
+   "config/hemibrain.yaml": "1e58920dd9aa0df444c2917ec05047ae46d7bdd0a16e98860ac13d7b3101688b",
+   "data/processed/cx_hemibrain_lim5/arestas.csv": "45299d4038003c73f69256c7f406f763a3fb9ce2ade0ec181603d2b3362d22c4",
+   "data/processed/fases_hemibrain/fases_fb.csv": "ac3dae5ea17dfb1095d81ce314b4ba7394020aad43bc7bb6bf88efb3921db002",
+   "config/malecns.yaml": "f90cf50f7a16de4e1fd07065b29b2d165ff75d19afc51fc1184731ac6318369a",
+   "data/processed/cx_malecns_lim5/arestas.csv": "bff8c1b15fef651d92dfd1816f1bddbd0010a9fcdfdcf0b3dc5ef044c50bc74c",
+   "data/processed/fases_malecns/fases_fb.csv": "f41f112521662250553c290740d8d12bf4f617c7fb8a9b081b9c7e5cbdeab4f6"
+  },
+  "impressao": {
+   "config": "6e1010f37a72160d59ed3f2ca33ba20c9458abe3bfe9045d33c6b59ac143aa9d",
+   "codigo": {
+    "config/etapa3.yaml": "620d21349d445a5aed53cd4ea018fafdd32e94190d69ef3844563b0fc6fe449e",
+    "config/h2.yaml": "80a698e7a2c594155cfe0ed76059f9db7561dacd708cef37830a5f6e9d035a47",
+    "config/hemibrain.yaml": "1e58920dd9aa0df444c2917ec05047ae46d7bdd0a16e98860ac13d7b3101688b",
+    "config/malecns.yaml": "f90cf50f7a16de4e1fd07065b29b2d165ff75d19afc51fc1184731ac6318369a",
+    "config/simulador.yaml": "cf88b85d1bac86b6fc62816edf9a1265f73b18f664a5ec9a088b548675976f62",
+    "data/processed/cx_hemibrain_lim5/arestas.csv": "45299d4038003c73f69256c7f406f763a3fb9ce2ade0ec181603d2b3362d22c4",
+    "data/processed/cx_hemibrain_lim5/compartimentos_pfn.json": "9096eea9cd2beb1607304898bd033c87f106f051a75011bbed9e79362c12f431",
+    "data/processed/cx_hemibrain_lim5/neuronios.csv": "208529ec43dba686de500d4e031472907376a58289b622cc25f968bd321e24f0",
+    "data/processed/cx_malecns_lim5/arestas.csv": "bff8c1b15fef651d92dfd1816f1bddbd0010a9fcdfdcf0b3dc5ef044c50bc74c",
+    "data/processed/cx_malecns_lim5/compartimentos_pfn.json": "c936f2de4d3dd0cc9e6a53dcd56b3764d4322b6f4d2433f6ca990174aea319b6",
+    "data/processed/cx_malecns_lim5/neuronios.csv": "b0bb874d0f72a3e09e6c48e43895f8ee5fa462c0c75a59dc106c985270e66383",
+    "data/processed/fases_hemibrain/fases_fb.csv": "ac3dae5ea17dfb1095d81ce314b4ba7394020aad43bc7bb6bf88efb3921db002",
+    "data/processed/fases_malecns/fases_fb.csv": "f41f112521662250553c290740d8d12bf4f617c7fb8a9b081b9c7e5cbdeab4f6",
+    "resultados/interface_fiacao/etapa3_interfaces.json": "0d74b430ab8441ecbd48756a77fc5a895cb466da899d3f91219a18b9d1e7af9a",
+    "src/camada1/modelos_nulos.py": "0c04347bd4bd010be497f7872e9bf726286d524dcbc1343bd4ba6a21c98dd112",
+    "src/camada2/calibracao.py": "fdeead131413997fe32085d31a67530fcdf77298e08ed40c3c7300f94a608d47",
+    "src/camada2/circuito.py": "a88c6829490233afae818d090d2ed6f24682ef844add4eda2921ac2b0f779f28",
+    "src/camada2/compartimentos.py": "dc4d0fb05dc9f0315691954e3b6dff0b701c4899d9649b125d5e7829734423c9",
+    "src/camada2/controle_positivo.py": "494ab1e0e9e05e00fc9dc93df96fe6f8d9c23153a8b99e4eebfa87d94966106e",
+    "src/camada2/erro_distancia_diagnostico.py": "3078a9a08c03b9650a72de607732334e6d3ba4b5be36c20ff0adca0b3d54f327",
+    "src/camada2/etapa2_bussola.py": "e652ccc045385ae5734760c2148f944bf85467d5c7146c23d3968264bab3cb29",
+    "src/camada2/etapa3_deslocamento.py": "d7f8f7703a3b797d3a4dbabfe3577cd2e1b744069f4e5b68a67d66a31f6beebc",
+    "src/camada2/etapa3_dinamico.py": "2bc5036dc1b1f310764e27cfab38e393ade4d754dff07f3cf996000d10ca7333",
+    "src/camada2/etapa3_entradas.py": "0d87160eaa63b78cec4a009620da5ff8d63e6f3ee153659f68957b4ef297c9a5",
+    "src/camada2/filtragem_equivalente.py": "f25e26dcf6b45f6a583189da1704dbb9b43f60c3a6d94cadc4be0eca2675030c",
+    "src/camada2/h2_substrato.py": "59dbb0cb3d3402dd434f9086e2e7d055ad49af7bd8c903e1cfbe822d606176f8",
+    "src/camada2/interface_avaliacao.py": "055aeb6b10ffdf464b62516d556e093e5366f8123a3928a24fe8b2aa7c1ee14b",
+    "src/camada2/interface_comparacao.py": "99deebdc6bee20bd93d2dc7193ef58a01b256ebca0b0d19cda2abe02ba40c98d",
+    "src/camada2/interface_decodificador.py": "d2bd89f4d1970deb7a4402dfdf2e959fb1713e65686f41337a3a2f50b1d17245",
+    "src/camada2/interface_ensaios.py": "3a437432c6c5464c1f792d2d8f75eb0a7a9ffeaf0a1f7a11589a22bc1c503ceb",
+    "src/camada2/interface_execucao.py": "8f01d186221687e51f7993530fba93f8eff1b97ba0aca7be567ef810029b5b55",
+    "src/camada2/interface_leitura.py": "504e7947e0357cf4b7d8e36e4bf5dab59e587cb1195a26670471c0673e72154e",
+    "src/camada2/interface_missao.py": "342501e2614d1d22221b5440f5a8fc2647e435ddaba7e3e7628ec43c6cc882b9",
+    "src/camada2/interface_nulos.py": "2794e425fc93508c6ecc63921b3e761e6885c7df3b409c56e4d19c32e125790a",
+    "src/camada2/interface_pareada.py": "bfff6ae7a903be60bf83701dca5080018052c63d5ccde7dcea08f23c2c457b8c",
+    "src/camada2/interface_prospectiva.py": "6e0a202502fb0589d394a35a06373014451e0d46cd400edc130e5e31478d1803",
+    "src/camada2/interface_soma.py": "261f12fec02d9f6cce12ddf863400c393e658e02811cbcd8bf5f14b3c903b80e",
+    "src/camada2/modelo_taxa.py": "11baaa8181bc1eba02233bb1c2eb298f84d74267f78919d925a4c33fddef8940",
+    "src/camada2/p3_seguir_pista.py": "b06cf0b415bfaed79f27bad5dd6582b055e636c97147c5ef630e12299e07b192",
+    "src/camada2/protocolos.py": "fddd0e27f4f96847531e9b10248b9b05ec3e1ca10e59a73bc8a244862eae1314",
+    "src/camada2/retorno_reto.py": "f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36"
+   }
+  },
+  "nota": "duracao_s conta só a última retomada; o tempo por lote está em lotes_*.csv"
+ },
+ "sha256_saidas": {
+  "decodificador.csv.gz": "514d8870d0208882b87176db2385fab32c970becbdbf475a82bdb441ece6ab3c",
+  "fiacoes.csv.gz": "bde3ab2bb0aa298249d2940fa389f3bbf63a8073b72a3b8bc690d75d6701aff9",
+  "interfaces.json.gz": "37bde9174c8b2f241d800a54941957dbbba3972505be03716350a1266d92ef07",
+  "missoes.csv.gz": "0a353b03f0d2399859b04506a545340f9a7759a4e71ad50941eeef2becb1c1e6",
+  "regime.csv.gz": "ccd080f56bc7533cb51a8b6313511161a4fa8093109a4d4d5c99dd9190409514"
+ }
+}

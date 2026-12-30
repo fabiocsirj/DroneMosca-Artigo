@@ -1,0 +1,6 @@
+familia,nivel,erro_cruzeiro,erro_geral,erro_frente,erro_lateral,erro_tras,fracao,alvo,repouso_m_s
+medida,D,15.34,42.01,17.68,53.48,36.02,1,pfn,0.2951
+uniforme_global,D,25.67,159.9,37.23,137.3,132.1,0,todos,0.3733
+uniforme_blocos,D,26.78,151.9,28.76,130.8,107.3,0,todos,0.2786
+nivel_B,B,11.11,47.59,11.73,65.03,29.83,1,pfn,0.1961
+nivel_A,A,0.004705,0.004697,0.004702,0.004672,0.004736,1,todos,1.065e-14

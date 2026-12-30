@@ -1,0 +1,144 @@
+# P3 — "seguir a pista" no anel da bússola (camada 2, etapa 2, rodada nova e declarada).
+# Pergunta: o circuito USA a entrada de velocidade angular no sentido certo para acompanhar uma
+# direção que muda? Mesmo modelo, circuito, leitura e candidatos da etapa 2 (config/etapa2.yaml);
+# a P1/P2 e a 2.5 já executada NÃO mudam. Toda execução grava uma cópia desta configuração.
+
+# Trajetórias de direção H(t): TRECHOS de velocidade angular ~constante (giros sustentados), com
+# rampas suaves entre trechos; H(t) = H0 + integral de omega. Desde 2026-10-11 (antes: soma de
+# senoides, que mal se movia: |omega| médio 4 °/s e H variando só ~24° em 20 s — sem sinal nas lacunas).
+# |omega| abaixo da saturação de rotação do controle positivo (~14 °/s na P2): a escala de tempo do
+# modelo é arbitrária frente à mosca.
+trajetorias:
+  duracao_s: 20.0
+  antes_s: 2.0                 # pista parada em H0, sem entrada angular, antes de a trajetória começar
+  trecho_s: {min: 2.0, max: 5.0}
+  omega_abs_graus_por_s: {min: 4.0, max: 12.0}    # sentido de cada trecho sorteado
+  rampa_s: 0.3
+  # Três conjuntos DISJUNTOS: calibração (escolha de parâmetros de cada modelo); validação do
+  # DESENHO (já usada para escolher amplitude e revisar o protocolo — portões); avaliação FINAL
+  # (trajetórias nunca vistas; o código só as libera depois do congelamento).
+  sementes_calibracao: [1, 2, 3, 4, 5]
+  sementes_validacao_desenho: [101, 102, 103, 104, 105]
+  sementes_avaliacao_final: [201, 202, 203, 204, 205, 206, 207, 208, 209, 210]
+
+# Entrada angular nos PEN (engenharia declarada, como na P2), com sentido dado pela ANATOMIA (2.1):
+# girar o pico para ângulos POSITIVOS exige excitar os PEN da PB DIREITA:
+#   I_PEN(PB dir.) = +ganho_pen * omega(t)/omega_ref ;  I_PEN(PB esq.) = -ganho_pen * omega(t)/omega_ref
+# ganho_pen é parâmetro livre (mesma lista de candidatos da etapa 2); omega_ref fixa a unidade.
+omega_ref_graus_por_s: 15.0
+
+# Pista contínua (fraca) que segue H(t): mesma forma da etapa 2 (von Mises, soma constante), com
+# amplitude PRÓPRIA da P3, escolhida ANTES da comparação, só no controle positivo (ver "portao").
+pista:
+  amplitude: 0.8               # escolhida pelo 3º portão (resultados/camada2/p3/portao3_controle.json)
+  amplitudes_testadas: [0.05, 0.1, 0.2, 0.4, 0.8]
+  # Lacunas (pista ausente) das condições L*, em s a partir do início da trajetória.
+  # 4 s cada (antes 2 s: com |omega| <= 10 °/s o pico só podia escorregar ~20° numa lacuna, teto
+  # baixo para o benefício frente à variação entre trajetórias).
+  lacunas_s: [[3.0, 7.0], [10.0, 14.0], [16.0, 20.0]]
+
+# Condições (mesma trajetória). "pista": continua | lacunas; "omega": 0 (sem entrada angular),
+# +1 (coerente), -1 (INVERTIDA). "janela": onde o erro é medido (toda | lacunas).
+condicoes:
+  L0:  {pista: lacunas, omega: 0, janela: lacunas}
+  L+:  {pista: lacunas, omega: 1, janela: lacunas}
+  L-:  {pista: lacunas, omega: -1, janela: lacunas}
+  A:   {pista: continua, omega: 0, janela: toda}
+  B:   {pista: continua, omega: 1, janela: toda}
+  C:   {pista: continua, omega: -1, janela: toda}
+  # Diagnóstico de INTEGRAÇÃO PURA: pista só no período "antes" (semeia H0); depois só a entrada
+  # angular (I+) ou nada (I0). Isola integração angular da interação pista x PEN.
+  I0:  {pista: so_antes, omega: 0, janela: toda}
+  I+:  {pista: so_antes, omega: 1, janela: toda}
+# A calibração só roda as condições da métrica principal; A/B/C (diagnóstico) só na avaliação.
+condicoes_calibracao: [L0, L+, L-]
+
+# Erro: |fase lida - H(t)| em graus, média no tempo depois de "assentar_s" do início da trajetória.
+# Instante sem pico VÁLIDO (critério da P1 em etapa2.yaml) conta como erro_sem_pico_graus (= erro
+# médio do acaso para direção uniforme).
+assentar_s: 1.0
+erro_sem_pico_graus: 90.0
+
+# Métrica PRINCIPAL (pré-registrada), DENTRO DAS LACUNAS (quando só a entrada angular informa a
+# direção — integração angular): benefício direcional = min(erro_L0 - erro_L+, erro_L- - erro_L+),
+# média das trajetórias. Positivo só se a entrada coerente melhora em relação a NÃO ter entrada E
+# em relação à entrada INVERTIDA. Secundária (diagnóstico): a mesma conta com pista contínua,
+# min(erro_A - erro_B, erro_C - erro_B) — com a pista presente a entrada angular é quase redundante
+# (exploração no controle positivo, 2026-10-11).
+# SELEÇÃO (igual para todos os modelos): um candidato só é ELEGÍVEL se, em TODAS as trajetórias de
+# calibração, o pico for válido em >= fracao_valido_Lmais_min do tempo nas lacunas com entrada
+# coerente (L+) e o erro médio em L+ for <= erro_Lmais_max_graus. Entre os elegíveis, maximiza o
+# benefício direcional (desempate: menor erro em L+). Sem elegível: "sem candidato" (falha registrada).
+selecao:
+  fracao_valido_Lmais_min: 0.9
+  erro_Lmais_max_graus: 30.0
+# Calibração em DUAS etapas, com o MESMO orçamento e o MESMO ruído para todos os modelos:
+#   1) os 200 candidatos da etapa 2 (calibracao.amostrar_candidatos), nas trajetórias de calibração;
+#   2) refinamento local em volta dos top_k melhores do PRÓPRIO modelo: por_centro perturbações de
+#      cada um (log-normais nos parâmetros em escala log, normais nos lineares), com semente fixa —
+#      o ruído é idêntico para todos, só os centros mudam. Estrato ER preservado (desligado fica 0).
+# Escore lexicográfico: (benefício direcional nas lacunas, -erro_L+).
+# Motivo (2026-10-11): no 1º portão o controle positivo só achou um regime degradado (sem pico
+# válido sem entrada angular; erro 45°), embora um regime bom exista (g=20, ganho_pen 0,25): a busca
+# aleatória cobre mal regiões estreitas (o mesmo problema da P2 na 2.5).
+busca:
+  refino:
+    # Centros: metade pelo escore (elegibilidade, benefício) e metade pela QUALIDADE do
+    # acompanhamento (validade mínima em L+, depois menor erro em L+), sem repetir — refinar só os
+    # maiores benefícios concentrava a busca no regime degradado (2º portão).
+    top_k: 10
+    por_centro: 10
+    sigma_log: 0.3              # desvio-padrão em log natural (~ ±35%)
+    sigma_linear_fracao: 0.1    # desvio-padrão como fração da faixa do parâmetro
+    semente: 20261012
+
+# PORTÃO (antes de qualquer modelo que não seja o controle positivo): para cada amplitude testada,
+# calibrar o CONTROLE POSITIVO e medir o benefício direcional nas trajetórias de AVALIAÇÃO. Fixar a
+# MENOR amplitude em que ele é >= beneficio_min_controle_graus (pista fraca o bastante para a
+# entrada angular importar). Se nenhuma passar, a P3 não roda até o teste ser revisto.
+# O portão roda nas trajetórias de VALIDAÇÃO DO DESENHO. A amplitude passa se o candidato
+# selecionado do controle: tem benefício direcional médio >= beneficio_min_controle_graus, benefício
+# > 0 em pelo menos beneficio_positivo_min_trajetorias, erro médio em L+ <= erro_max_Lmais, pico
+# válido >= validade_min em L+ (cada trajetória) e — PRONTIDÃO do ensaio — pico válido >= validade_min
+# também em A (pista contínua) e L0 (lacunas sem entrada angular), sem exigir erro baixo em L0.
+portao:
+  beneficio_min_controle_graus: 10.0
+  beneficio_positivo_min_trajetorias: 4
+  erro_max_Lmais_controle_graus: 30.0
+  validade_min: 0.9
+
+congelado:
+  data: "2026-10-11"           # após o 3º portão; a partir daqui só a avaliação final (sementes 201–210)
+  historico:
+    - data: "2026-10-11"
+      mudanca: "Antes de congelar: (1) métrica principal passou das condições com pista contínua para as
+        LACUNAS da pista (com pista contínua a entrada angular é quase redundante: 1–2° no controle);
+        (2) busca ganhou refinamento local (top 10 × 10 perturbações, ruído idêntico para todos);
+        (3) portão ganhou qualidade mínima do controle (erro_L+ <= 30°)."
+      motivo: "testes só no controle positivo; 1º portão escolheu amplitude 0,4 com um controle degradado
+        (erro_L0 = erro_A = 90°, erro_L+ = 45°). Nenhum outro modelo rodou a P3."
+    - data: "2026-10-11"
+      mudanca: "Após o 2º portão (falhou: refinamento sobreajustou às 2 trajetórias de calibração) e uma
+        revisão externa: seleção com ELEGIBILIDADE (validade >= 0,9 e erro <= 30° em L+ em cada
+        trajetória) antes do benefício; centros de refino divididos entre escore e qualidade; portão
+        com prontidão do controle (validade em A, L0, L+) e benefício positivo em >= 4/5 trajetórias;
+        5 trajetórias de calibração (antes 2); lacunas de 4 s (antes 2); duração 20 s; condições de
+        integração pura I0/I+ (diagnóstico); sementes 101–105 viram VALIDAÇÃO DO DESENHO e a avaliação
+        final usa sementes novas (201–210), liberadas só após o congelamento."
+      motivo: "o regime manual de 12,4° se reproduz nas sementes 1–2 mas dá 1,9° nas 101–105 (não
+        generaliza); a métrica mistura precisão angular com sobrevivência do pico; o teste tinha sinal
+        baixo (<= ~20° por lacuna). Nenhum modelo além do controle rodou a P3."
+    - data: "2026-10-11"
+      mudanca: "Trajetórias trocadas de soma de senoides para TRECHOS de omega ~constante (2–5 s,
+        |omega| 4–12 °/s, sentido sorteado, rampas de 0,3 s)."
+      motivo: "diagnóstico no controle: com senoides H variava só ~24° em 20 s (|omega| médio 4 °/s), o
+        erro sem entrada nas lacunas era ~5° e não havia sinal; com trechos, H varia 60–130° e o controle
+        manual (g=20, ganho_pen 0,5, pista 0,2, sementes de calibração) mostra integração pura
+        (I0 61° vs I+ 25°) e benefício direcional de 27° (5/5). Nenhum modelo além do controle rodou a P3."
+    - data: "2026-10-11"
+      mudanca: "CONGELAMENTO após o 3º portão: amplitude da pista = 0,8 (única que passou: benefício 27,7°,
+        5/5 trajetórias de validação, erro L+ 7,9°, validade L+/A/L0 0,97/0,97/1,0; candidato aleatório
+        g_exc 11,8, g_inh 3,2, tônica 0,62, ganho_pen 2,4). Limitação registrada: na integração pura
+        (20 s sem pista) o controle não se beneficia da entrada angular (I0 51° vs I+ 49°; validade mínima
+        de I+ 0,21) — atravessa lacunas de 4 s, não sustenta 20 s no escuro."
+      motivo: "procedimento pré-registrado do portão; nenhum modelo além do controle rodou a P3."

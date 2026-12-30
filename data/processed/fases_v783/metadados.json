@@ -1,0 +1,157 @@
+{
+  "gerado_em": "2026-10-11T22:57:01.527341+00:00",
+  "config": {
+    "limiar_neuronios": 1,
+    "padrao_tipos": "^(EPG|PEG|PEN|Delta7|PFNd|PFNv)",
+    "neuropilo_anel": "EB",
+    "neuropilo_barra": "PB",
+    "centro_anel": "epg",
+    "min_nos_no_neuropilo": 10,
+    "direcao_raio": [
+      1.0,
+      0.0123,
+      0.0071
+    ],
+    "pontos_por_bloco": 20000,
+    "fonte_fase": {
+      "EPG": "eb",
+      "EPGt": "eb",
+      "PEN_a(PEN1)": "pb",
+      "PEN_b(PEN2)": "pb",
+      "PEG": "pb",
+      "PFNd": "pb",
+      "PFNv": "pb",
+      "Delta7": "conectividade"
+    },
+    "parceiros_conectividade": "^(EPG|PEN|PEG)",
+    "r_min_mapa_epg": 0.9,
+    "buraco_max_graus": 90,
+    "inclinacao_busca_graus_por_um": [
+      -40.0,
+      40.0
+    ],
+    "inclinacao_passos": 8001
+  },
+  "referencial_eb": {
+    "centro": [
+      521.5148,
+      182.657,
+      93.4264
+    ],
+    "normal": [
+      -0.0169,
+      0.7406,
+      0.6717
+    ],
+    "e1": [
+      0.9999,
+      0.0125,
+      0.0113
+    ],
+    "e2": [
+      -0.0,
+      -0.6718,
+      0.7407
+    ]
+  },
+  "centro_anel": {
+    "metodo": "epg",
+    "deslocamento_do_centro_da_malha_um": [
+      -2.388215033330203,
+      4.59947866466574
+    ],
+    "raio_um": 17.915892030424367,
+    "n_epg": 51,
+    "residuo_radial_mediano_um": 1.3329146197879531
+  },
+  "referencial_pb": {
+    "centro": [
+      533.3536987304688,
+      158.86109924316406,
+      171.1219024658203
+    ],
+    "a1": [
+      0.9957,
+      0.0416,
+      -0.083
+    ],
+    "a2": [
+      0.0232,
+      0.7537,
+      0.6568
+    ],
+    "centro_circulo": [
+      -0.559,
+      31.654
+    ],
+    "raio_um": 53.98817521800911,
+    "residuo_mediano_um": 7.926050438425996,
+    "phi0": -1.6290131914437274,
+    "sentido": 1.0
+  },
+  "mapa_pb_eb_epg": {
+    "left": {
+      "inclinacao_graus_por_um": -4.350000000000001,
+      "intercepto_graus": -85.43275285210186,
+      "R": 0.9799549751435624,
+      "cobertura_graus": 316.80603013137124,
+      "n": 25,
+      "maior_buraco_eb_graus": 46.650714113278866,
+      "cobertura_eb_graus": 313.34928588672113,
+      "aprovado": true
+    },
+    "right": {
+      "inclinacao_graus_por_um": -4.399999999999999,
+      "intercepto_graus": -62.027859192420536,
+      "R": 0.9228211607181034,
+      "cobertura_graus": 351.0294698200212,
+      "n": 26,
+      "maior_buraco_eb_graus": 35.573631816305095,
+      "cobertura_eb_graus": 324.4263681836949,
+      "aprovado": true
+    }
+  },
+  "deslocamento_pen": {
+    "PEN_a(PEN1)|left": {
+      "media_graus": -49.89670443020503,
+      "R": 0.9815747559974216,
+      "n": 10
+    },
+    "PEN_a(PEN1)|right": {
+      "media_graus": 47.023540750858906,
+      "R": 0.9898232577593811,
+      "n": 10
+    },
+    "PEN_b(PEN2)|left": {
+      "media_graus": -49.14091003054503,
+      "R": 0.9767951955023862,
+      "n": 11
+    },
+    "PEN_b(PEN2)|right": {
+      "media_graus": 46.54438181344206,
+      "R": 0.9844142687411728,
+      "n": 11
+    }
+  },
+  "validacao": {
+    "mapa_epg_aprovado": true,
+    "pen_sinais_opostos": true,
+    "concordancia_lado_pb_side": 0.9885057471264368
+  },
+  "n_sem_fase": 0,
+  "epg_por_setor_45_graus": [
+    7,
+    6,
+    5,
+    8,
+    7,
+    6,
+    4,
+    8
+  ],
+  "entradas": {
+    "neuronios.csv": "19bcea195189dd4e296a89336fb58ebdeffae0d02997ec6994506eadbb735183",
+    "arestas.csv": "6237731ad46e17556eb2b4b8cee98e53f337809c3fd1fcfcace28acde44d4369",
+    "CHECKSUMS_morfologia.json": "26d745d67446095090754cb66137ee87815a35b6936038a984fa26ef61cee3d5"
+  }
+}

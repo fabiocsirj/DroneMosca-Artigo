@@ -1,0 +1,84 @@
+{
+  "gerado_em": "2026-10-30T20:44:14.726244+00:00",
+  "metodo": "fase_fb.py (mesmo config)",
+  "config": {
+    "sinapses": "sinapses_deslocamento.parquet",
+    "neuropilo": "FB",
+    "tipos_curva": "^PFN",
+    "coordenada": "linear",
+    "tipos_mapa": "^(PFNd|PFNv)$",
+    "tipo_leitura": "hDeltaB",
+    "min_sinapses_no_fb": 20,
+    "inclinacao_busca_graus_por_um": [
+      -20.0,
+      20.0
+    ],
+    "inclinacao_passos": 4001,
+    "delta_busca_graus": [
+      -90.0,
+      90.0
+    ],
+    "delta_passos": 361,
+    "r_min_mapa": 0.8,
+    "delta_esperado_graus": 45.0,
+    "delta_tolerancia_graus": 20.0,
+    "axonio_dendrito_esperado_graus": 180.0,
+    "axonio_dendrito_tolerancia_graus": 45.0
+  },
+  "geometria_fb": {
+    "tipo": "linear",
+    "centro": [
+      387.5059,
+      159.9895,
+      198.1012
+    ],
+    "a1": [
+      0.9929,
+      -0.1165,
+      0.0253
+    ],
+    "zero": 0.0
+  },
+  "mapa": {
+    "inclinacao_graus_por_um": -4.4,
+    "intercepto_graus": -123.55532245363284,
+    "delta_graus": -38.5,
+    "R": 0.9730822716462842,
+    "n": 60
+  },
+  "mapa_por_tipo": {
+    "PFNd": {
+      "inclinacao_graus_por_um": -4.27,
+      "intercepto_graus": -122.60069085780604,
+      "delta_graus": -35.5,
+      "R": 0.9755806670201843,
+      "n": 40
+    },
+    "PFNv": {
+      "inclinacao_graus_por_um": -4.75,
+      "intercepto_graus": -125.61149864430973,
+      "delta_graus": -45.0,
+      "R": 0.9851757651936269,
+      "n": 20
+    }
+  },
+  "hdeltaB_axonio_menos_dendrito": {
+    "media_abs_graus": 177.89639629161636,
+    "R": 0.9410244351430747
+  },
+  "maior_buraco_hdeltaB_graus": 39.108053139553704,
+  "sinal_lateral_pb_direita": -1.0,
+  "validacao": {
+    "R_mapa_ok": true,
+    "delta_ok": true,
+    "axonio_dendrito_ok": 1.0
+  },
+  "sinapses": {
+    "fonte": "data/raw_local/malecns_v0.9/sinapses_deslocamento.parquet",
+    "sha256": "f799a9e5da94f3e8b0ecc35b2cddfa41180d54e1173712675179a18e3aaff3dd",
+    "n_sitios_fb": 80739,
+    "n_pre": 22026,
+    "n_pos": 58713,
+    "corpos_sem_sitio_no_fb": []
+  }
+}

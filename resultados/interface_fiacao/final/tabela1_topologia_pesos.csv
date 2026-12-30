@@ -1,0 +1,9 @@
+conjunto,metrica,D,topologia_sorteada,topologia_medida_pesos_uniformes,topologia_medida_pesos_embaralhados,ganho_total,ganho_que_fica_sem_os_pesos,fracao_que_fica_sem_os_pesos,ganho_dos_pesos
+hemibrain,erro_cruzeiro,2.3091,18.533,20.263,24.302,16.224,-1.7301,-0.10664,17.954
+hemibrain,erro_cruzeiro,2.3091,19.398,11.93,27.53,17.089,7.4683,0.43702,9.6208
+malecns,erro_cruzeiro,2.7226,21.691,21.113,26.328,18.968,0.57788,0.030465,18.391
+malecns,erro_cruzeiro,2.7226,21.192,18.564,26.16,18.469,2.6275,0.14226,15.842
+hemibrain,erro_geral,21.098,118.3,143.97,139.31,97.203,-25.664,-0.26403,122.87
+hemibrain,erro_geral,21.098,115.78,115.37,122.17,94.68,0.41315,0.0043636,94.267
+malecns,erro_geral,13.558,119.44,148.34,136.91,105.88,-28.907,-0.27302,134.79
+malecns,erro_geral,13.558,119.12,142.86,141.29,105.57,-23.739,-0.22487,129.3

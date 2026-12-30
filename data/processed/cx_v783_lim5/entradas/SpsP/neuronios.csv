@@ -1,0 +1,8 @@
+root_id,tipo,cell_type,hemibrain_type,side,top_nt,top_nt_conf,known_nt,known_nt_source,super_class,top_nt_neuronio,nt_medido,leitura_known_nt,fonte_nt
+720575940627660135,SpsP,SpsP,SpsP,right,glutamate,0.9336451217483926,,,central,glutamate,,sem_medida,maioria_tipo
+720575940623926093,SpsP,SpsP,SpsP,left,glutamate,0.8087275496599173,,,central,glutamate,,sem_medida,maioria_tipo
+720575940609857486,SpsP,SpsP,SpsP,right,glutamate,0.93063707447778,,,central,glutamate,,sem_medida,maioria_tipo
+720575940622499819,SpsP,SpsP,SpsP,left,glutamate,0.6477163967531481,,,central,glutamate,,sem_medida,maioria_tipo
+720575940620963092,SpsP,SpsP,SpsP,left,glutamate,0.8436010765374673,,,central,glutamate,,sem_medida,maioria_tipo
+720575940617679173,SpsP,SpsP,SpsP,right,glutamate,0.9146136244585906,,,central,glutamate,,sem_medida,maioria_tipo
+720575940622517108,SpsP,SpsP,SpsP,right,glutamate,0.9142854416939218,,,central,glutamate,,sem_medida,maioria_tipo

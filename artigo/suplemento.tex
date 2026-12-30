@@ -1,0 +1,170 @@
+% Material suplementar do artigo reduzido (main.tex)
+% Compilar com: latexmk -pdf suplemento.tex
+
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath}
+\usepackage{array,booktabs}
+
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+
+\sloppy
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\title{Material suplementar\\[6pt]
+  {\normalsize A fiação sináptica da \emph{Drosophila} como atalho para estimar o vetor de velocidade sem treinar os pesos}}
+
+\author{Fábio H. P. Guimarães}
+
+\address{Programa de Pós-Graduação em Informática da \\Universidade Federal do Rio de Janeiro. (PPGI/UFRJ)\\
+  Rio de Janeiro -- RJ -- Brazil
+\email{fabiocsirj@gmail.com}
+}
+
+\begin{document}
+
+\maketitle
+
+As redes A, B e D, a leitura anatômica, o decodificador livre e as métricas seguem as definições do artigo. Os erros são dados em porcentagem da distância percorrida. Os caminhos de arquivos são relativos à versão v1.0 do repositório público DroneMosca-Artigo (\url{https://github.com/fabiocsirj/DroneMosca-Artigo/tree/v1.0}).
+
+\section{Correção documentada}
+\label{sup:correcao}
+
+A primeira implementação da estatística de estabilidade (seção 4.5 do artigo) usou o sinal invertido, também reproduzido pelo script de conferência. A errata (\url{docs/generalizacao_soma_errata.md}) restabeleceu a definição registrada, mediana perturbada menos D, a partir dos dados já gerados. A classificação conjunta do D original na grade multidirecional mudou de inconclusiva para não inferior às versões perturbadas. A equivalência frontal permaneceu inalterada. O artigo usa os valores corrigidos.
+
+\section{Pesos idealizados e decodificador livre}
+\label{sup:pesos}
+
+\textbf{Normalização do modelo B.} Para o bloco PFN → hΔB, seja $S_i$ o total de pesos recebidos por $i$ dos PFN em D. A partir do núcleo $w^{(0)}$ definido no artigo, a primeira etapa produz
+
+\begin{equation*}
+u_{ij}=S_i\,\frac{w^{(0)}_{ij}}{\sum_k w^{(0)}_{ik}}.
+\end{equation*}
+
+Na segunda etapa, seja $P(j)$ a população de origem de $j$, definida por tipo e lado. Calculamos $U_p=\sum_i\sum_{j\in p}u_{ij}$ e $U=\sum_p U_p$. O peso final é $w^{B}_{ij}=u_{ij}U/(4U_{P(j)})$. As quatro populações contribuem com o mesmo total global. Como $w^{(0)}$ é sempre positivo, B conecta todos os 1.140 pares de PFN e hΔB, frente aos 446 pares de D no Hemibrain e 468 no Male CNS. A variação relativa do total de cada hΔB frente a D, antes da calibração, foi de −6,86\% a +5,51\% no Hemibrain e de −6,87\% a +5,63\% no Male CNS. As conexões hΔB → hΔB permaneceram idênticas às de D.
+
+\textbf{Ajuste do decodificador livre.} Cada coluna de $F$ reúne as taxas dos hΔB em uma amostra de ajuste e uma constante igual a 1. Cada coluna de $Y$ contém as duas componentes da velocidade verdadeira da mesma amostra. A matriz diagonal $W$ contém os pesos das amostras descritos na seção 3.3 do artigo. Para desvio-padrão $\sigma$, usamos $\Sigma=\operatorname{diag}(\sigma^2,\ldots,\sigma^2,0)$, com variância nula para a constante. Calculamos
+
+\begin{equation*}
+G=FWF^{\mathsf{T}}+\operatorname{tr}(W)\Sigma,\qquad
+C=YWF^{\mathsf{T}}\left(G+10^{-9}\frac{\operatorname{tr}(G)}{d}I\right)^{-1},
+\end{equation*}
+em que $d$ é a dimensão de $G$. O último termo estabiliza o sistema em todos os níveis de ruído, inclusive sem ruído. A estimativa é o produto de $C$ pelo vetor de taxas acrescido da constante.
+
+\textbf{Avaliação com ruído.} Usamos $\sigma$ igual a 0\%, 1\% ou 5\% da maior taxa de cada rede na grade completa, que inclui repouso e a condição de extrapolação a 15 m/s. A métrica multidirecional inclui apenas 3, 6, 9 e 12 m/s. A escala das taxas entra na regularização do decodificador livre, sem usar os alvos de velocidade da grade de avaliação. Mantivemos os coeficientes da leitura anatômica ao introduzir ruído. Avaliamos a condição sem ruído uma vez. Para cada nível com ruído, calculamos a média dos erros de 20 realizações. Usamos os mesmos sorteios para ambas as leituras e para as redes de cada conjunto. O ajuste analítico pressupõe ruído aditivo de média zero. Como a avaliação substitui taxas negativas por zero, o critério analítico difere do erro efetivamente medido. A análise de 1\% com o decodificador livre foi prevista para relato, sem decisão confirmatória.
+
+\section{Fontes e reprodução das tabelas e figuras}
+\label{sup:fontes}
+
+O roteiro \url{scripts/tabelas_artigo.py} recalcula, a partir dos dados arquivados, as tabelas do artigo e a Tabela~\ref{tab:limite}, seguindo os procedimentos da Tabela~\ref{tab:fontes}. As pastas \url{resultados/interface_fiacao/final} (estudo principal) e \url{resultados/generalizacao_soma} (extensão) contêm os registros por rede, as decisões e as tabelas agregadas. Nos arquivos, \texttt{L3} identifica a leitura anatômica, \url{linear_otimo} identifica o decodificador livre e \texttt{medida} identifica a rede D. A opção \texttt{comparacao = B} indica a recalibração individual, sem relação com a rede B.
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Fonte e procedimento para reproduzir as tabelas do artigo e do suplemento.}
+\label{tab:fontes}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{12.8cm}@{}}
+\toprule
+Tabela & Fonte e procedimento \\
+\midrule
+1 & Em cada conjunto de \url{data/processed}, selecionar PFNd, PFNv e hDeltaB em \url{neuronios.csv}. Em \url{arestas.csv}, contar apenas pares com as duas pontas no conjunto selecionado e, separadamente, os pares PFN → hDeltaB. \\
+\addlinespace
+2 & No \url{regime.csv.gz} principal, selecionar \texttt{comparacao = B} e \texttt{leitura = L3}. Agrupar os controles por conjunto e família. Os ganhos e intervalos estão em \url{decisao_estagio1_regime.json}. As linhas dos modelos A e B vêm de \url{resultados/interface_fiacao/etapa2_leituras.csv}, com leitura \texttt{L3} e tipo \url{interface_fixa}. \\
+\addlinespace
+3 & No \url{decodificador.csv.gz} principal, selecionar os decodificadores \texttt{L3} e \url{linear_otimo} e separar por conjunto e ruído. Para cada família, calcular a mediana e contar erros menores ou iguais ao de D. Excluir os uniformes das quatro famílias aleatorizadas. \\
+\addlinespace
+4 e \ref{tab:limite} & No \url{regime.csv.gz} principal, selecionar \texttt{comparacao = B} e \texttt{leitura = L3}. Usar \url{erro_geral}, \url{angulo_geral}, \url{magnitude_geral}, \url{magnitude_frente} e \url{magnitude_tras}. Para as famílias aleatorizadas, calcular as medianas por conjunto e família e obter os extremos separadamente para embaralhamentos e religações. Para o movimento para trás, usar também \url{angulo_tras} e \url{erro_tras}. \\
+\addlinespace
+5 & Na extensão, consultar \url{tabela_M2_M3_intervencoes.csv}. Para o painel B, selecionar \texttt{leitura = L3} e as sementes 19621–19640 em \url{regime.csv.gz}. Parear por conjunto e semente. Do erro de \url{religado_graus}, subtrair o de \url{transplante_PFN_hdb}. Calcular a mediana das diferenças e contar as positivas, separadamente para \url{erro_cruzeiro} e \url{erro_geral}. Repetir com \url{totais_hdb_iguais} para a intervenção alternativa. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os valores foram arredondados após a agregação. A Figura 1 do artigo usa os esqueletos e as malhas públicos do Hemibrain v1.2, obtidos por \url{scripts/baixar_morfologia_hemibrain.py}, e é gerada por \url{scripts/figura_fases_3d.py}. As figuras 2 e 3 são geradas por \url{scripts/figuras_artigo.py}. Nenhum desses roteiros repete simulações ou recalcula decisões. Para conferir o código desde as contagens de sinapses, \url{scripts/verificar_amostra.py} recalibra e avalia D e a primeira rede de cada família nos dois conectomas e compara os erros com os arquivados.
+
+\section{Regras de classificação dos contrastes}
+\label{sup:regras}
+
+Denotamos por $[L,U]$ o IC95\% individual e por $m$ a margem, de 1\% da distância.
+
+\subsection{Rede medida frente aos controles}
+
+O ganho é a mediana dos erros da família de controle menos o erro de D. Valores positivos favorecem D. Aplicamos as regras na ordem da Tabela~\ref{tab:classes}.
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Classes de decisão para o ganho de D.}
+\label{tab:classes}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{11.8cm}@{}}
+\toprule
+Classe & Critério \\
+\midrule
+Superior & $L>m$ e, quando exigido, $p$ de posição ajustado por Holm $\leq 0{,}05$ \\
+Equivalente & $L\geq -m$ e $U\leq m$ \\
+Não inferior & $L\geq -m$ nos demais casos, inclusive quando $L>m$ e o teste de posição exigido não atinge o critério \\
+Inferior & $U<-m$ \\
+Inconclusiva & Demais casos \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Se as classes coincidem nos dois conectomas, conservamos essa classe. Se diferem, concluímos não inferioridade conjunta quando ambas pertencem ao grupo formado por superior, equivalente e não inferior. Todas as demais discordâncias resultam em decisão inconclusiva.
+
+\textbf{Multiplicidade.} Aplicamos Holm aos quatro testes de posição de cada combinação de conectoma e métrica. Os IC95\% são individuais. Como os 16 valores brutos foram iguais a $1/201$, o ajuste registrado resultou em $p=0{,}020$. Em cálculos de sensibilidade, reunir as duas métricas de cada animal em um ajuste de oito testes daria 0,040. Reunir os 16 testes daria 0,080, o menor valor ajustado possível nesse agrupamento com 200 redes por família. Esses cálculos não alteram as decisões registradas nem estabelecem a validade exata do teste para as religações (seção 3.5 do artigo).
+
+\subsection{Perturbações das contagens}
+
+Na análise de vantagem, reamostramos independentemente as versões perturbadas e os controles. A superioridade requer simultaneamente limites inferiores acima de 1\% da distância para a diferença de medianas e de 0,95 para a AUC, conforme a seção 3.6 do artigo. Na análise de estabilidade, o ganho de D é a mediana do erro perturbado menos o erro original (seção~\ref{sup:correcao}). Aplicamos as cinco classes da Tabela~\ref{tab:classes} sem teste de posição.
+
+\section{Limite inferior do erro vetorial imposto pela rapidez}
+\label{sup:limite}
+
+Para cada ponto da grade, sejam $v$ a velocidade verdadeira, com $\|v\|>0$, e $\widehat v$ a estimada. Definimos $\rho=\|\widehat v\|/\|v\|$. As barras superiores indicam médias aritméticas sobre os mesmos pontos. Pela desigualdade triangular reversa e pela convexidade do valor absoluto,
+
+\begin{equation*}
+100\,\overline{\left(\frac{\|\widehat v-v\|}{\|v\|}\right)}
+\ \geq\ 100\,\overline{|\rho-1|}
+\ \geq\ 100\,|\bar\rho-1|.
+\end{equation*}
+
+A primeira desigualdade compara o erro vetorial com o erro que restaria se as direções fossem exatas e as estimativas de rapidez permanecessem as mesmas. A segunda fornece um limite calculável a partir da média das razões, mesmo sem os valores individuais.
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Movimento diretamente para trás com a leitura anatômica. {\mdseries Cada linha resume 96 condições (24 rumos e quatro valores de rapidez). Calculamos os limites a partir das médias antes do arredondamento. O limite e o erro observado estão em porcentagem da distância.}}
+\label{tab:limite}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Conectoma & Rede & Razão média de rapidez & Limite inferior & Erro observado \\
+\midrule
+Hemibrain & D & 0,76632 & 23,37 & 27,46 \\
+Hemibrain & Uniforme global & 3,12813 & 212,81 & 214,38 \\
+Hemibrain & Uniforme por par de tipos & 2,79425 & 179,43 & 182,14 \\
+\midrule
+Male CNS & D & 0,82918 & 17,08 & 18,72 \\
+Male CNS & Uniforme global & 3,21028 & 221,03 & 229,79 \\
+Male CNS & Uniforme por par de tipos & 3,09483 & 209,48 & 219,33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No controle uniforme global do Hemibrain, a razão média de 3,12813 impõe um limite de 212,81\% para o erro médio observado de 214,38\%. A diferença entre esses valores não mede isoladamente o erro de direção. As desigualdades não decompõem o erro em parcelas aditivas nem identificam a origem da discrepância de rapidez. A análise por direção é descritiva e foi selecionada após a inspeção dos resultados. A decisão multidirecional usa os 1.152 pontos da grade completa.
+
+\end{document}

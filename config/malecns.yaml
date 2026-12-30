@@ -1,0 +1,153 @@
+# REPLICAÇÃO DO T2 NO MALE CNS — PROTOCOLO PRÉ-REGISTRADO (escrito em 2026-10-30, ANTES de extrair ou calcular
+# qualquer conectividade, fase ou desempenho dos tipos do circuito no male CNS).
+#
+# Pergunta (próximo passo do C1, config/separacao_flywire_hemibrain.yaml): o T2 do hemibrain (H1a dinâmica SUSTENTADA:
+# conectoma 18,0° < 30 nulos) é efeito do MÉTODO FIB-SEM (Janelia: contagens PB/NO ~3–4× as do FlyWire, C1) ou do
+# hemibrain como INDIVÍDUO? O male CNS v0.9 é outro animal (macho), da mesma linhagem de método (FIB-SEM, Janelia).
+#
+# Já vistos antes de escrever este arquivo (só ESTRUTURA): esquemas das tabelas (FlyEM flat-connectome v0.9 e
+# compilada da Lee lab), contagem de neurônios por tipo (PFNd 40, PFNv 20, hΔB 19, EPG 46, EPGt 4, Δ7 42, LNO1 4,
+# LNO2 2, SpsP 4) e os rótulos de instância (mesmo formato do hemibrain, ex.: 'PFNd(PB04)_L5_C4'); uma amostra de
+# 100 mil sinapses de um row group qualquer da tabela compilada (colunas). Nenhuma aresta, peso, fração por ROI, posição
+# de sinapse ou fase dos tipos do circuito foi calculada. O C1 (2026-10-25) já tinha visto contagens POR NEURÓPILO por
+# par de tipos no male CNS (razão PB 3,28 e NO 3,06 sobre o FAFB): é isso que motiva o teste e está declarado.
+#
+# Regra: depois deste arquivo, só se pode olhar a ESTRUTURA dos dados para implementar o que está escrito aqui; nenhuma
+# escolha pode depender de resultado (erros, benefícios) do conectoma ou dos nulos do male CNS. Mudanças -> `historico`.
+
+dados:
+  conjunto: "male-cns:v0.9"                 # Berg et al. 2025 (bioRxiv; FlyEM/Janelia), FIB-SEM 8 nm, CNS inteiro
+  # Exportação oficial pública do FlyEM (sem token), lida na GERAÇÃO fixada do objeto no GCS; MD5 conferido.
+  bucket: flyem-male-cns
+  arquivos:
+    anotacoes: {objeto: v0.9/connectome-data/flat-connectome/body-annotations-male-cns-v0.9-minconf-0.5.feather,
+                geracao: 1759385707007043, md5: 9IwxQ/Dokg+htHmcmuUcjA==}
+    pesos: {objeto: v0.9/connectome-data/flat-connectome/connectome-weights-male-cns-v0.9-minconf-0.5.feather,
+            geracao: 1759286829125072, md5: BBkGs3ssP1EmdUenxtXMpw==}
+    # uma linha por sinapse (pré -> pós) com posições pré e pós e a ROI primária do sítio pós
+    sinapses: {objeto: v0.9/connectome-data/flat-connectome/syn-partners-male-cns-v0.9-minconf-0.5.feather,
+               geracao: 1759286867514130, md5: kVaREWsMMHVD8sXOWzBHTg==}
+  destino_raw: data/raw_local/malecns_v0.9  # fora do git; checksums em CHECKSUMS.json (versionado)
+  um_por_voxel: 0.008                       # 8 nm (igual ao hemibrain)
+
+# Mesmo circuito, sinais, limiar e normalização do hemibrain (config/hemibrain.yaml -> circuito/extracao).
+circuito:
+  tipos: "^(PFNd|PFNv|hDeltaB)$"
+  camadas_internas: {EPG: "^(EPG|EPGt)$", Delta7: "^Delta7$"}
+  limiar_sinapses: 5
+  # Normalização: fração das entradas totais do neurônio pós (todas as conexões >= limiar). Diferença declarada: o
+  # male CNS é o CNS INTEIRO (sem neurônios cortados pelo volume, ao contrário do hemibrain).
+  sinal_por_tipo: {PFNd: 1, PFNv: 1, hDeltaB: 1, EPG: 1, EPGt: 1, Delta7: -1}
+
+fases:
+  pb: glomerulo_de_entrada                  # rótulo da instância, indexação EPG (idêntico ao hemibrain)
+  hdb: fb_axonio_posicoes                   # mediana dos sítios PRÉ no FB (src/camada1/fase_fb.py), mapa nos PFNd+PFNv
+  # Sítios pré = (x_pre, y_pre, z_pre) das linhas em que o neurônio é o PRÉ; sítios pós = (x_post, ...) das linhas em
+  # que é o PÓS; "no FB" = ROI primária do sítio pós casando com o regex abaixo (pré e pós da mesma sinapse distam
+  # dezenas de nm). Fase de leitura NUNCA pela conectividade PFN->hΔB (seria circular).
+  roi_fb: "^FB"
+
+compartimentos:
+  roi_ganho: "^NO"                          # ROI primária do sítio pós; mesma regra do FlyWire e do hemibrain
+
+nulos:
+  sementes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] # src/camada1/modelos_nulos.py --circuito cx_malecns_lim5 --subcircuito deslocamento
+
+testes:
+  # T2 — PRINCIPAL. IDÊNTICO ao T2 congelado do hemibrain: modelo e protocolo da rodada 3 do FlyWire (PFN com dois
+  #   compartimentos; interface idealizada: velocidade ideal, bússola equalizada por neurônio, Δ7 derivado dos pesos
+  #   EPG->Δ7 deste conectoma), elegibilidade pela validade MÉDIA >= 0,9, mesma busca (300 candidatos), mesmas trajetórias
+  #   de calibração (1–10) e de validação do desenho (101–105). ÚNICA diferença: sementes finais NOVAS 601–610 (201–510
+  #   já usadas). Portão no CONTROLE do male CNS (mesmos critérios). Se o portão FALHAR: parar e relatar (sem mudar nada).
+  #   Se PASSAR: congela automaticamente, sem nenhuma alteração (autorizado pelo autor no pedido de 2026-10-30: "replicar o
+  #   T2 no male CNS... executar na nuvem"), e a comparação (conectoma, controle, 30 nulos) roda UMA vez.
+  #   Sustenta a H1a dinâmica no male CNS se o erro final do conectoma for MENOR que o de todos os nulos em CADA família
+  #   (fração de nulos com erro <= conectoma = 0); sem candidato elegível = erro infinito. Relatar o pareado (IC 95%).
+  T2_dinamica:
+    elegibilidade: {estatistica: media, validade_min: 0.9}
+    sementes_avaliacao_final: [601, 602, 603, 604, 605, 606, 607, 608, 609, 610]
+    criterio_nulos: "menor_que_todos_em_cada_familia"
+    congelado: {data: "2026-10-30"}         # portão passou; congelamento automático pré-registrado (ver historico)
+  # T2_robustez — CONDICIONAL: só se o T2 sustentar (regra do CLAUDE.md: todo positivo da H1a precisa sobreviver a ±30%).
+  #   Mesma perturbação e mesmo código do T2_robustez do hemibrain (log-normal σ 0,3 por aresta, na carga, antes da
+  #   equalização e dos compartimentos; fatores default_rng([semente, k])). R1 (PRINCIPAL): fiação interna, parâmetros
+  #   FIXOS do conectoma no T2 do male CNS, sementes 601–610, 100×; ROBUSTO se >= 95% abaixo do melhor nulo do T2 do male
+  #   CNS (o valor sai do resumo do T2 — não existe ainda). R2 (relato): + interface medida. R3 (recalibração) não roda.
+  T2_robustez:
+    perturbacao: {sigma_log: 0.3, n: 100, semente: 20261030}
+    R1_interna_parametros_fixos: {fracao_min_abaixo_do_melhor_nulo: 0.95, melhor_nulo_graus: null}
+    relato: [R2_interna_e_interface_parametros_fixos]
+    n_recalibradas: 0
+  # T1 — SECUNDÁRIO (relato; barato, sem parâmetros livres): análise estática idêntica à do hemibrain, com o mesmo
+  #   critério (menor que os 30 nulos e >= 95% das perturbações ±30% abaixo do melhor nulo; semente 20261030).
+  T1_estatica:
+    criterio_nulos: "menor_que_todos"
+    robustez: {sigma_log: 0.3, n: 100, semente: 20261030, fracao_min_abaixo_do_melhor_nulo: 0.95}
+
+# LEITURA declarada ANTES de rodar (pergunta "método × indivíduo"):
+#   (a) T2 sustenta no male CNS -> o resultado do hemibrain se repete em OUTRO animal do mesmo método: não é idiossincrasia
+#       do indivíduo hemibrain. Com o C1, a divergência do FlyWire fica atribuída ao MÉTODO (TEM; contagens PB/NO) ou ao
+#       FlyWire como indivíduo; o desempate seguinte seria o BANC (TEM, outro animal).
+#   (b) T2 não sustenta no male CNS -> o positivo do hemibrain é do INDIVÍDUO (ou do volume cortado), não do método: a
+#       H1a dinâmica fica "do conjunto hemibrain", e os dois FIB-SEM divergem entre si.
+#   (c) portão do controle falha -> teste não informativo neste conjunto (relatar o motivo; nada é mudado).
+#   Achados anatômicos (fase, δ, buraco do hΔB, frações nos nódulos, simetria do LNO2) são DESCRITIVOS, não decidem.
+
+historico:
+  - data: "2026-10-30"
+    mudanca: "Desvios de IMPLEMENTAÇÃO, ditados só pela ESTRUTURA dos dados (antes de qualquer resultado de desempenho):
+      (1) sítios PRÉ no FB deduplicados por (corpo, x, y, z), um por T-bar, porque syn-partners repete o T-bar para cada
+      parceiro (o fetch_synapses do neuPrint usado no hemibrain dá um ponto por T-bar); (2) 'no FB' e 'nos nódulos' pela
+      ROI primária do sítio PÓS (syn-partners só traz primary_post); (3) fase_fb_malecns.py copia o cálculo de
+      fase_fb_hemibrain.py em vez de refatorá-lo, para não tocar no script que gerou as fases do hemibrain;
+      (4) hemibrain_replicacao.py lê o conjunto de REPLICACAO_CONJUNTO (padrão hemibrain, sem mudança de cálculo); para
+      o R1 com melhor_nulo_graus = null usa o mínimo calculado do resumo do T2."
+    motivo: "estrutura dos arquivos; registrado antes do portão."
+  - data: "2026-10-30"
+    mudanca: "Extração (descritivo): 171 neurônios (mesmas contagens por tipo do hemibrain); contagens da tabela de
+      sinapses = tabela de pesos em 1.433/1.433 arestas do subcircuito. Fase do hΔB pelo axônio: mapa R 0,973 (hemibrain
+      0,979), δ −38,5° (|δ| hemibrain 37,5°), σ = −1, axônio−dendrito 178° (R 0,94), maior buraco 39° (hemibrain 38°).
+      Frações nos nódulos: PFNv→PFNv 0,979 (hemibrain 0,983), PFNd→PFNd 0,956. LNO2 SIMÉTRICO (4.826 × 4.784 sinapses
+      nos PFNd; hemibrain 3.743 × 3.812; FlyWire 3.434 × 548). Nulos: religado_graus_ei = religado_graus (todo colinérgico).
+      T1 (secundário, pré-registrado): REPLICA — conectoma 7,8° (frente 10,2°), controle ideal 11,5°, pesos embaralhados
+      21,4–34,8°, religados 75,7–100,9°; robustez ±30%: 100% abaixo do melhor nulo (mediana 9,5°, máx 13,6°).
+      Portão do T2: 1ª execução interrompida pelo limite de tempo da sessão (sem resultado gravado); relançada sem mudança."
+    motivo: "registro."
+  - data: "2026-10-30"
+    mudanca: "Execução da comparação (antes do fim do portão; nenhum resultado do T2 conhecido): (1) RETOMADA — modelo com
+      avaliacao_final.json já gravado não é recalculado (sessão na nuvem pode cair; conferido que a leitura reproduz as 32
+      linhas do resumo do T2 do hemibrain sem divergência); (2) nulos com arestas.csv idêntico byte a byte a outro
+      (religado_graus_ei = religado_graus) têm o resultado COPIADO do primeiro, com origem e sha256 registrados — a busca
+      e a avaliação são determinísticas e só leem arestas.csv. Nenhuma mudança de cálculo, critério ou seleção."
+    motivo: "custo: ~15–25 s por candidato na nuvem (32 × 300 candidatos); a cópia evita ~1/3 do tempo."
+  - data: "2026-10-30"
+    mudanca: "PORTÃO do T2 no controle do male CNS: PASSOU — 95 elegíveis em 300 (hemibrain 66); validação do desenho:
+      erro 17,9°, benefício 72,1° em 5/5 (N 72,1°, E 101,4°), frente 12,2°, validade mínima 0,98, Spearman 0,43; dt/2
+      idêntico (Δ 0,003°); 64 min. T2 CONGELADO automaticamente, como pré-registrado, SEM nenhuma alteração de protocolo
+      após o portão. Comparação (conectoma, controle e 30 nulos; sementes finais 601–610) executada em seguida, uma vez."
+    motivo: "congelamento antes da comparação; nenhum resultado do conectoma ou dos nulos foi calculado até aqui."
+  - data: "2026-10-31"
+    mudanca: "T2 executado (pré-registrado, uma vez; 3,25 h, 4 processos; 22 modelos calculados + 10 religado_graus_ei
+      copiados por arestas idênticas): H1a DINÂMICA SUSTENTADA NO MALE CNS — conectoma erro final 32,7° (56 elegíveis;
+      benefício 57,3° em 10/10) < todos os nulos: pesos embaralhados 48,8–74,4°, religados 64,6–91,4° (fração com erro <=
+      conectoma = 0 em cada família). Controle 17,9°. Pareado: IC 95% acima de zero contra os 30 nulos (menor: embaralhado
+      semente 3, +23,7° [8,6–40,3], 8/10). T2_robustez (condicional, pré-registrado): R1 ROBUSTO — 100/100 abaixo do melhor
+      nulo (48,75°; pesos_embaralhados/semente_2), mediana 33,2° [5–95%: 31,9–35,2], máx 35,7°, elegível na calibração em
+      79%; R2: 100/100, máx 35,9°. Leitura pré-declarada: caso (a)."
+    motivo: "registro do resultado; relatório em docs/malecns_t2.md."
+
+# ---------------------------------------------------------------------------------------------------------------
+# IMPLEMENTAÇÃO da extração (src/camada1/extrair_malecns.py e src/camada1/fase_fb_malecns.py), no MESMO formato do
+# hemibrain: data/processed/cx_malecns_lim5/{neuronios.csv, arestas.csv, entradas/<camada>/, metadados.json,
+# compartimentos_pfn.json}; data/processed/fases_malecns/{fases.csv, fases_fb.csv}.
+extracao:
+  circuito_saida: cx_malecns_lim5
+  pasta_fases: fases_malecns
+  saida_resultados: resultados/malecns
+  tipos_selecao: "^(PFNd|PFNv|hDeltaB|EPG|EPGt|Delta7)$"
+  camadas_entrada: {LNO1: "^LNO1$", LNO2: "^LNO2$", SpsP: "^SpsP$"}
+  nt_por_tipo: {PFNd: acetylcholine, PFNv: acetylcholine, hDeltaB: acetylcholine, EPG: acetylcholine,
+                EPGt: acetylcholine, Delta7: glutamate, LNO1: gaba, LNO2: glutamate, SpsP: glutamate}
+  alvos_fase_delta7: "^(EPG|EPGt|PFNd|PFNv)$"
+  pb_passo_graus: 45.0
+  pb_deslocamento_lado_direito_graus: -22.5

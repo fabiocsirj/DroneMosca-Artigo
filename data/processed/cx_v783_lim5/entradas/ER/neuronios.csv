@@ -1,0 +1,225 @@
+root_id,tipo,cell_type,hemibrain_type,side,top_nt,top_nt_conf,known_nt,known_nt_source,super_class,top_nt_neuronio,nt_medido,leitura_known_nt,fonte_nt
+720575940618045986,ER3m,ER3m,ER3m,right,gaba,0.9726707691077776,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940638594768,ER1,ER1,ER1,right,gaba,0.6600779152434079,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940626336381,ER1,ER1,ER1,right,gaba,0.5342992940756718,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940621065677,ER1,ER1,ER1,right,gaba,0.6828391370738333,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940637487593,ER2,ER2,ER2,right,gaba,0.9606771456097556,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940619436342,ER4m,ER4m,ER4m,right,gaba,0.9414195626632796,"gaba, dopamine, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940616946662,ER1,ER1,ER1,right,gaba,0.7139906957875711,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940639239908,ER1,ER1,ER1,left,gaba,0.6726551126307465,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940633237402,ER3p_a,ER3p_a,ER3p_a,left,gaba,0.9423305267565798,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940613338521,ER3d,ER3d,ER3d,left,gaba,0.963221158143218,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940603919537,ER1,ER1,ER1,left,gaba,0.6959356499814,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940631173120,ER3p_a,ER3p_a,ER3p_a,left,gaba,0.9598946448114192,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940630569272,ER6,ER6,ER6,left,gaba,0.7505187823216702,"gaba, acetylcholine-negative, glutamate-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940616584607,ER3w,ER3w,ER3w,left,gaba,0.9719140591486904,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940623559974,ER3p_a,ER3p_a,ER3p_a,left,gaba,0.9827265035461054,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940629840207,ER3d,ER3d,ER3d,left,gaba,0.9751889864518166,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940629259023,ER1,ER1,ER1,left,gaba,0.644108611921394,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940628317715,ER3d,ER3d,ER3d,left,gaba,0.98095245885587,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940621905869,ER2,ER2,ER2,left,gaba,0.98540992306545,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940622609299,ER4d,ER4d,ER4d,left,gaba,0.95786668004931,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940623297038,ER3w,ER3w,ER3w,left,gaba,0.9842276225205622,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940608909870,ER1,ER1,ER1,left,gaba,0.8147718495312642,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940631246765,ER3p_a,ER3p_a,ER3p_a,left,gaba,0.959397700630168,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940611669987,ER3d,ER3d,ER3d,left,gaba,0.9791976688195174,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940629733114,ER4d,ER4d,ER4d,left,gaba,0.979761377520558,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940623201789,ER3d,ER3d,ER3d,left,gaba,0.9795508422440372,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940617483860,ER5,ER5,ER5,left,gaba,0.7717701840644319,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940639234367,ER3w,ER3w,ER3w,left,gaba,0.9725708081720968,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940607039957,ER3w,ER3w,ER3w,left,gaba,0.9777452787984257,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940615843985,ER2,ER2,ER2,left,gaba,0.9780810000278524,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940602783968,ER3d,ER3d,ER3d,left,gaba,0.928650963949174,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940631895065,ER1,ER1,ER1,left,gaba,0.7246583627676043,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940622342576,ER4d,ER4d,ER4d,left,gaba,0.9710525197238812,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940612631970,ER3d,ER3d,ER3d,left,gaba,0.9588716493066122,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940612208754,ER5,ER5,ER5,left,gaba,0.8811018918954607,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940614686943,ER2,ER2,ER2,left,gaba,0.9812107248938612,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940626610960,ER5,ER5,ER5,right,gaba,0.8325545134936367,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940620139643,ER2,ER2,ER2,right,gaba,0.9511705432884364,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940613686442,ER1,ER1,ER1,left,gaba,0.6969519936174815,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940618732782,ER3p_a,ER3p_a,ER3p_a,right,gaba,0.9358133067843852,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940618618350,ER1,ER1,ER1,left,gaba,0.6504095677631141,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940635373935,ER2,ER2,ER2,right,gaba,0.9606379168787031,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940640760179,ER3w,ER3w,ER3w,right,gaba,0.9560996491738002,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940624837453,ER5,ER5,ER5,right,gaba,0.7446271613857609,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940622811636,ER1,ER1,ER1,right,gaba,0.5704288018687167,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940603964774,ER4d,ER4d,ER4d,right,gaba,0.9502130617015704,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940630976886,ER4m,ER4m,ER4m,left,gaba,0.9786181301217952,"gaba, dopamine, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940628984950,ER1,ER1,ER1,left,gaba,0.6512853197820564,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940637681267,ER3w,ER3w,ER3w,right,gaba,0.9577363780633223,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940643915300,ER4d,ER4d,ER4d,right,gaba,0.9504646887197444,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940625511762,ER4d,ER4d,ER4d,right,gaba,0.9418245708716017,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940604967270,ER2,ER2,ER2,right,gaba,0.9413860025163552,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940616025378,ER3w,ER3w,ER3w,right,gaba,0.9609063738957376,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940628788332,ER2,ER2,ER2,right,gaba,0.9605913842231388,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940635152153,ER4d,ER4d,ER4d,right,gaba,0.9613876933707576,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940631248865,ER3w,ER3w,ER3w,right,gaba,0.9648761890076348,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940613700674,ER3p_a,ER3p_a,ER3p_a,right,gaba,0.9384925115024564,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940616441410,ER3m,ER3m,ER3m,right,gaba,0.9674011229102522,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940642877088,ER4d,ER4d,ER4d,right,gaba,0.9639416321153328,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940631093303,ER4m,ER4m,ER4m,right,gaba,0.9503998373319572,"gaba, dopamine, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940626421578,ER3w,ER3w,ER3w,right,gaba,0.9668830947556342,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940619658111,ER3d,ER3d,ER3d,right,gaba,0.964352108158492,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940617517691,ER1,ER1,ER1,left,gaba,0.7462268209217185,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940627499520,ER2,ER2,ER2,left,gaba,0.9752842527467324,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940627877114,ER3w,ER3w,ER3w,left,gaba,0.9682770281078326,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940619957786,ER3p_a,ER3p_a,ER3p_a,right,gaba,0.935502151697192,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940620169851,ER5,ER5,ER5,right,gaba,0.8175338290102776,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940625829192,ER5,ER5,ER5,right,gaba,0.8448227019051442,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940629116716,ER1,ER1,ER1,left,gaba,0.6655942510640088,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940606102729,ER4d,ER4d,ER4d,right,gaba,0.9645451699926622,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940620448681,ER1,ER1,ER1,right,gaba,0.6458898277221752,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940610263665,ER3m,ER3m,ER3m,right,gaba,0.971126881587792,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940609621003,ER3m,ER3m,ER3m,right,gaba,0.9761632396255794,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940619767744,ER3d,ER3d,ER3d,right,gaba,0.9366847069517594,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940629213639,ER4d,ER4d,ER4d,right,gaba,0.9631056285196292,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940640424589,ER3p_a,ER3p_a,ER3p_a,right,gaba,0.939814714740903,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940619829765,ER3d,ER3d,ER3d,right,gaba,0.9265640323354498,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940615865238,ER4m,ER4m,ER4m,right,gaba,0.9563088495568726,"gaba, dopamine, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940639214655,ER3d,ER3d,ER3d,left,gaba,0.967228776116756,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940627958046,ER3d,ER3d,ER3d,right,gaba,0.9719796267444488,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940606763110,ER3d,ER3d,ER3d,right,gaba,0.9125385611845852,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940619072158,ER1,ER1,ER1,right,gaba,0.6189292256033614,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940622939124,ER2,ER2,ER2,left,gaba,0.9355879545935768,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940628907607,ER1,ER1,ER1,left,gaba,0.7253431990320807,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940631154743,ER6,ER6,ER6,left,gaba,0.7798814965629791,"gaba, acetylcholine-negative, glutamate-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940627890072,ER4d,ER4d,ER4d,right,gaba,0.9496255085512244,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940610208917,ER2,ER2,ER2,right,gaba,0.9497448391863168,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940619843845,ER1,ER1,ER1,left,gaba,0.6084726555245276,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940617724107,ER1,ER1,ER1,left,gaba,0.7213300029651998,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940628772345,ER5,ER5,ER5,right,gaba,0.8000787009514034,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940615526289,ER3d,ER3d,ER3d,left,gaba,0.9848457274249184,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940627701609,ER3d,ER3d,ER3d,left,gaba,0.9807257021327728,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940625671441,ER3w,ER3w,ER3w,left,gaba,0.9702771893103254,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940612351510,ER1,ER1,ER1,left,gaba,0.727863665946246,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940615650022,ER5,ER5,ER5,right,gaba,0.7538721636487142,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940613825695,ER3p_a,ER3p_a,ER3p_a,left,gaba,0.9613177228933716,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940607245781,ER3m,ER3m,ER3m,left,gaba,0.9632415546922202,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940624356234,ER3d,ER3d,ER3d,left,gaba,0.9592424873295388,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940622974707,ER3w,ER3w,ER3w,left,gaba,0.9674814660176432,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940619477232,ER3p_a,ER3p_a,ER3p_a,right,gaba,0.9439132472499788,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940612916114,ER3d,ER3d,ER3d,left,gaba,0.9807550045468162,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940625233445,ER3d,ER3d,ER3d,left,gaba,0.9710995590506948,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940620026502,ER3p_a,ER3p_a,ER3p_a,left,gaba,0.967901401537383,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940637699747,ER3p_a,ER3p_a,ER3p_a,left,gaba,0.9576898701457834,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940612238255,ER3w,ER3w,ER3w,left,gaba,0.96086863222925,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940622030861,ER3p_b,ER3p_b,ER3p_b,left,gaba,0.9747069430985,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940616891698,ER3d,ER3d,ER3d,left,gaba,0.9799633822423686,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940616542277,ER3p_b,ER3p_b,ER3p_b,left,gaba,0.9703891932421151,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940636413176,ER3d,ER3d,ER3d,left,gaba,0.9586870800033396,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940627128216,ER3m,ER3m,ER3m,left,gaba,0.9894106787798728,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940617425781,ER3d,ER3d,ER3d,left,gaba,0.9543104814297604,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940615089494,ER2,ER2,ER2,left,gaba,0.9570046254557664,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940631084751,ER3m,ER3m,ER3m,left,gaba,0.9879061356286456,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940636395610,ER2,ER2,ER2,left,gaba,0.98113038780687,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940610675123,ER3m,ER3m,ER3m,left,gaba,0.9760979269990536,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940611048306,ER2,ER2,ER2,left,gaba,0.9724044714017052,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940636222810,ER1,ER1,ER1,right,gaba,0.683829636021532,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940645990532,ER2,ER2,ER2,left,gaba,0.959432155127751,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940619014941,ER3d,ER3d,ER3d,left,gaba,0.976374905042836,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940620872669,ER2,ER2,ER2,left,gaba,0.986993152903138,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940622252493,ER3m,ER3m,ER3m,left,gaba,0.9850659826249536,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940626887171,ER3m,ER3m,ER3m,left,gaba,0.9790362476085734,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940621749226,ER3d,ER3d,ER3d,left,gaba,0.9797360254065678,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940653031585,ER1,ER1,ER1,right,gaba,0.6311440338824514,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940638549574,ER3w,ER3w,ER3w,left,gaba,0.9854499101709018,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940603895584,"ER3a_a,ER3a_d","ER3a_a,ER3a_d","ER3a_a,ER3a_d",left,gaba,0.9573799670541422,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940606951893,ER2,ER2,ER2,left,gaba,0.978355126703075,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940612916370,ER3m,ER3m,ER3m,left,gaba,0.985272623676667,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940626329841,ER1,ER1,ER1,right,gaba,0.6724014566393268,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940637862062,ER2,ER2,ER2,left,gaba,0.9776003824590744,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940607621059,"ER3a_a,ER3a_d","ER3a_a,ER3a_d","ER3a_a,ER3a_d",right,gaba,0.926203992821356,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940633006176,ER3d,ER3d,ER3d,left,gaba,0.9572102058719996,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940616507807,"ER3a_b,ER3a_c","ER3a_b,ER3a_c","ER3a_b,ER3a_c",right,gaba,0.7777726641180454,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940623698324,ER4d,ER4d,ER4d,left,gaba,0.9784187844811716,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940617523174,ER6,ER6,ER6,right,gaba,0.7664066241922425,"gaba, acetylcholine-negative, glutamate-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940624180263,ER4d,ER4d,ER4d,left,gaba,0.97743867957078,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940616506527,ER6,ER6,ER6,right,gaba,0.7697404395666662,"gaba, acetylcholine-negative, glutamate-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940617098580,ER2,ER2,ER2,left,gaba,0.966530803345344,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940626315975,ER1,ER1,ER1,right,gaba,0.639269045141409,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940618103513,"ER3a_a,ER3a_d","ER3a_a,ER3a_d","ER3a_a,ER3a_d",right,gaba,0.9198506742682052,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940625218685,ER3d,ER3d,ER3d,right,gaba,0.9785939003985082,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940611946194,ER3p_b,ER3p_b,ER3p_b,left,gaba,0.938186678642254,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940606597298,ER2,ER2,ER2,left,gaba,0.9784175638273894,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940627161700,ER3d,ER3d,ER3d,right,gaba,0.913815504990563,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940630895789,ER5,ER5,ER5,left,gaba,0.8579625956506635,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940620880007,"ER3a_a,ER3a_d","ER3a_a,ER3a_d","ER3a_a,ER3a_d",right,gaba,0.9656650600808828,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940615444882,ER3p_a,ER3p_a,ER3p_a,left,gaba,0.9682430393049754,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940611856760,ER3w,ER3w,ER3w,right,gaba,0.9734509297301503,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940607040981,ER3w,ER3w,ER3w,left,gaba,0.9852165136211792,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940639426805,ER2,ER2,ER2,left,gaba,0.9815602605417232,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940652702710,ER4d,ER4d,ER4d,left,gaba,0.9799861014390416,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940647731833,ER3p_a,ER3p_a,ER3p_a,right,gaba,0.954976697716354,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940631813796,ER5,ER5,ER5,left,gaba,0.883040555422637,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940630022395,ER3m,ER3m,ER3m,left,gaba,0.987313172240639,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940624470812,ER3w,ER3w,ER3w,right,gaba,0.959423126719028,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940632602850,ER3d,ER3d,ER3d,right,gaba,0.9592145152310466,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940628491260,ER4m,ER4m,ER4m,left,gaba,0.9723831349729009,"gaba, dopamine, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940618782912,ER3p_a,ER3p_a,ER3p_a,left,gaba,0.9679129778238972,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940611960274,ER3d,ER3d,ER3d,right,gaba,0.942023250949799,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940645179592,ER3d,ER3d,ER3d,right,gaba,0.9690660094771488,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940621066776,ER3w,ER3w,ER3w,right,gaba,0.9509592150605312,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940627299483,ER3p_b,ER3p_b,ER3p_b,right,gaba,0.9625119389190052,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940621341716,ER2,ER2,ER2,left,gaba,0.9798181196274331,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940625864360,ER3w,ER3w,ER3w,left,gaba,0.9826996985902235,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940627299227,ER3p_b,ER3p_b,ER3p_b,right,gaba,0.95986426163446,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940626261480,ER3w,ER3w,ER3w,left,gaba,0.9822044876721344,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940629683062,ER2,ER2,ER2,left,gaba,0.9832079019863526,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940634620898,ER1,ER1,ER1,left,gaba,0.6379266218401646,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940624783287,ER3d,ER3d,ER3d,right,gaba,0.937273420200056,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940613676402,ER3m,ER3m,ER3m,right,gaba,0.9771994789431416,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940626363654,ER3w,ER3w,ER3w,right,gaba,0.9589914911113232,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940618306469,ER3w,ER3w,ER3w,right,gaba,0.9556956149702904,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940605837024,ER3m,ER3m,ER3m,right,gaba,0.9717336873765768,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940610505701,ER3w,ER3w,ER3w,right,gaba,0.9592961820928304,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940628093895,"ER3a_a,ER3a_d","ER3a_a,ER3a_d","ER3a_a,ER3a_d",right,gaba,0.8107961253228266,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940624004752,ER2,ER2,ER2,left,gaba,0.9864122664901672,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940626458897,ER2,ER2,ER2,left,gaba,0.9793303050808054,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940625464328,ER3d,ER3d,ER3d,right,gaba,0.9582457733755678,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940629711376,ER3d,ER3d,ER3d,right,gaba,0.9423879015525516,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940623466632,ER4d,ER4d,ER4d,left,gaba,0.9517273840774942,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940630574895,ER1,ER1,ER1,right,gaba,0.6785576898886363,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940650293494,ER2,ER2,ER2,left,gaba,0.9819354534734298,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940629244166,ER3d,ER3d,ER3d,right,gaba,0.971405990207066,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940653326326,ER3w,ER3w,ER3w,right,gaba,0.9662867991606288,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940616752155,ER5,ER5,ER5,left,gaba,0.8374699665082285,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940622431305,ER3p_a,ER3p_a,ER3p_a,right,gaba,0.9572283426429196,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940616539990,ER5,ER5,ER5,left,gaba,0.9337084647454236,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940621155092,ER3d,ER3d,ER3d,right,gaba,0.965456353203156,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940633631789,ER3d,ER3d,ER3d,right,gaba,0.9639488585855848,"gaba; gaba, acetylcholine-negative, glutamate-negative","Xie et al., 2017 (immuno); Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940634096339,ER4m,ER4m,ER4m,right,gaba,0.8451073073079108,"gaba, dopamine, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940632598343,ER4m,ER4m,ER4m,left,gaba,0.9730703627083492,"gaba, dopamine, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940626456083,ER4d,ER4d,ER4d,left,gaba,0.972477693395691,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940640424845,ER3p_a,ER3p_a,ER3p_a,right,gaba,0.955741087016954,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940619185830,ER2,ER2,ER2,right,gaba,0.9560222563136014,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940625516830,ER4d,ER4d,ER4d,left,gaba,0.9775383937483492,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940616197021,ER2,ER2,ER2,right,gaba,0.9546639956722413,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940632988351,ER2,ER2,ER2,right,gaba,0.9505259449470088,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940621569930,ER2,ER2,ER2,right,gaba,0.9425323676988142,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940612979090,ER3w,ER3w,ER3w,right,gaba,0.9541200126588184,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940628733292,ER2,ER2,ER2,right,gaba,0.955049597145202,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940629268486,ER4m,ER4m,ER4m,left,gaba,0.9740705045157988,"gaba, dopamine, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940643020836,ER2,ER2,ER2,right,gaba,0.9411924761796534,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940625659028,ER2,ER2,ER2,right,gaba,0.9363470198462002,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940625366846,ER2,ER2,ER2,right,gaba,0.9678346100009064,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940631820825,ER5,ER5,ER5,left,gaba,0.7825059353958952,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940630904121,ER4d,ER4d,ER4d,left,gaba,0.9822498335477926,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940615324670,ER4m,ER4m,ER4m,left,gaba,0.9768703620794608,"gaba, dopamine, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940636940870,ER2,ER2,ER2,right,gaba,0.9559357864339488,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940631487047,ER4d,ER4d,ER4d,left,gaba,0.9533797102692104,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940628014488,ER4d,ER4d,ER4d,right,gaba,0.9655807233481124,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940620084604,ER2,ER2,ER2,right,gaba,0.941419113266028,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940617630001,ER2,ER2,ER2,right,gaba,0.9448253150887256,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940638169456,ER5,ER5,ER5,right,gaba,0.867741239216296,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940616328517,ER2,ER2,ER2,right,gaba,0.94625323280492,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940626243965,ER2,ER2,ER2,right,gaba,0.95105255953413,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940628212796,ER5,ER5,ER5,left,gaba,0.8852625990559232,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940629720848,ER4d,ER4d,ER4d,right,gaba,0.9630601939619916,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940640026045,ER4m,ER4m,ER4m,left,gaba,0.9683406668896936,"gaba, dopamine, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940604842924,ER4d,ER4d,ER4d,right,gaba,0.9530896006116402,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940637126222,ER5,ER5,ER5,right,gaba,0.7915070823357622,"gaba, Dh31, dopamine-negative, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940628362812,ER2,ER2,ER2,right,gaba,0.9612798150736336,gaba,"Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940623219463,ER4d,ER4d,ER4d,right,gaba,0.9535448991614448,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio
+720575940635759002,ER4m,ER4m,ER4m,right,gaba,0.952010408752962,"gaba, dopamine, acetylcholine-negative, glutamate-negative, serotonin-negative, tyramine-negative, octopamine-negative; gaba","Wolff et al., 2024 (EASI-FISH); Xie et al., 2017 (immuno)",central,gaba,gaba,medido,medido_neuronio
+720575940624373837,ER4d,ER4d,ER4d,right,gaba,0.9492748031146891,gaba,Turner-Evans et al. 2020 (scRNA-seq),central,gaba,gaba,medido,medido_neuronio

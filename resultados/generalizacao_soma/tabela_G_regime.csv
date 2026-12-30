@@ -1,0 +1,9 @@
+metrica,conjunto,familia,D,mediana_nulos,ganho,ic95_lo,ic95_hi,nulos_ate_D,n,p_holm,classe,decisao
+erro_cruzeiro,flywire,pesos_embaralhados,15.34,31.14,15.8,14.09,18.3,1,200,0.02985,superior,superior
+erro_cruzeiro,flywire,religado_graus,15.34,21.42,6.087,5.028,6.73,34,200,0.1741,nao_inferior,nao_inferior
+erro_cruzeiro,flywire,embaralhado_blocos,15.34,30.26,14.93,13.57,17.1,0,200,0.0199,superior,superior
+erro_cruzeiro,flywire,religado_blocos,15.34,28.51,13.17,10.75,14.11,13,200,0.1393,nao_inferior,nao_inferior
+erro_geral,flywire,pesos_embaralhados,42.01,149.6,107.6,103,111.3,0,200,0.0199,superior,superior
+erro_geral,flywire,religado_graus,42.01,135.4,93.41,86.89,99.18,0,200,0.0199,superior,superior
+erro_geral,flywire,embaralhado_blocos,42.01,145.5,103.5,99.35,107.8,0,200,0.0199,superior,superior
+erro_geral,flywire,religado_blocos,42.01,140,97.96,92.98,100.4,0,200,0.0199,superior,superior

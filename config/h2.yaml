@@ -1,0 +1,306 @@
+# H2 — TOLERÂNCIA DO SUBSTRATO (redirecionada em 2026-11-08; docs/redirecionamento_h2_h3.md): na mesma arquitetura, a
+# fiação medida torna a soma vetorial mais tolerante a DANO e a pesos de BAIXA PRECISÃO do que pesos ideais?
+# Formulação anterior (2026-10-30): "o conectoma iguala ou supera o modelo anatômico abstraído sob sensores degradados".
+# O que mudou: as degradações de SENSOR (S1–S6) foram para a H3 (config/h3.yaml), onde viram cenários do sistema de
+# reserva; a H2 fica com as degradações INTERNAS ao módulo (S7, S8 e quantização) e com três sub-hipóteses que separam
+# arquitetura (redundância) de fiação medida.
+# PRÉ-REGISTRO CONGELADO em 2026-11-08 (`status`, `historico`). Código: src/camada2/h2_substrato.py, tests/test_h2_substrato.py.
+# Fontes lidas para este rascunho: Stone et al. 2017 (artigos/Stone2017_CurrBiol.pdf, manuscrito do autor, Europe PMC
+# PMC6196076; código github.com/InsectRobotics/path-integration) e Stankiewicz 2021, tese, cap. 4 = Stankiewicz e Webb
+# 2020, Living Machines (artigos/Stankiewicz2021_tese_Edinburgh.pdf). Checksums em artigos/fontes_h2_2026-10-30.json.
+#
+# O QUE JÁ SE SABE (e por isso NÃO é prospectivo): com sensores LIMPOS o abstrato empata ou ganha —
+#   hemibrain estática 11,8° = 11,8° (controle de fasores ideais); hemibrain T2 18,0° (conectoma) vs 13,4° (controle);
+#   FlyWire rodada 3: 79,7° vs 26,0°. Toda comparação com sensores limpos é RELATO/referência, não teste da H2.
+#   O que é prospectivo: as CURVAS DE DEGRADAÇÃO (nunca simuladas para nenhum modelo).
+#
+# Regra (como em hemibrain.yaml): depois do congelamento, nenhuma escolha pode depender de resultado do conectoma
+# com sensores degradados. Mudança → entrada em `historico` com data e motivo, relatada como desvio.
+# (2026-11-08) A mesma regra vale para o substrato: nada nas grades de S7/S8/quantização pode depender de resultado do
+# conectoma sob dano. O único resultado já visto que toca o substrato é a robustez ±30% (T1 FlyWire/hemibrain/male CNS,
+# T2 hemibrain/male CNS, Brian2 caso 1), medida SÓ no conectoma e contra nulos, nunca contra B ou A → declarado.
+
+status: congelado                  # 2026-11-08, decisão do autor; só src/camada2/h2_substrato.py --rodar exige este valor
+
+execucao:
+  saida: resultados/h2
+  conjuntos: [hemibrain, malecns, flywire]
+  bloco_ruido_s: 0.01                # ruído de saída sustentado por este tempo: a intensidade não depende de dt
+
+# SUB-HIPÓTESES (2026-11-08). Cada uma isola um fator; a afirmação específica do conectoma é só a H2b.
+subhipoteses:
+  H2a_redundancia:
+    comparacao: "B (79 neurônios, pesos ideais, fases medidas) × A (8 colunas ideais)"
+    isola: "ter VÁRIOS neurônios por coluna — resultado de ARQUITETURA, não de conectoma"
+    degradacoes: [S7_ablacao, S7_ruido_pesos, S7_ruido_saida, S8_perda_populacao]
+    risco_declarado: "deve dar positivo quase por construção (mais unidades = mais média); vale como referência e como
+      argumento de engenharia, não como evidência a favor da fiação medida"
+  H2b_fiacao_medida:
+    comparacao: "D (conectoma) × B, MESMOS neurônios e MESMA geometria; só os pesos diferem"
+    isola: "o que os PESOS MEDIDOS acrescentam à tolerância a dano"
+    degradacoes: [S7_ablacao, S7_ruido_pesos, S7_ruido_saida, S7_quantizacao, S8_perda_populacao]
+    conjuntos_decisao: [hemibrain, malecns]          # os dois FIB-SEM; "da espécie" só se replicar nos dois
+    conjuntos_relato: [flywire]                       # com os defeitos conhecidos declarados
+    risco_declarado: "sem previsão forte de direção; é a aposta da H2"
+  H2c_baixa_precisao:
+    comparacao: "D × B × A"
+    pergunta: "qual o MENOR número de bits dos pesos (8 → 1) com erro ≤ limite? A DEFINIR o limite antes de rodar"
+    isola: "argumento de hardware barato; alimenta a H4"
+    degradacoes: [S7_quantizacao]
+  # Decisão 4 do redirecionamento (autor, 2026-11-08). Motivo: Stone muda também populações e não linearidades, o que
+  # confundiria o efeito da redundância que a H2a quer isolar; o relato com Stone responde à crítica de "modelo de palha".
+  comparador_A:
+    decide_H2a: A_fasores_8_colunas
+    somente_relato: [A1_stone_parcial, A2_stone_holonomico]   # portão de fidelidade próprio; não bloqueia a H2
+
+escopo:
+  # Encaixe testado agora: SOMA DE DESLOCAMENTO (velocidade no referencial do corpo + direção atual -> vetor de
+  # deslocamento no referencial do mundo). Os demais encaixes (bússola, integrador, volante) ficam IDÊNTICOS para todos
+  # os níveis: bússola ideal (camadas internas impostas, como na etapa 3) e integrador/decodificador COMUNS (abaixo).
+  encaixe: soma_deslocamento
+  # Corrigido antes do congelamento: o male CNS faltava aqui, embora a H2b decida em hemibrain + male CNS.
+  conectomas: [hemibrain_v1.2.1_lim5, malecns_v0.9_lim5, flywire_v783_lim5]   # FlyWire só relato, com os defeitos declarados
+  # Consequência declarada: degradar a BÚSSOLA (interferência no magnetômetro, deriva do giroscópio na direção) passa
+  # igual por todos os níveis neste encaixe — não discrimina. Entra só como checagem de sanidade (curvas idênticas
+  # dentro da tolerância numérica); o teste de degradação da bússola é do encaixe "bussola", que espera a etapa 2b.
+
+# H2 POR ENCAIXE (2026-11-08, discussão com o autor). A H2 fala do conectoma no SISTEMA de navegação, não de um módulo:
+# é decidida e relatada POR ENCAIXE, e a tese resume onde a fiação ganha, empata ou perde. Os encaixes não testados num
+# experimento ficam IDÊNTICOS para todos os níveis (infraestrutura comum). Ressalva a declarar: o sistema do lado
+# "conectoma" é HÍBRIDO (módulos de engenharia onde o conectoma não funcionou).
+encaixes:
+  soma_deslocamento:
+    status: principal_prospectivo        # é onde a H2 se decide agora; curvas de degradação nunca medidas
+  bussola:
+    status: nao_sustentada
+    resultado: "o nível conectoma (neurônio a neurônio, contagens) não formou bússola em nenhuma rodada dinâmica (2.5, P3,
+      rotação lateralizada, E/I prospectiva, pares, réplica Duan t1/t3); o nível abstraído forma (controles positivos e
+      anel idealizado). Ressalvas: estes modelos de taxa e orçamentos; a topologia EPG–Δ7 admite atrator exato após
+      simetrizar (etapa 2b), mas os pesos de contagem não dão o ajuste fino"
+    consequencia: "bússola = módulo de direção COMUM (config/modulo_direcao.yaml) em todos os experimentos; BRC/Pisokas
+      como estudo secundário adiado"
+  integrador:
+    status: nao_sustentada               # fase 4 (2026-11-08): o anel hΔK–PFG do conectoma é TRAVA DA BÚSSOLA, não integra
+    resultado: "hemibrain, modelo do Lanz, entrada do hΔB do T2: giro do L 0° (4/4), τ da amplitude 1,7–4,1 s (exigido >= 30 s);
+      o integrador ideal integra (0,0%). docs/integrador_hdk_pfg_resultados.md"
+    consequencia: "integrador do vetor de retorno = engenharia declarada (comum a todos os níveis)"
+  volante:
+    status: futuro                       # FC2/EPG -> PFL; nulos que preservam as regras de Mitchell e Webb 2026
+
+# ESCADA DE NÍVEIS (mesmo simulador de taxa, mesma interface de sensores, mesmo orçamento de calibração).
+niveis:
+  # A — comparador que DECIDE a H2a (decisão 4): fasores ideais em 8 colunas exatas, no MESMO simulador e com os mesmos 4
+  #   eixos das populações de B (PFNd ±45°, PFNv ±135°); só muda o número de neurônios por coluna. A1 e A2 = só relato.
+  A_fasores_8_colunas: {populacoes: 4, eixos_graus: [45, -45, 135, -135], geometria: ideal_8_colunas, pesos: ideais}
+  # A1 — Stone 2017 "parcialmente holonômico": 2 populações de velocidade (TN esq./dir., eixos ±45° da frente,
+  #   retificadas: não representam movimento para trás), bússola em 8 colunas exatas (TB1), memória CPU4 2×8.
+  #   Equações reimplementadas a partir dos Métodos + código público; PORTÃO DE FIDELIDADE abaixo.
+  A1_stone_parcial: {populacoes: 2, eixos_graus: [45, -45], geometria: ideal_8_colunas, pesos: ideais}
+  # A2 — Stone 2017 "totalmente holonômico" (Métodos, "A fully holonomic path integrator"; Fig. S7): 4 TN
+  #   (TN2 frente e TN1 trás, cada lado), a bússola entra com efeito aditivo OU subtrativo conforme o TN. É o
+  #   análogo direto do esquema PFNd (±45°) + PFNv (±135°) de Lyu/Lu 2022 — mesmo número de populações do conectoma.
+  A2_stone_holonomico: {populacoes: 4, eixos_graus: [45, -45, 135, -135], geometria: ideal_8_colunas, pesos: ideais}
+  # B — abstrato com a GEOMETRIA DA MOSCA: fasores ideais com as fases MEDIDAS (PB dos PFN, axônio dos hΔB) e mesmo
+  #   peso por população = o controle positivo da etapa 3 (rodada 3) / do T2 no hemibrain, sem recorrência nos PFN.
+  #   Isola "geometria da mosca sem os pesos medidos".
+  B_fasores_fases_medidas: {referencia: "etapa3.yaml -> controle_positivo; dinamico (rodada 3)"}
+  # C — conectoma AGRUPADO (secundário, só relato): pesos médios por par (coluna pré, coluna pós) na mesma partição de
+  #   fases. Isola "peso médio por grupo" vs "peso neurônio a neurônio". Partição a definir ANTES de rodar.
+  C_conectoma_agrupado: {status: secundario, particao: "A DEFINIR (8 colunas pela fase da PB / do axônio?)"}
+  # D — conectoma neurônio a neurônio: modelo da rodada 3 (PFN com dois compartimentos; interface idealizada).
+  D_conectoma: {referencia: "etapa3.yaml -> dinamico (rodada 3); hemibrain.yaml -> T2"}
+  # Comparações planejadas (cada uma isola um fator): A1 vs A2 = 2 vs 4 populações; A2 vs B = geometria da mosca;
+  # B vs D = pesos medidos; C vs D = detalhe neurônio a neurônio. A H2 propriamente dita = D vs MELHOR abstrato.
+
+# COMPARADORES ANATÔMICOS DOS ENCAIXES FUTUROS (decisão 3 da revisão de literatura de 2026-10-30). NÃO entram no encaixe
+# atual (soma_deslocamento); cada um terá portão de fidelidade próprio (reproduzir uma figura publicada com o código
+# original), como o do Stone, antes de qualquer comparação.
+comparadores_encaixes_futuros:
+  # Encaixe "bussola" (espera a rodada Duan, decisão 1 → CLAUDE.md): modelo anatômico em spikes de mosca e gafanhoto,
+  # liga conectividade a resposta e tolerância a ruído. Código MATLAB: github.com/johnpi/eLife_Pisokas_Heinze_Webb_2019.
+  bussola: {referencia: "Pisokas, Heinze e Webb 2020, eLife 9:e53985", arquivo: artigos/Pisokas2020_eLife.pdf}
+  # Encaixe "integrador/alvo/volante": PFN → hΔ → PFL com integrador no hΔ e memória vetorial por plasticidade FBt–DAN.
+  # NÃO cabe na soma de deslocamento: conectividade "representativa" (não de uma espécie), agente em velocidade
+  # constante e SEM componente holonômico (os autores dizem que o circuito precisaria de ajustes). Concorre com a
+  # hipótese hΔK–PFG como integrador e com a questão de como o alvo guardado chega aos PFL.
+  # Código: github.com/RomanGoulard/CXModel_SpaceRep_Data.
+  integrador_alvo_volante: {referencia: "Goulard, Heinze e Webb 2023, PLoS Comput Biol 19:e1011480", arquivo: artigos/Goulard2023_PLoSCompBiol.pdf}
+
+# INTERFACE E SAÍDA COMUNS (engenharia declarada, igual para todos).
+fluxo_sensores:
+  # Entrada bruta de todos os modelos: direção atual H(t) (bússola) e velocidade no referencial do CORPO v_b(t)
+  # (fluxo óptico + altura, como no Stankiewicz: câmera para baixo, estabilizada, compensada pela altura).
+  # O injetor de degradação age AQUI, antes de qualquer modelo; cada modelo converte v_b na sua própria entrada
+  # (projeções nos eixos dele) — a conversão faz parte do modelo e é declarada.
+  canais: [direcao_atual, velocidade_corpo]
+  # (2026-11-08) direcao_atual vem do MÓDULO DE DIREÇÃO COMUM (config/modulo_direcao.yaml): estimador (circKF) sobre
+  # giroscópio + observação de direção, traduzido em atividade de EPG/Δ7 com amplitude ∝ certeza. Com sensores limpos e
+  # amplitude fixa reproduz a bússola ideal de hoje (portão de regressão G_D1).
+  direcao_atual_fonte: modulo_direcao_comum
+decodificador:
+  # Fase e amplitude da população de saída (hΔB em B/C/D; soma realinhada das duas metades de entrada da CPU4 em
+  # A1/A2, como na Fig. S6 do Stone) por ajuste senoidal com as fases DECLARADAS de cada modelo.
+  # Amplitude -> rapidez: ganho linear (1 parâmetro por modelo) ajustado SÓ na calibração com sensores limpos.
+  # ATENÇÃO (Lyu ED Fig. 8): no hΔB a amplitude cresce com a rapidez sobretudo no deslocamento FRONTAL → este ganho
+  # único é uma limitação conhecida de B/C/D que não existe em A1/A2. Relatar o erro de DIREÇÃO separado do de distância.
+  parametros_por_modelo: 1
+integrador:
+  # Integrador vetorial COMUM (engenharia declarada): soma do vetor decodificado × dt. Não é o integrador do conectoma
+  # (desconhecido; hipótese hΔK–PFG em aberto) nem a CPU4 do Stone — o encaixe testado é só a soma de deslocamento.
+  # Variante de relato: A1/A2 com a CPU4 original (acumulação com vazamento) para conferir que a troca não os prejudica.
+  tipo: soma_vetorial_ideal
+
+trajetorias:
+  # Voo de SAÍDA de 120 s com rumo persistente no mundo e guinada de sinal constante (h2_substrato.trajetoria). O deslocamento
+  # varre todos os ângulos no CORPO porque a direção atual gira; rapidez e |ω| nas mesmas faixas do T2.
+  # Motivo (exploração SÓ no controle B, sementes de exploração, antes de qualquer degradação): a proposta inicial (cada theta do
+  # corpo em trechos balanceados + giros de sinal aleatório) quase fecha o laço: |vetor de retorno| = 4–15% do caminho. Aí
+  # "o módulo não saiu do lugar" já empata com o erro do controle, e a métrica principal não mede nada.
+  antes_s: 2.0
+  duracao_s: 120.0
+  trecho_s: {min: 2.5, max: 3.5}
+  trechos_por_bloco: 9               # 8 em movimento + 1 parado, como os 9 trechos do T2
+  desvio_rumo_max_graus: 60.0        # rumo do trecho = rumo da trajetória + uniforme(±60°)
+  rapidez: {min: 0.4, max: 1.0}
+  rampa_s: 0.3
+  omega_abs_graus_por_s: {min: 4.0, max: 8.0}
+  trecho_giro_s: {min: 2.0, max: 5.0}
+  # Sementes NOVAS, disjuntas de todas as já usadas (1–10, 101–105, 201–210, 301–310, 401–410, 501–510, 601–610, 1101–1110,
+  # 3101–3110, 7101–7110, 8101, 8201, 8301, 8501, 8601). O rascunho usava 601–610 na calibração: são as finais do T2 no
+  # male CNS (corrigido antes do congelamento). As 641–660 e 621–625 também saem, para ficar tudo numa só faixa.
+  sementes_calibracao: [9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010]   # só o ganho do decodificador
+  sementes_validacao_desenho: [9021, 9022, 9023, 9024, 9025]                          # portão (só controles)
+  sementes_avaliacao_final: [9041, 9042, 9043, 9044, 9045, 9046, 9047, 9048, 9049, 9050, 9051, 9052, 9053, 9054, 9055, 9056, 9057, 9058, 9059, 9060]
+
+calibracao:
+  # Sensores LIMPOS; as degradações vêm depois, SEM recalibrar (é isso que mede tolerância). Contar todo parâmetro (H4).
+  # PONTO DE OPERAÇÃO: o T2 dinâmico (rodada 3, validade média). D e B usam os parâmetros JÁ congelados no T2 (6 livres cada;
+  # 300 candidatos nas sementes 1–10), escolhidos antes de qualquer dano; A passa pelo MESMO procedimento (mesmo espaço,
+  # mesma lista, mesmas sementes), em cada conjunto. FlyWire: parâmetros da análise A1 (validade média).
+  # + 1 ganho do decodificador por nível (sementes 9001–9010). Total: 7 parâmetros por nível.
+  candidatos: 300
+  sensores: limpos
+  recalibrar_sob_degradacao: false
+  t1_estatico: "não roda na H2 (a métrica principal exige dinâmica e integração)"
+
+# FAMÍLIAS DE DEGRADAÇÃO (intensidade 0 = limpo; grades A DEFINIR antes de congelar, nenhuma escolhida olhando resultado).
+# (2026-11-08) S1–S6 (sensores) MIGRARAM para config/h3.yaml → `cenarios_sensor`, com as mesmas definições; aqui ficam só
+# as degradações do SUBSTRATO (S7) e da população (S8), aplicadas ao módulo com sensores LIMPOS.
+degradacoes:
+  # Aplicadas ao módulo (PFN e hΔB), com a MESMA lista de casos para todos os níveis. As grades S7a, S7b e S7d são as propostas
+  # do rascunho; a S7c é a do Stone. Nenhuma foi escolhida olhando resultado de dano.
+  semente_base: 9101
+  repeticoes: 20                     # realizações de dano por intensidade (S7a, S7b, S7c); as mesmas para todos os níveis
+  # S7a — saída zerada, sem recalibrar nem avisar o decodificador. Ao acaso: a mesma fração em CADA população (tipo x lado), com
+  #   os hΔB à parte. Por coluna: k das 8 colunas (setor de 45° da fase declarada), PFN e hΔB juntos.
+  S7a_ablacao_aleatoria: {parametro: fracao_ablacao, grade: [0, 0.1, 0.2, 0.3, 0.4, 0.5]}
+  S7a_ablacao_coluna: {parametro: colunas, colunas: [0, 1, 2, 3, 4]}
+  # S7b — log-normal por aresta, fixo no voo, nos pesos INTERNOS (fator por par pós-pré, igual nos dois compartimentos).
+  S7b_ruido_pesos: {parametro: sigma_log_pesos, grade: [0, 0.15, 0.3, 0.6, 1.0]}
+  # S7c — ruído gaussiano na saída de cada neurônio (sustentado 10 ms). Variâncias do Stone.
+  S7c_ruido_saida: {parametro: variancia_saida, variancias: [0, 0.1, 0.2, 0.3, 0.4]}
+  # S7d — magnitudes em 2^b níveis, sinal à parte. PRINCIPAL: uniforme por tensor (ponto fixo do microcontrolador), faixa do
+  #   próprio modelo. RELATO: logarítmico por tensor (S7d_quant_log). Interface (bússola, velocidade) em ponto flutuante nos
+  #   dois: para a H4, falta medir com ela quantizada também.
+  S7d_quantizacao: {parametro: bits_pesos, bits: [8, 6, 4, 3, 2, 1], esquema: uniforme}
+  # S8 — uma das 4 populações de PFN inteira, uma por vez.
+  S8_perda_populacao: {parametro: populacao_removida, populacoes: [PFNd_direita, PFNd_esquerda, PFNv_direita, PFNv_esquerda]}
+
+metricas:
+  # Por trajetória e dano: (1) erro do VETOR DE RETORNO no fim, em m por 100 m de caminho; (2) erro de direção do vetor de
+  # retorno; (3) erro instantâneo de fase do hΔB nos trechos |theta| >= 90° (90° sem pico numérico). Referência por trajetória:
+  # "não se mover" (decodificar zero) = |vetor verdadeiro| / caminho.
+  # Resumo por família, por trajetória: "deg" = média da grade (i >= 1) menos o erro limpo da própria trajetória; "abs" = média da
+  # grade sem subtrair. Nas repetições: média por trajetória antes da comparação. Unidade pareada = trajetória (n = 20).
+  metrica_trajetoria: erro_retorno
+  principal_auc: deg                 # decisão do autor, 2026-11-08 (decisao.nota_metrica)
+  amplitude_numerica_min: 1.0e-9
+  alfa: 0.05
+  reamostragens: 10000
+  semente_bootstrap: 20261108
+
+previsoes:
+  # Registradas ANTES de rodar, com direção e mecanismo. Nenhuma depende de resultado já visto.
+  P_H2a_referencia_limpo: "RELATO (não prospectivo): diferença D − melhor abstrato com sensores limpos."
+  P_H2b_nao_linearidade: >
+    Maimon e Abbott 2026: 4 populações em simetria exata de 90° cancelam termos espúrios de não linearidades suaves.
+    Sob S4 (saturação), A2 (4 populações, 90° exatos) degrada menos que A1 (2 populações). B e D QUEBRAM a simetria
+    (δ medido 28° FlyWire / 37,5° hemibrain, buracos de fase) → previsão para D vs A2 é AGNÓSTICA: a questão é se os
+    pesos medidos compensam a assimetria geométrica (comparar D vs B).
+  P_H2c_assimetria: "Sob S3, D degrada MAIS que A2 e B (previsão contrária ao conectoma; teste de honestidade do desenho)."
+  P_H2d_substrato: "Sob S7 (ablação e ruído nos pesos), D e B degradam MENOS que A1/A2 por redundância de neurônios por coluna."
+  P_H2e_re: "Sob qualquer família com deslocamento de ré, A1 falha (não representa ré) — PORTÃO de sensibilidade (abaixo)."
+  # (2026-11-08, ANTES de qualquer degradação ter sido simulada; previsões do assistente aceitas pelo autor para registro)
+  P_H2f_geral: >
+    Em PRECISÃO o melhor abstrato empata ou ganha de D na maioria das famílias (S1–S6, S8): o abstrato é a versão
+    idealizada do mesmo algoritmo (sem ruído de reconstrução, simetrias exatas). Se D vencer em alguma família, será
+    por algo que a abstração omite (redundância, caminhos cruzados), não por fazer melhor a mesma conta → a família
+    mais provável é S7 (P_H2d). Desfecho global previsto: H2 "iguala" ou "não sustentada" neste encaixe; um "supera" só
+    em S7 seria o achado mais informativo.
+  P_H2g_perda_populacao: >
+    Sob S8 todos os níveis perdem o mesmo eixo da base → empate (D ≈ B ≈ A2; A1 sem a população de ré já parte pior).
+    A vantagem de redundância de D, se existir, aparece na ablação PARCIAL (S7), não na perda da população inteira.
+  # (2026-11-08, redirecionamento; ANTES de qualquer degradação simulada. P_H2b, P_H2c, P_H2e e P_H2f falam de S1–S6 e
+  #   seguem registradas; com a migração passam a valer no h3.yaml como previsões de relato sobre o módulo.)
+  P_H2h_fiacao_sob_dano: >
+    (Proposta do assistente; aceita pelo autor em 2026-11-08, antes de D rodar.) H2b (D × B sob S7/S8): previsão AGNÓSTICA de direção. Mecanismos possíveis nos dois sentidos: (+) os pesos irregulares
+    do conectoma espalham a informação de direção por mais neurônios; (−) concentram em poucos neurônios fortes, e
+    perdê-los custa mais. Registra-se só que |D − B| é pequeno perto de |B − A| (a arquitetura pesa mais que os pesos).
+  P_H2i_quantizacao: >
+    (Proposta do assistente; aceita pelo autor em 2026-11-08, antes de D rodar.) H2c: A tolera menos bits que B e D (8 colunas ideais têm poucos
+    valores de peso distintos); B (cossenos das fases medidas) e D (contagens irregulares) têm pesos contínuos e precisam
+    de mais bits. Previsão quantitativa: em 4 bits, D e B ficam a ≤ 2° do próprio erro sem quantização.
+
+decisao:
+  # (2026-11-08) Decisão POR SUB-HIPÓTESE, com as famílias S7a–S7d e S8:
+  #   H2a: AUC(B) vs AUC(A); H2b: AUC(D) vs AUC(B) — esta é a "H2" no sentido do conectoma; H2c: bits mínimos.
+  #   As regras abaixo (sustentada / iguala / não sustentada, Holm, IC pareado) valem para cada sub-hipótese, com as
+  #   famílias do substrato no lugar de S1–S7. Margem de equivalência e limite de erro da H2c: A DEFINIR antes de rodar.
+  # Texto anterior (para S1–S7, mantido como registro):
+  # Comparação principal por família k: AUC(D) vs AUC(melhor abstrato na família k, entre A1, A2, B), pareada.
+  # Correção para múltiplas famílias: Holm sobre as famílias S1–S7 (sanidade fora).
+  # SUSTENTADA ("supera") se, em >= 1 família, AUC(D) < AUC(melhor abstrato) com IC 95% pareado (Holm) inteiro abaixo de 0
+  #   E em nenhuma família D é pior com IC inteiro acima de 0, em AMBOS os conectomas (afirmação "da espécie").
+  # "IGUALA" se em todas as famílias o IC pareado cabe na margem de equivalência ±Δ (Δ A DEFINIR em m/100 m, ANTES
+  #   de rodar; declarar que Δ foi escolhido conhecendo os resultados com sensores limpos).
+  # NÃO SUSTENTADA se D é pior (IC acima de 0) que o melhor abstrato na maioria das famílias.
+  # Resultado só em um conectoma = "do conjunto", com os defeitos conhecidos declarados (FlyWire: LNO2 direito, 2 Δ7 e
+  #   1 FC2C outlier_seg, subcontagem na PB/NO).
+  nota_metrica: "A H2 é sobre TOLERÂNCIA, e o limpo já é conhecido (B ganha do D no T2): AUC absoluta misturaria a diferença limpa, que não é prospectiva. Principal = aumento do erro em relação ao próprio limpo (deg); a absoluta é relatada ao lado."
+  familias: [S7a_aleatoria, S7a_coluna, S7b_pesos, S7c_saida, S7d_quant, S8_populacao]   # H2a sem S7d_quant
+  conjuntos_decisao_h2b: [hemibrain, malecns]
+  # Veredito por família (x − y, IC de Holm dentro da sub-hipótese e do conjunto): melhor = IC inteiro < 0 e média <= −Δ; pior = IC inteiro > 0
+  # e média >= +Δ; equivalente = IC dentro de ±Δ; senão, inconclusivo.
+  # Final (nos DOIS conjuntos de decisão): SUSTENTADA = >= 1 família melhor nos dois e nenhuma pior em nenhum; NÃO SUSTENTADA = pior na
+  # maioria das famílias nos dois; IGUALA = equivalente em todas nos dois; senão, INCONCLUSIVA.
+  margem_equivalencia: 1.0           # decisão do autor, 2026-11-08 (m/100 m): 20% do orçamento da missão (R = 100 m em 2 km = 5 m/100 m). Sem relação com D.
+  margem_H2c: 1.0                    # bits mínimos: erro(b') <= erro sem quantização + margem para todo b' >= b
+
+portoes:
+  # Só CONTROLES (B e A), nos 3 conjuntos; D não roda nada novo antes do congelamento.
+  # 1) REGRESSÃO: B com os parâmetros do T2, nas sementes finais do T2, reproduz o erro gravado.
+  # 2) A CALIBRADO: passa o mesmo portão do T2 (sementes 101–105), para não ser comparador de palha.
+  # 3) TRAJETÓRIAS: deslocamento líquido / caminho e cobertura mínima de cada setor de 45° do corpo.
+  # 4) UTILIDADE: erro limpo de B e de A <= fração do erro de "não se mover".
+  # 5) SENSIBILIDADE: 50% de ablação piora o erro de B e de A.
+  # 6) dt/2: diferença do erro limpo por trajetória.
+  # Stone (A1/A2) e nível C: só relato, NÃO rodam nesta execução.
+  regressao_tolerancia_graus: 0.01
+  razao_liquido_min: 0.5
+  fracao_setor_min: 0.05
+  fracao_max_de_nao_se_mover: 0.5
+  dt_meio_tolerancia: 0.5
+
+pendencias_antes_de_congelar: []    # resolvidas em 2026-11-08
+fora_desta_execucao: "Stone A1/A2 e nível C (só relato, decidido antes), sanidade da bússola (S1–S6 foram para a H3) e módulo de direção (com sensores limpos é a bússola ideal, por definição do G_D1)."
+
+historico:
+  - {data: "2026-10-30", mudanca: "rascunho inicial após leitura de Stone 2017 e Stankiewicz 2021 (cap. 4)"}
+  - {data: "2026-10-30", mudanca: "bloco comparadores_encaixes_futuros (Pisokas 2020 → bússola; Goulard 2023 → integrador/alvo/volante); escada A1–D intacta (decisão 3 da revisão de literatura)"}
+  - {data: "2026-11-08", mudanca: "bloco encaixes (H2 por encaixe; bússola: não sustentada → módulo de direção comum); direcao_atual do módulo comum; S8 perda de população inteira (dano); previsões P_H2f (geral) e P_H2g (S8) registradas antes de qualquer degradação"}
+  - {data: "2026-11-08", mudanca: "encaixes.integrador = não sustentada (fase 4: hΔK–PFG é trava da bússola; integrador = engenharia declarada)"}
+  - {data: "2026-11-08", mudanca: "REDIRECIONAMENTO aprovado pelo autor (docs/redirecionamento_h2_h3.md): H2 = tolerância do substrato com sub-hipóteses H2a (redundância, B×A), H2b (fiação medida, D×B) e H2c (baixa precisão/quantização); S1–S6 migram para config/h3.yaml; S7 dividido em S7a–S7d (S7d quantização, novo); previsões P_H2h e P_H2i PROPOSTAS (revisão do autor pendente), antes de qualquer degradação; comparador A = A DEFINIR (decisão 4)"}
+  - {data: "2026-11-08", mudanca: "decisão 4 do autor, antes de qualquer degradação: H2a decidida com A_fasores_8_colunas (nível novo); Stone A1/A2 só como relato, com portão de fidelidade que não bloqueia a H2"}
+  - {data: "2026-11-08", mudanca: "ANTES de D rodar, com portão só em controles: valores definidos (grades, trajetória de saída de 120 s, sementes 9001–9060 e dano 9101, 20 repetições, quantização uniforme por tensor, Holm por sub-hipótese e conjunto). Correções: sementes 601–610 colidiam com as finais do T2 no male CNS; male CNS faltava em escopo.conectomas. Gerador de trajetória trocado após exploração SÓ no controle B (o proposto quase fechava o laço). Decodificador segue com 1 ganho (3 parâmetros não melhoraram no controle B). Ponto de operação = T2 dinâmico, com D e B nos parâmetros já congelados; A calibrado pelo mesmo procedimento."}
+  - {data: "2026-11-08", mudanca: "PORTÃO (hemibrain, male CNS, FlyWire): PASSOU nos 3, só com B e A (resultados/h2/portao/portao.json). Regressão do T2 exata; razão líquido/caminho >= 0,83; A passa o portão do T2; erro limpo B 19,1 / 22,1 / 29,1 e A 15,1 / 13,3 / 13,6 m/100 m, contra 85 de não se mover; 50% de ablação piora todos; dt/2 <= 0,006."}
+  - {data: "2026-11-08", mudanca: "CONGELAMENTO (decisões do autor, antes de D rodar): principal = aumento do erro sobre o próprio limpo (deg), com AUC absoluta ao lado; Δ = 1,0 m/100 m, também na H2c; P_H2h e P_H2i aceitas. Libera as sementes 9041–9060 e D."}

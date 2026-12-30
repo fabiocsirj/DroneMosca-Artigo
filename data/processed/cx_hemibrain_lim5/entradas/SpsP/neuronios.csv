@@ -1,0 +1,5 @@
+root_id,tipo,cell_type,hemibrain_type,instancia,side,top_nt,fonte_nt,sinapses_entrada_total
+881212361,SpsP,SpsP,SpsP,SpsP(PB16)_L,left,glutamate,tipo_flywire,11
+911893174,SpsP,SpsP,SpsP,SpsP(PB16)_L,left,glutamate,tipo_flywire,5
+941136727,SpsP,SpsP,SpsP,SpsP(PB16)_R,right,glutamate,tipo_flywire,8
+941469110,SpsP,SpsP,SpsP,SpsP(PB16)_R,right,glutamate,tipo_flywire,5

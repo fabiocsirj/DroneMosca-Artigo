@@ -1,0 +1,16 @@
+conjunto,leitura,celula,fracao,alvo,J_m,erro_cruzeiro,erro_geral,erro_cruzeiro_ruido_0.01,erro_geral_ruido_0.01,erro_cruzeiro_ruido_0.05,erro_geral_ruido_0.05
+flywire,L3,propria,1,pfn,386.1,15.34,42.01,18.41,48.56,52.1,110.6
+flywire,LW,propria,1,pfn,458.9,15.65,57.6,17.45,60.61,41.01,98.34
+flywire,LW,de_L3,1,pfn,458.9,15.65,57.6,,,,
+flywire,LF,propria,0.75,pfn,613.5,19.31,87.62,21.65,90.61,47.49,165.3
+flywire,LF,de_L3,1,pfn,613.9,19.59,86.22,,,,
+hemibrain,L3,propria,0.75,pfn,103.6,2.309,21.1,4.8,23.65,21.11,49.96
+hemibrain,LW,propria,1,pfn,113.7,2.981,20.85,6.714,25.52,30.14,66.35
+hemibrain,LW,de_L3,0.75,pfn,196.6,6.609,24.06,,,,
+hemibrain,LF,propria,0.75,pfn,169,4.204,29.08,6.015,31.56,22.78,63.6
+hemibrain,LF,de_L3,0.75,pfn,169,4.204,29.08,,,,
+malecns,L3,propria,0.75,pfn,83.95,2.723,13.56,5.6,17.75,24.88,52.14
+malecns,LW,propria,1,pfn,78.37,2.234,11.91,6.512,18.19,30.76,63.22
+malecns,LW,de_L3,0.75,pfn,146.6,4.95,15.94,,,,
+malecns,LF,propria,0.75,pfn,225.1,6.816,30.96,9.08,34.61,30.29,84.4
+malecns,LF,de_L3,0.75,pfn,225.1,6.816,30.96,,,,

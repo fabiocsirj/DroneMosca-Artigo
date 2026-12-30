@@ -1,0 +1,78 @@
+{
+  "gerado_em": "2026-10-12T02:16:12.063142+00:00",
+  "config": {
+    "sinapses": "sinapses_deslocamento.parquet",
+    "neuropilo": "FB",
+    "tipos_curva": "^PFN",
+    "coordenada": "linear",
+    "tipos_mapa": "^(PFNd|PFNv)$",
+    "tipo_leitura": "hDeltaB",
+    "min_sinapses_no_fb": 20,
+    "inclinacao_busca_graus_por_um": [
+      -20.0,
+      20.0
+    ],
+    "inclinacao_passos": 4001,
+    "delta_busca_graus": [
+      -90.0,
+      90.0
+    ],
+    "delta_passos": 361,
+    "r_min_mapa": 0.8,
+    "delta_esperado_graus": 45.0,
+    "delta_tolerancia_graus": 20.0,
+    "axonio_dendrito_esperado_graus": 180.0,
+    "axonio_dendrito_tolerancia_graus": 45.0
+  },
+  "geometria_fb": {
+    "tipo": "linear",
+    "centro": [
+      526.325,
+      190.2787,
+      128.695
+    ],
+    "a1": [
+      0.9992,
+      -0.0166,
+      0.0351
+    ],
+    "zero": -5.917920714889977
+  },
+  "mapa": {
+    "inclinacao_graus_por_um": -3.6499999999999986,
+    "intercepto_graus": 112.56734841005458,
+    "delta_graus": 28.0,
+    "R": 0.9481359466517056,
+    "n": 60
+  },
+  "mapa_por_tipo": {
+    "PFNd": {
+      "inclinacao_graus_por_um": -3.539999999999999,
+      "intercepto_graus": 111.15336081443812,
+      "delta_graus": 25.5,
+      "R": 0.9490482899120292,
+      "n": 39
+    },
+    "PFNv": {
+      "inclinacao_graus_por_um": -3.8999999999999986,
+      "intercepto_graus": 115.48637780100584,
+      "delta_graus": 33.0,
+      "R": 0.9559305292751376,
+      "n": 21
+    }
+  },
+  "hdeltaB_axonio_menos_dendrito": {
+    "media_abs_graus": 179.41412015361914,
+    "R": 0.8839403624146775
+  },
+  "sinal_lateral_pb_direita": 1.0,
+  "validacao": {
+    "R_mapa_ok": true,
+    "delta_ok": true,
+    "axonio_dendrito_ok": 1.0
+  },
+  "entradas": {
+    "sinapses": "8647264b5714c7ae141a0cbe5e3763cfa4c8c89e76501691988f1707a9c731b1",
+    "fases.csv": "1c38761c92320ed23dd244cdd83b8a20e480e9b09088cf92a58c410bac1a93d2"
+  }
+}

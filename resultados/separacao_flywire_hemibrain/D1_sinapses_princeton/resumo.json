@@ -1,0 +1,266 @@
+{
+ "natureza": "PROSPECTIVO (regra no config antes de ler)",
+ "calibracao": {
+  "c1_dif_rel_mediana_codex_zenodo": 0.0,
+  "c1_ok": true,
+  "c2_hemibrain_sobre_buhmann": {
+   "PB": 4.676785540013013,
+   "NO": 1.8956085319949811,
+   "FB": 0.9412925696594427
+  },
+  "c2_ok": {
+   "PB": true,
+   "NO": true,
+   "FB": true
+  },
+  "passa": true
+ },
+ "leitura": {
+  "a3|PB": {
+   "n_par_neuropilo": 6,
+   "H_hemibrain_sobre_buhmann": 4.676785540013013,
+   "P_hemibrain_sobre_princeton": 2.4543173324223373,
+   "D_princeton_sobre_buhmann": 1.9405457059206248,
+   "f": 0.41796821327115563,
+   "leitura": "explica parte"
+  },
+  "a3|NO": {
+   "n_par_neuropilo": 5,
+   "H_hemibrain_sobre_buhmann": 1.8956085319949811,
+   "P_hemibrain_sobre_princeton": 1.0609550561797751,
+   "D_princeton_sobre_buhmann": 1.7867001254705144,
+   "f": 0.90748114738157,
+   "leitura": "o detector explica a maior parte"
+  },
+  "a3|FB": {
+   "n_par_neuropilo": 6,
+   "H_hemibrain_sobre_buhmann": 0.9412925696594427,
+   "P_hemibrain_sobre_princeton": 0.7663564416852249,
+   "D_princeton_sobre_buhmann": 1.2798185574998384
+  },
+  "a3|EB": {
+   "n_par_neuropilo": 0,
+   "H_hemibrain_sobre_buhmann": NaN,
+   "P_hemibrain_sobre_princeton": NaN,
+   "D_princeton_sobre_buhmann": 1.3428571428571427
+  },
+  "bussola|PB": {
+   "n_par_neuropilo": 9,
+   "H_hemibrain_sobre_buhmann": 4.249462307043097,
+   "P_hemibrain_sobre_princeton": 2.039808917197452,
+   "D_princeton_sobre_buhmann": 2.3102564102564105,
+   "f": 0.5072851458256074,
+   "leitura": "o detector explica a maior parte"
+  },
+  "bussola|NO": {
+   "n_par_neuropilo": 0,
+   "H_hemibrain_sobre_buhmann": NaN,
+   "P_hemibrain_sobre_princeton": NaN,
+   "D_princeton_sobre_buhmann": 2.11764705882353,
+   "f": null,
+   "leitura": "indefinido"
+  },
+  "bussola|FB": {
+   "n_par_neuropilo": 0,
+   "H_hemibrain_sobre_buhmann": NaN,
+   "P_hemibrain_sobre_princeton": NaN,
+   "D_princeton_sobre_buhmann": NaN
+  },
+  "bussola|EB": {
+   "n_par_neuropilo": 7,
+   "H_hemibrain_sobre_buhmann": 2.068837087480356,
+   "P_hemibrain_sobre_princeton": 1.0647249190938513,
+   "D_princeton_sobre_buhmann": 1.5701581027667983
+  }
+ },
+ "consequencia": "decisão de 2026-10-25 continua; detector descartado ou só parcial como explicação",
+ "lidos_cerebro_inteiro": {
+  "buhmann_sem_limiar": {
+   "linhas": 16847997,
+   "sinapses_total": 54492922
+  },
+  "princeton_sem_limiar": {
+   "linhas": 22285323,
+   "sinapses_total": 76944499
+  }
+ },
+ "entradas_sha256": {
+  "buhmann_sem_limiar": "e40e028b47f9bfc9b6b5a8da534be307eaded1f716b9a39e2c4a586c9f7fc67e",
+  "princeton_sem_limiar": "62c2e562a7470bfd32cbb98e36af3daa607ba0822b37223b34f2aa45250a920e"
+ },
+ "anotacoes_sha256": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd",
+ "proveniencia": {
+  "commit": "cad190f829a836f64d7678ba6836a5d213b061cb",
+  "git_sujo": false,
+  "python": "3.12.4",
+  "pandas": "3.1.0",
+  "numpy": "2.5.4",
+  "plataforma": "macOS-27.2-arm64-arm-64bit",
+  "config_sha256": "d32fa5f7146fc16cbda03e5ca5ae8a9cc7c8b3e5d860db3121f474ec3637524f",
+  "data_utc": "2026-11-07T23:03:52+00:00"
+ },
+ "config": {
+  "pasta": "data/raw_local/codex_fafb_783",
+  "arquivos": {
+   "buhmann_sem_limiar": {
+    "nome": "connections_no_threshold.csv.gz",
+    "sha256": "e40e028b47f9bfc9b6b5a8da534be307eaded1f716b9a39e2c4a586c9f7fc67e"
+   },
+   "princeton_sem_limiar": {
+    "nome": "connections_princeton_no_threshold.csv.gz",
+    "sha256": "62c2e562a7470bfd32cbb98e36af3daa607ba0822b37223b34f2aa45250a920e"
+   },
+   "buhmann_limiar": {
+    "nome": "connections.csv.gz",
+    "sha256": "d49dd692e59e153aa3c83f5257bfc0eff51247b86d7bb183386c6d1622c70fc9"
+   },
+   "princeton_limiar": {
+    "nome": "connections_princeton.csv.gz",
+    "sha256": "445f996bf6c4b1803b9ba186189138a3061ff8623aa94c0abcf38af30a5bd48b"
+   }
+  },
+  "anotacoes": {
+   "caminho": "data/raw/neuron_annotations.tsv",
+   "sha256": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd"
+  },
+  "zenodo_buhmann": "data/raw/proofread_connections_783.feather",
+  "hemibrain_export": "data/raw_local/hemibrain_v1.2/extraido/exported-traced-adjacencies-v1.2",
+  "pares_a3": [
+   [
+    "Delta7",
+    "PFNd"
+   ],
+   [
+    "Delta7",
+    "PFNv"
+   ],
+   [
+    "EPG",
+    "PFNd"
+   ],
+   [
+    "EPG",
+    "PFNv"
+   ],
+   [
+    "PFNd",
+    "PFNd"
+   ],
+   [
+    "PFNv",
+    "PFNv"
+   ],
+   [
+    "PFNd",
+    "PFNv"
+   ],
+   [
+    "PFNv",
+    "PFNd"
+   ],
+   [
+    "PFNd",
+    "hDeltaB"
+   ],
+   [
+    "PFNv",
+    "hDeltaB"
+   ],
+   [
+    "hDeltaB",
+    "hDeltaB"
+   ],
+   [
+    "hDeltaB",
+    "PFNd"
+   ],
+   [
+    "hDeltaB",
+    "PFNv"
+   ],
+   [
+    "LNO2",
+    "PFNd"
+   ],
+   [
+    "LNO1",
+    "PFNv"
+   ],
+   [
+    "LNO1",
+    "PFNd"
+   ],
+   [
+    "SpsP",
+    "PFNd"
+   ]
+  ],
+  "pares_bussola": [
+   [
+    "EPG",
+    "PEN_a(PEN1)"
+   ],
+   [
+    "EPG",
+    "PEN_b(PEN2)"
+   ],
+   [
+    "PEN_a(PEN1)",
+    "EPG"
+   ],
+   [
+    "PEN_b(PEN2)",
+    "EPG"
+   ],
+   [
+    "EPG",
+    "Delta7"
+   ],
+   [
+    "Delta7",
+    "EPG"
+   ],
+   [
+    "Delta7",
+    "PEN_a(PEN1)"
+   ],
+   [
+    "Delta7",
+    "PEN_b(PEN2)"
+   ],
+   [
+    "EPG",
+    "EPG"
+   ],
+   [
+    "Delta7",
+    "Delta7"
+   ],
+   [
+    "EPG",
+    "PEG"
+   ],
+   [
+    "PEG",
+    "EPG"
+   ]
+  ],
+  "neuropilos": {
+   "PB": "^PB",
+   "NO": "^NO",
+   "FB": "^FB",
+   "EB": "^EB"
+  },
+  "minimo_sinapses_por_neuronio": 2,
+  "calibracao": {
+   "dif_rel_mediana_max": 0.02,
+   "tolerancia_a3": 0.15,
+   "a3_referencia": {
+    "PB": 4.4,
+    "NO": 1.9,
+    "FB": 1.03
+   }
+  },
+  "saida": "resultados/separacao_flywire_hemibrain/D1_sinapses_princeton"
+ }
+}

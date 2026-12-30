@@ -1,0 +1,104 @@
+{
+ "natureza": "exploratório, 100 voos de desenvolvimento já vistos",
+ "reproducao_pr84": {
+  "C0": {
+   "missao_continua_identica": true,
+   "erro_vetor_dif_media_abs": 0.0,
+   "erro_vetor_dif_max": 0.0
+  },
+  "C1": {
+   "missao_continua_identica": true,
+   "erro_vetor_dif_media_abs": 0.0,
+   "erro_vetor_dif_max": 0.0
+  },
+  "C4": {
+   "missao_continua_identica": true,
+   "erro_vetor_dif_media_abs": 0.8132817144368422,
+   "erro_vetor_dif_max": 6.516399999999999,
+   "parada_original_identica": true
+  }
+ },
+ "discordancia_total_pct": {
+  "entrou": {
+   "original": 9.95,
+   "voo_pareado": 1.63,
+   "pareada": 1.63
+  },
+  "parou": {
+   "original": 9.0,
+   "voo_pareado": 0.95,
+   "pareada": 0.95
+  },
+  "permaneceu": {
+   "original": 9.79,
+   "voo_pareado": 1.84,
+   "pareada": 1.79
+  }
+ },
+ "parcela_da_interface": {
+  "pr84": {
+   "C1": {
+    "hemibrain": [
+     0.9174086871627484,
+     0.8901995921048929,
+     0.9439488156450251
+    ],
+    "malecns": [
+     0.8348261022348827,
+     0.7825706182702618,
+     0.8842031907410307
+    ]
+   },
+   "C4": {
+    "hemibrain": [
+     0.9054803470917304,
+     0.8703716563718463,
+     0.9398502935636719
+    ],
+    "malecns": [
+     0.8549485119262278,
+     0.7958343521547742,
+     0.9096142471967434
+    ]
+   }
+  },
+  "pareado": {
+   "C1": {
+    "hemibrain": [
+     0.9174086871627484,
+     0.8901995921048929,
+     0.9439488156450251
+    ],
+    "malecns": [
+     0.8348261022348827,
+     0.7825706182702618,
+     0.8842031907410307
+    ]
+   },
+   "C4": {
+    "hemibrain": [
+     0.8968987152476864,
+     0.8631129004693084,
+     0.9304421163378717
+    ],
+    "malecns": [
+     0.8378923457414625,
+     0.779973136828367,
+     0.8924263322692781
+    ]
+   }
+  }
+ },
+ "reserva": {
+  "energia_total_s": 216.66666666666666,
+  "permanencias": 2755,
+  "com_reserva": 0,
+  "chegada_minima_s": 159.0,
+  "chegada_mediana_s": 166.0,
+  "folga_minima": {
+   "mais_rapida": 1.314,
+   "mediana": 1.356,
+   "p95": 1.3860000000000001
+  }
+ }
+}

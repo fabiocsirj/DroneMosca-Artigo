@@ -1,0 +1,5 @@
+root_id,tipo,cell_type,hemibrain_type,side,top_nt,top_nt_conf,known_nt,known_nt_source,super_class,top_nt_neuronio,nt_medido,leitura_known_nt,fonte_nt
+720575940634893419,LNO1,LNO1,LNO1,right,gaba,0.4675421500037434,"gaba, acetylcholine-negative, glutamate-negative","Wolff et al., 2024 (EASI-FISH)",central,acetylcholine,gaba,medido,medido_neuronio
+720575940623449480,LNO1,LNO1,LNO1,left,gaba,0.6011712881785113,"gaba, acetylcholine-negative, glutamate-negative","Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940622333578,LNO1,LNO1,LNO1,left,gaba,0.5476874538304409,"gaba, acetylcholine-negative, glutamate-negative","Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio
+720575940626637128,LNO1,LNO1,LNO1,right,gaba,0.4988180294629125,"gaba, acetylcholine-negative, glutamate-negative","Wolff et al., 2024 (EASI-FISH)",central,gaba,gaba,medido,medido_neuronio

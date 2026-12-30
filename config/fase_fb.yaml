@@ -1,0 +1,34 @@
+# Fase no corpo em leque (FB) para a etapa 3: mapa "posição no FB -> ângulo" ajustado nos PFN e
+# fase do hΔB pelo AXÔNIO (sítios pré-sinápticos). Toda execução grava uma cópia desta configuração.
+
+sinapses: sinapses_deslocamento.parquet      # em data/processed/sinapses_v783/
+neuropilo: "FB"
+# Tipos que definem a geometria do leque (centróides dos sítios pré no FB): todos os PFN, que cobrem
+# todas as colunas.
+tipos_curva: "^PFN"
+# Coordenada ao longo do FB:
+#   linear -> projeção no eixo lateral (maior eixo dos centróides), 0 na linha média (centro do anel da
+#             EB), + para a direita da mosca. PADRÃO.
+#   arco   -> círculo ajustado aos centróides; o raio saiu pequeno (20,7 µm) e distorcia as pontas.
+# Comparação (2026-10-11): linear deu mapa R 0,948 (arco 0,946), hΔB axônio−dendrito R 0,88 (0,70) e
+# maior buraco nas fases do hΔB 83° (134°). Ao contrário da PB, aqui a reta funciona melhor.
+coordenada: linear
+# Tipos usados para AJUSTAR o mapa (fase da PB conhecida, 2.1): PFNd e PFNv (Lyu 2022; Lu 2022).
+tipos_mapa: "^(PFNd|PFNv)$"
+tipo_leitura: "hDeltaB"
+min_sinapses_no_fb: 20       # abaixo disso a posição do neurônio fica NaN
+
+# Mapa: fase_PB = a * s + c - lado * delta   (lado = +1 PB direita, -1 PB esquerda; s em µm de arco,
+# 0 na linha média, + para a direita da mosca). Ajuste: varredura de a e delta, c pela média circular.
+inclinacao_busca_graus_por_um: [-20.0, 20.0]
+inclinacao_passos: 4001
+delta_busca_graus: [-90.0, 90.0]
+delta_passos: 361
+
+# Validação (Lyu et al. 2022: PFN dos dois lados da PB projetam no FB deslocados ±1/8 da largura =
+# ±45°; o axônio do hΔB fica a ~metade da largura = ~180° do dendrito):
+r_min_mapa: 0.8
+delta_esperado_graus: 45.0
+delta_tolerancia_graus: 20.0
+axonio_dendrito_esperado_graus: 180.0
+axonio_dendrito_tolerancia_graus: 45.0

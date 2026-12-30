@@ -1,0 +1,18 @@
+{
+  "gerado_em": "2026-10-12T02:06:43.896915+00:00",
+  "n_sinapses_lidas": 130054535,
+  "conjuntos": {
+    "deslocamento": {
+      "padrao_tipos": "^(PFN|hDeltaB$)",
+      "n_neuronios": 461,
+      "n_sinapses": 328692
+    }
+  },
+  "entrada": {
+    "url": "https://zenodo.org/records/10676866/files/flywire_synapses_783.feather?download=1",
+    "bytes": 9492998242,
+    "sha256": "b597601805b31a04f3a90730ae3b6319f89e9f1c2795dd132e4c3f87fb32f44c",
+    "md5_zenodo_confere": true
+  },
+  "neuronios_csv_sha256": "19bcea195189dd4e296a89336fb58ebdeffae0d02997ec6994506eadbb735183"
+}

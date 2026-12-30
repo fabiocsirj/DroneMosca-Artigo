@@ -1,0 +1,32 @@
+# Modelo de taxa da camada 2. Formulação do modelo de Lanz et al. 2026 (código público:
+# github.com/nagellab/Lanzetal2025, model_code/recurrent_python_clean.ipynb), com tempo em SEGUNDOS:
+#   r_i(t+dt) = clip( r_i + dt * ( -alfa*r_i + sum_j W_ij * s_j + I_i ), 0, taxa_max )
+#   s_j'' = -(a+b) s_j' + a*b*(r_j - s_j)     (função alfa: decaimento 1/a, subida 1/b)
+# W_ij = g_exc * contagem_ij (pré excitatório) ou g_inh * sinal * contagem_ij (pré inibitório);
+# g_exc e g_inh são parâmetros LIVRES (config/etapa2.yaml), o resto vem da literatura.
+# Toda execução grava uma cópia desta configuração junto com os resultados.
+
+dt_s: 0.001                 # passo de integração (Lanz: 1 ms)
+vazamento_por_s: 10.0       # alfa (Lanz: tau=1, alfa=10 -> constante de membrana efetiva 0,1 s)
+taxa_max: 1.0               # saturação da taxa (Lanz: fact2 com limiar 1)
+
+# Cinética sináptica por classe (coluna "cinetica" das arestas = neurotransmissor do pré).
+# Ajustadas por Lanz et al. 2026 a registros intracelulares no hΔK:
+#   rápida: resposta a FB6M (GABA/Glu); lenta: resposta a FB6A/D sob bloqueio nicotínico.
+cinetica:
+  rapida: {a_por_s: 4.63, b_por_s: 25.0}    # decaimento ~0,22 s, subida ~0,04 s
+  lenta:  {a_por_s: 0.64, b_por_s: 25.0}    # decaimento ~1,56 s, subida ~0,04 s
+
+# Normalização dos pesos antes dos ganhos:
+#   fracao_entrada_total -> sinapses / total de sinapses de entrada do neurônio PÓS no cérebro
+#                           inteiro (mesmo limiar das arestas) = "peso relativo" de Hulse et al.
+#                           2021. Padrão: com contagem bruta, tipos com poucas sinapses (Delta7)
+#                           ficavam fracos demais e o anel saturava (exploração de 2026-10-11).
+#   contagem             -> sinapses brutas (teste de sensibilidade).
+normalizacao_pesos: fracao_entrada_total
+
+# Variante de sinal (config/extracao.yaml -> variantes_sinal); "padrao" = sinal_neurotransmissor.
+variante_sinal: padrao
+
+# Resolução temporal do que é GRAVADO (a integração usa dt_s).
+gravar_a_cada_s: 0.01

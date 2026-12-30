@@ -1,0 +1,39 @@
+{
+  "gerado_em": "2026-10-14T11:53:33.577370+00:00",
+  "conjunto": "hemibrain:v1.2.1",
+  "exportacao": "v1.2 (compacta pública)",
+  "limiar_sinapses": 5,
+  "n_neuronios": 171,
+  "por_tipo": {
+    "EPG": 46,
+    "Delta7": 42,
+    "PFNd": 40,
+    "PFNv": 20,
+    "hDeltaB": 19,
+    "EPGt": 4
+  },
+  "n_arestas": 5469,
+  "camadas_entrada": {
+    "LNO1": {
+      "n_neuronios": 4,
+      "n_arestas": 120,
+      "n_sinapses": 4262
+    },
+    "LNO2": {
+      "n_neuronios": 2,
+      "n_arestas": 40,
+      "n_sinapses": 7555
+    },
+    "SpsP": {
+      "n_neuronios": 4,
+      "n_arestas": 85,
+      "n_sinapses": 2294
+    }
+  },
+  "sha256": {
+    "traced-neurons.csv": "d07c1cac648c12d8135786996ac55de5a2b63d605cd6a24c5ce366224172c825",
+    "traced-total-connections.csv": "1b954eb5b73e8ca8a650323e2a41a079b12d6fb2e92e3b5127f727785741742e",
+    "traced-roi-connections.csv": "d4f4ecaa5a328a29c550f16aaf725cce80193b09a9bc503561a664fae0dcfe12"
+  },
+  "preregistro_sha256": "681b06600dba6e46edd615e1aa1ae15ca5b5aca8ad32f55c5864e5173f7c0e7f"
+}

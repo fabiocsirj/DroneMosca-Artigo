@@ -1,0 +1,267 @@
+{
+  "gerado_em": "2026-10-22T13:22:47.387140+00:00",
+  "fontes": {
+    "Connectivity_783.parquet": {
+      "sha256": "efeb23fb99098e9c390f6869969b2a121a2ee92c833cfc45ecb2c1d8e1af0347",
+      "tamanho": 100804642,
+      "fonte": "https://github.com/philshiu/Drosophila_brain_model",
+      "commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960"
+    },
+    "2023_03_23_connectivity_630_final.parquet": {
+      "sha256": "94db8c650533bc36ffa3223f2e62325d5648b8d6bd31c3a4e1c804628c7557b3",
+      "tamanho": 86630944,
+      "fonte": "https://github.com/philshiu/Drosophila_brain_model",
+      "commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960"
+    },
+    "Supplemental_file1_neuron_annotations.tsv": {
+      "sha256": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd",
+      "tamanho": 31720298,
+      "fonte": "https://github.com/flyconnectome/flywire_annotations (tag v3.2.0, supplemental_files/)",
+      "commit": "a83b2776d60d5764cef36b927f5f9679c16c47a2"
+    },
+    "Supplemental_file5_hemibrain_meta.csv": {
+      "sha256": "c9ca8421a5b6a5382348e06a7f62ef452bc78562983deff9ff479e30be2bd2a2",
+      "tamanho": 2634367,
+      "fonte": "https://github.com/flyconnectome/flywire_annotations (tag v3.2.0, supplemental_files/)",
+      "commit": "a83b2776d60d5764cef36b927f5f9679c16c47a2"
+    }
+  },
+  "desenho": {
+    "fontes": {
+      "conexoes_flywire": "github.com/philshiu/Drosophila_brain_model (Shiu et al. 2024; conexões v630 e v783)",
+      "anotacoes_flywire": "github.com/flyconnectome/flywire_annotations (tag v3.2.0, a mesma da camada 1)"
+    },
+    "pasta": "data/raw_local/flywire_publico",
+    "arquivos": {
+      "conexoes": {
+        "v783": "Connectivity_783.parquet",
+        "v630": "2023_03_23_connectivity_630_final.parquet"
+      },
+      "anotacoes": "Supplemental_file1_neuron_annotations.tsv",
+      "hemibrain_meta": "Supplemental_file5_hemibrain_meta.csv"
+    },
+    "lno2_v783": {
+      "left": 720575940622945037,
+      "right": 720575940615620002
+    },
+    "correspondencia_minimo_cosseno": 0.8,
+    "referencia_pares": {
+      "saidas_min": 500
+    },
+    "saida": "resultados/separacao_flywire_hemibrain/A2_lno2_revisao"
+  },
+  "commit_git": "403dedb41eedcac4ae605ae7dd2caaa0ec82696e",
+  "status_anotacoes": {
+    "left": null,
+    "right": "outlier_seg"
+  },
+  "correspondencia_v630": {
+    "left": {
+      "por_saidas": [
+        {
+          "root_id": 720575940622945037,
+          "cosseno": 0.9708595231896454
+        },
+        {
+          "root_id": 720575940617679173,
+          "cosseno": 0.7810401933714023
+        },
+        {
+          "root_id": 720575940609857486,
+          "cosseno": 0.7556863418269534
+        }
+      ],
+      "por_entradas": [
+        {
+          "root_id": 720575940622945037,
+          "cosseno": 0.9308019898469313
+        },
+        {
+          "root_id": 720575940610822513,
+          "cosseno": 0.36701340028531404
+        },
+        {
+          "root_id": 720575940637071849,
+          "cosseno": 0.35923496819923245
+        }
+      ],
+      "v630": 720575940622945037
+    },
+    "right": {
+      "por_saidas": [
+        {
+          "root_id": 720575940622527582,
+          "cosseno": 0.953287446245041
+        },
+        {
+          "root_id": 720575940629112579,
+          "cosseno": 0.7148132813977309
+        },
+        {
+          "root_id": 720575940622499819,
+          "cosseno": 0.70234115666369
+        }
+      ],
+      "por_entradas": [
+        {
+          "root_id": 720575940622527582,
+          "cosseno": 0.7623781871600288
+        },
+        {
+          "root_id": 720575940610178417,
+          "cosseno": 0.49324815936463184
+        },
+        {
+          "root_id": 720575940624737869,
+          "cosseno": 0.4845357869475172
+        }
+      ],
+      "v630": 720575940622527582
+    }
+  },
+  "versoes": {
+    "v783": {
+      "left": {
+        "saidas": 3994,
+        "parceiros_saida": 83,
+        "entradas": 5417,
+        "parceiros_entrada": 389,
+        "saidas_por_tipo_lado": {
+          "PFNd|right": 3434,
+          "LNO1|left": 297,
+          "FB4B|left": 74,
+          "FB4C|left": 23,
+          "FB1H|right": 17,
+          "FB4C|right": 17,
+          "FB3A|left": 16,
+          "FB3A|right": 15,
+          "FB4M|right": 14,
+          "FB4M|left": 14
+        },
+        "root_id": 720575940622945037,
+        "para_PFNd": 3434,
+        "PFNd_alvos": 20
+      },
+      "right": {
+        "saidas": 738,
+        "parceiros_saida": 93,
+        "entradas": 2775,
+        "parceiros_entrada": 284,
+        "saidas_por_tipo_lado": {
+          "PFNd|left": 551,
+          "LNO1|right": 62,
+          "PFNa|left": 12,
+          "FB4B|left": 10,
+          "FB3A|left": 10,
+          "PFNv|left": 9,
+          "FB4C|right": 9,
+          "FB3A|right": 5,
+          "FB1H|right": 4,
+          "FB4C|left": 3
+        },
+        "root_id": 720575940615620002,
+        "para_PFNd": 551,
+        "PFNd_alvos": 20
+      },
+      "razao_esq_dir": {
+        "saidas": 5.411924119241192,
+        "entradas": 1.9520720720720721,
+        "para_PFNd": 6.2323049001814885
+      },
+      "fracao_saidas_para_PFNd": {
+        "left": 0.8597896845267902,
+        "right": 0.7466124661246613
+      }
+    },
+    "v630": {
+      "left": {
+        "saidas": 3994,
+        "parceiros_saida": 83,
+        "entradas": 5412,
+        "parceiros_entrada": 386,
+        "saidas_por_tipo_lado": {
+          "PFNd|right": 3313,
+          "LNO1|left": 297,
+          "sem_tipo|?": 235,
+          "FB4C|left": 23,
+          "FB4C|right": 17,
+          "FB1H|right": 17,
+          "FB4M|right": 14,
+          "FB4M|left": 14,
+          "FB2D|left": 10,
+          "PFNv|right": 7
+        },
+        "root_id": 720575940622945037,
+        "para_PFNd": 3313,
+        "PFNd_alvos": 19
+      },
+      "right": {
+        "saidas": 736,
+        "parceiros_saida": 93,
+        "entradas": 2774,
+        "parceiros_entrada": 285,
+        "saidas_por_tipo_lado": {
+          "PFNd|left": 523,
+          "LNO1|right": 62,
+          "sem_tipo|?": 61,
+          "PFNa|left": 12,
+          "FB4C|right": 9,
+          "PFNv|left": 8,
+          "FB3A|left": 6,
+          "FB1H|right": 4,
+          "FB4C|left": 3,
+          "LAL053|right": 2
+        },
+        "root_id": 720575940622527582,
+        "para_PFNd": 523,
+        "PFNd_alvos": 19
+      },
+      "razao_esq_dir": {
+        "saidas": 5.426630434782608,
+        "entradas": 1.9509733237202596,
+        "para_PFNd": 6.334608030592734
+      },
+      "fracao_saidas_para_PFNd": {
+        "left": 0.8294942413620431,
+        "right": 0.7105978260869565
+      }
+    }
+  },
+  "hemibrain_LNO2": [
+    {
+      "bodyId": 1448575109,
+      "instance": "LNO2(LAL-NO2a)_R",
+      "side": "right",
+      "pre": 939.0,
+      "post": 8560.0,
+      "pre_con2": 6044.0,
+      "cropped": false
+    },
+    {
+      "bodyId": 1509435552,
+      "instance": "LNO2(LAL-NO2a)_L",
+      "side": "left",
+      "pre": 959.0,
+      "post": 3120.0,
+      "pre_con2": 6457.0,
+      "cropped": false
+    }
+  ],
+  "referencia_pares_lr": {
+    "n_pares": 3986,
+    "assimetria_LNO2_log2": 2.434549233669188,
+    "quantis_assimetria": {
+      "0.5": 0.17016968770853363,
+      "0.9": 0.598640202693746,
+      "0.95": 0.9007449024270487,
+      "0.99": 1.9878061742506172
+    },
+    "fracao_pares_menos_assimetricos_que_LNO2": 0.9939789262418465,
+    "posicao_LNO2": 24,
+    "fracao_com_outlier": {
+      "assimetria>2": 0.3076923076923077,
+      "n_assimetria>2": 39,
+      "assimetria<=1": 0.023054755043227664
+    }
+  }
+}

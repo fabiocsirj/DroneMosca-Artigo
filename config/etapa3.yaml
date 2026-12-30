@@ -1,0 +1,668 @@
+# Etapa 3 da camada 2: soma de vetores PFN -> hΔB (direção de DESLOCAMENTO no referencial do mundo).
+# RASCUNHO — ainda NÃO congelado (falta a fase do hΔB, que depende da tabela de sinapses).
+# Toda execução grava uma cópia desta configuração junto com os resultados.
+
+circuito: cx_v783_lim5
+# Subcircuito simulado (escopo decidido em 2026-10-11: só PFNd + PFNv, como em Lyu/Lu 2022).
+tipos: "^(PFNd|PFNv|hDeltaB)$"
+# Camadas de entrada EXTERNAS (exportadas pela camada 1): velocidade do corpo por desinibição.
+camadas_entrada: [LNO1, LNO2, SpsP]
+# Camadas INTERNAS (tipos da seleção cuja atividade é imposta: "bússola ideal", engenharia
+# declarada — o anel isolado não sustenta o pico, etapa 2.5). Arestas sempre do conectoma.
+# Delta7 entra porque dá MAIS entrada de direção aos PFN que os EPG (lim5: PFNd 9% vs 6%,
+# PFNv 6% vs 3% das entradas totais).
+camadas_internas:
+  EPG: "^(EPG|EPGt)$"
+  Delta7: "^Delta7$"
+
+# Bússola ideal: pico von Mises nos EPG centrado na direção atual H(t) (fase anatômica, 2.1),
+# com amplitude taxa_max (a escala efetiva fica com o ganho da bússola). Delta7:
+#   derivada          -> PADRÃO desde 2026-10-12: atividade = pesos EPG->Delta7 MEDIDOS x pico do EPG, com um
+#                        fator global para [0, taxa_max]. É o que o Δ7 faz na mosca ("senoidaliza" o pico; Lyu
+#                        2022 ED Fig. 3; Lu 2022 ED Fig. 5; Maimon e Abbott 2026). Conferido: perfil senoidal em H
+#                        (R² mediano 0,93), oposto à fase de saída (desvio mediano 21°), mais largo que o von Mises.
+#   derivada_uniforme -> constante = média do perfil derivado (só inibição global; sensibilidade)
+#   oposta / uniforme -> versões antigas DECLARADAS (von Mises em fase_Delta7 − H − 180°), mantidas para comparação
+bussola:
+  largura_graus: 45.0
+  atividade_delta7: derivada
+  passo_escala_graus: 1.0       # varredura de H para o fator global do perfil derivado
+  # Equalizar por neurônio PFN o TOTAL de entrada de cada camada da bússola (EPG, Delta7) na média dos PFN,
+  # preservando DE QUAIS neurônios cada PFN recebe (a fase medida). Engenharia declarada (2026-10-12, opção A):
+  # a heterogeneidade de magnitude (EPG->PFNd esq. 10,7% vs dir. 4,6%, em parte pelo denominador inflado pelo
+  # LNO2 assimétrico) saturava o PFNd esq. A interface é igual para todos os modelos.
+  equalizar_por_neuronio: true
+
+# Velocidade do corpo v = (frente, direita), em unidades de rapidez máxima (|v| <= 1).
+# Eixo preferido de cada população de PFN (Lyu et al. 2022; Lu et al. 2022), em graus, 0 = frente,
+# +90 = direita: PFNd da PB direita = frente-direita; PFNd esquerda = frente-esquerda; PFNv da PB
+# direita = trás-ESQUERDA e PFNv esquerda = trás-direita (preferem trás + contralateral).
+# Cada neurônio de velocidade recebe o eixo da população de PFN (tipo x lado da PB) que ele mais
+# inerva, por sinapses; atividade = clip(base_vel − ganho_vel * (v · u_eixo), 0, taxa_max):
+# mover-se no eixo dele DIMINUI a inibição sobre aqueles PFN (desinibição).
+velocidade:
+  # modo: camadas -> LNO1/LNO2/SpsP medidos, eixo herdado da população de PFN mais inervada (padrão desde
+  #                  2026-10-11);
+  #       ideal   -> camada VIRTUAL "VEL" (um neurônio por população de PFN, só inibe a sua, peso uniforme =
+  #                  fração média medida). Motivo (exploração 2026-10-12, só no controle): com as camadas
+  #                  medidas, o PFNd da PB esquerda não é modulado pela velocidade — LNO2 assimétrico no
+  #                  FlyWire (3.434 sinapses no PFNd dir. vs 548 no esq.) e LNO1->PFNd (13% das entradas do
+  #                  PFNd esq.) contra o eixo do PFNd sob sintonia única por neurônio. Lu 2022 também modela a
+  #                  atividade dos PFN diretamente, "rather than modeling the network inputs".
+  # DECISÃO 2026-10-12 (opção A): ideal no protocolo dinâmico; "camadas" fica como achado/variante.
+  modo: ideal
+  eixos_pfn_graus:
+    PFNd: {right: 45.0, left: -45.0}
+    PFNv: {right: -135.0, left: 135.0}
+
+# Parâmetros LIVRES (contados para a H4); valores iniciais para testes, calibrados depois.
+parametros:
+  g_exc: 10.0
+  g_inh: 10.0
+  entrada_tonica: 0.0
+  base_vel: 0.5
+  ganho_vel: 0.5
+
+# Sentido "direita" no referencial do mundo, dado pela ANATOMIA (fase_fb.py: deslocamento da PB direita
+# no mapa do FB = +28° -> sigma = +1). Direção de deslocamento no mundo: D = H + sigma * theta, com theta
+# = direção do deslocamento no corpo (0 = frente, +90 = direita).
+sigma_lateral: 1
+
+# Leitura: fase do hΔB pelo axônio no FB (fases_fb.csv), ajuste senoidal por mínimos quadrados.
+leitura: "^hDeltaB$"
+validacao_leitura:
+  larguras_graus: [30, 45, 90]
+  passo_graus: 1.0
+
+# Controle POSITIVO ("fasores ideais", Lyu et al. 2022): mesmos neurônios e entradas; só os pesos
+# PFN -> hΔB são trocados pela soma de vetores ideal: cada PFN projeta (von Mises) no hΔB cuja fase pelo
+# axônio é fase_PB + deslocamento; total de sinapses PFN -> hΔB de cada hΔB igual ao do conectoma.
+# Deslocamentos (sigma = +1): PFNd PB direita +45°, esquerda −45°; PFNv direita −135°, esquerda +135°
+# (o PFNv chega ao DENDRITO, a ~180° do axônio). Pesos inventados: NÃO é conectoma (semente da H2).
+controle_positivo:
+  largura_graus: 30.0
+  # Desde 2026-10-12 (após o 1º portão do protocolo dinâmico): mesmo peso total por população de PFN (tipo x
+  # lado). Antes o total era só por hΔB, e os 40 PFNd pesavam o dobro dos 21 PFNv (estático: 27,3°).
+  equalizar_populacoes: true
+  deslocamento_graus:
+    PFNd: {right: 45.0, left: -45.0}
+    PFNv: {right: -135.0, left: 135.0}
+
+# ANÁLISE ESTÁTICA (réplica de Lu et al. 2022), SEM parâmetros livres — pré-registrada em 2026-10-12
+# antes de rodar: atividade de cada PFN = max(0, v·eixo) * (1 + cos(H − fase_PB))/2; entrada do hΔB =
+# pesos PFN->hΔB (base normalizada) x atividade; fase lida no hΔB (axônio) por mínimos quadrados.
+# Métrica principal: erro médio |fase − D| nas combinações de deslocamento de LADO e de RÉ
+# (|theta| >= 90°), rapidez 1, H em toda a volta. Referência "copiar a direção atual": média de |theta|
+# nessas combinações = 126°. Secundária: erro no deslocamento para a frente (theta = 0, ±45°).
+analise_estatica:
+  H_passo_graus: 15.0
+  theta_graus: [0, 45, -45, 90, -90, 135, -135, 180]
+  discriminantes_abs_min_graus: 90.0
+
+# ======================================================================================================
+# PROTOCOLO DINÂMICO — CONGELADO em 2026-10-13, após o 5º portão (histórico em dinamico.congelado).
+# Pergunta (H1a, dinâmica): com a velocidade entrando pelas camadas REAIS (LNO1/LNO2/SpsP, desinibição),
+# a recorrência medida (PFNv↔PFNv) e a dinâmica do simulador, a fase do hΔB acompanha a direção de
+# DESLOCAMENTO D(t) = H(t) + sigma*theta(t) melhor no conectoma que nos nulos?
+dinamico:
+  # RODADA 3 (aberta em 2026-10-14; rodadas 1 e 2 valem como foram — ver dinamico_rodada1 e dinamico_rodada2).
+  # Única mudança de MODELO: PFN com DOIS COMPARTIMENTOS (seção `compartimentos`), hipótese gerada pelo diagnóstico de
+  # mecanismo (a recorrência PFNv->PFNv, 98,5% nos nódulos e sem estrutura de fase, prendia os PFNv no neurônio pontual).
+  rodada: 3
+  modelo_pfn: dois_compartimentos
+  trajetorias:
+    duracao_s: 32.0
+    antes_s: 2.0                 # parado (v = 0), bússola em H0
+    # Direção atual H(t): giros sustentados (mesma função da P3), |omega| <= 8 °/s.
+    direcao:
+      trecho_s: {min: 2.0, max: 5.0}
+      omega_abs_graus_por_s: {min: 4.0, max: 8.0}
+      rampa_s: 0.3
+    # Translação do corpo: trechos de theta constante (0 = frente, +90 = direita, no referencial do
+    # CORPO), rapidez uniforme, ou parado; transição linear do vetor velocidade em rampa_s.
+    # BALANCEADA (desde 2026-10-12, após o 1º portão): cada trajetória visita CADA theta e o "parado" UMA vez,
+    # em ordem sorteada (antes: sorteio com reposição — calibração quase sem +90/+135, validação cheia deles).
+    # 9 trechos x 3 s ± 0,5 s cabem em duracao_s; o que sobrar fica parado.
+    translacao:
+      trecho_s: {min: 2.5, max: 3.5}
+      theta_graus: [0, 45, -45, 90, -90, 135, -135, 180]
+      incluir_parado: true
+      balanceada: true
+      rapidez: {min: 0.4, max: 1.0}
+      rampa_s: 0.3
+    # Três conjuntos DISJUNTOS (mesma lógica da P3): calibração; validação do DESENHO (portão);
+    # avaliação FINAL (liberada só depois do congelamento).
+    # 10 trajetórias de calibração desde 2026-10-12 (após o 2º portão; antes 5).
+    sementes_calibracao: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    sementes_validacao_desenho: [101, 102, 103, 104, 105]
+    # Rodada 3: sementes finais NOVAS (201–210 e 301–310 já usadas).
+    sementes_avaliacao_final: [401, 402, 403, 404, 405, 406, 407, 408, 409, 410]
+  # Entradas impostas (bússola, velocidade) amostradas nesta resolução (a integração usa dt_s).
+  resolucao_entradas_s: 0.01
+
+  # Condições (mesma trajetória e mesma bússola):
+  #   V -> velocidade verdadeira nas camadas de entrada
+  #   N -> sem velocidade (camadas na atividade de repouso, v = 0): linha de base
+  #   E -> componente LATERAL espelhada (v_direita -> -v_direita): testa o SENTIDO da soma vetorial
+  condicoes:
+    V: {frente: 1, direita: 1}
+    N: {frente: 0, direita: 0}
+    E: {frente: 1, direita: -1}
+
+  # Janelas de medida: dentro de cada trecho de translação, depois de assentar_trecho_s do início
+  # (> rampa + ~2 constantes da sinapse rápida). Erro = |fase do hΔB − D(t)|; instante sem pico válido
+  # conta erro_sem_pico_graus.
+  assentar_trecho_s: 0.6
+  erro_sem_pico_graus: 90.0
+  # Pico VÁLIDO no hΔB (RODADA 2): circuito VIVO e MODULADO — média ajustada c0 >= atividade_min E modulação
+  # RELATIVA A/c0 >= modulacao_min_relativa (ajuste r ≈ c0 + A cos(fase − φ)). Na rodada 1 era amplitude ABSOLUTA
+  # A >= 0,1, que mediu força do pico e não acerto: nulos com pico forte e preso passavam (erro ~87°) e o conectoma,
+  # com perfil raso (PFNd também no dendrito do hΔB), ficava no limiar. Limiares genéricos e fracos, escolhidos
+  # bem abaixo dos valores vistos no conectoma (~0,6) e no controle (~0,9) — não ajustados a nenhum deles. Pico
+  # preso passa aqui, mas é punido pelo ERRO, que continua sendo o critério de seleção.
+  pico_valido:
+    atividade_min: 0.01
+    modulacao_min_relativa: 0.1
+  # MÉTRICAS SECUNDÁRIAS (rodada 2, decididas ANTES do congelamento; SÓ RELATO — não entram na seleção, na
+  # elegibilidade nem no portão; não alteram critérios nem limiares): separam PRECISÃO da fase de DISPONIBILIDADE do
+  # pico. Motivo (revisão externa, 2026-10-13): o erro principal atribui 90° a instante sem pico válido, então mistura
+  # as duas coisas; e benefício_N ≈ 90 − erro_V (em N quase não há pico). Relatadas: erro só da fase nos instantes
+  # válidos; erro da fase onde ela existe numericamente (amplitude > amplitude_numerica_min, mesmo abaixo do limiar);
+  # cobertura; fração de fase indefinida; amplitude e A/c0; benefício contra E só pela fase (instantes laterais com
+  # pico válido em V e em E, pareados); na comparação, diferenças POR TRAJETÓRIA nulo − conectoma com IC 95% bootstrap.
+  metricas_secundarias:
+    amplitude_numerica_min: 1.0e-9
+    bootstrap: {n: 10000, semente: 20261013}
+  # A amplitude do hΔB cresce com a rapidez (Lyu 2022): a VALIDADE (elegibilidade, portão) é medida só nos
+  # trechos com rapidez >= validade_rapidez_min (decisão 2026-10-12, antes de qualquer portão). O erro continua
+  # medido em todos os trechos em movimento, com erro_sem_pico_graus nos instantes sem pico válido.
+  validade_rapidez_min: 0.6
+  # ... e só nos trechos com |theta| <= validade_theta_abs_max_graus (desde 2026-10-12, após o 3º portão): Lyu 2022
+  # ED Fig. 8 — a amplitude do hΔB cresce com a rapidez SÓ no deslocamento frontal; para trás é fraca na própria
+  # mosca. Os trechos de ré continuam na MÉTRICA PRINCIPAL (sem pico = erro_sem_pico_graus).
+  validade_theta_abs_max_graus: 90.0
+  # ... e só nos instantes em que a LEITURA tem algum hΔB a até fator x espaçamento médio (360°/N_leitura = 20° com
+  # 18 hΔB) da direção de deslocamento D (desde 2026-10-12, após o 4º portão): o FlyWire não tem hΔB com fase entre
+  # 245° e 329° (buraco de 84°) e, com o pico caindo ali, a amplitude ajustada cai sem que a soma vetorial falhe. Regra
+  # dada pela ANATOMIA da leitura, igual para todos os modelos; esses instantes seguem na métrica principal.
+  validade_dist_leitura_fator_espacamento: 1.0
+
+  # MÉTRICA PRINCIPAL (pré-registrada): erro médio em V nos trechos DISCRIMINANTES (|theta| >= 90°,
+  # onde direção atual e de deslocamento diferem muito), média das trajetórias.
+  # Benefício = min(benefício_N, benefício_E), por trajetória:
+  #   benefício_N = erro_N − erro_V nos trechos discriminantes;
+  #   benefício_E = erro_E − erro_V nos trechos com componente LATERAL (theta ∉ {0, 180}; em 0 e 180
+  #                 o espelho não muda nada).
+  # Secundárias: erro em V nos trechos de frente (|theta| <= 45°); correlação de Spearman entre a
+  # amplitude do hΔB e a rapidez (trechos assentados, inclusive parado); validade.
+  discriminantes_abs_min_graus: 90.0
+  frente_abs_max_graus: 45.0
+
+  # SELEÇÃO (igual para todos os modelos): ELEGÍVEL se o pico do hΔB for válido em >= validade_min do
+  # tempo nos trechos EM MOVIMENTO (V) em TODAS as trajetórias de calibração. Entre os elegíveis: menor
+  # erro principal (desempate: maior benefício). Sem elegível: "sem candidato" (falha registrada).
+  selecao:
+    validade_min: 0.9
+
+  # Calibração em duas etapas, MESMA lista e MESMO ruído para todos os modelos (como na P3):
+  # 1) orcamento candidatos aleatórios no espaço abaixo; 2) refino local em volta de top_k centros do
+  # próprio modelo (metade por escore, metade por qualidade = validade e depois erro).
+  # Parâmetros LIVRES (contam para a H4): g_exc, g_inh, g_bussola, entrada_tonica, base_vel, ganho_vel.
+  # g_bussola = ganho das camadas da bússola ideal (EPG e Delta7), separado de g_exc/g_inh: a bússola é
+  # imposta (engenharia) e, com um g_exc único, a recorrência PFNv->PFNv saturava antes de a bússola mover
+  # os PFN (exploração no controle, 2026-10-12). Com isso, g_inh só age nas camadas de velocidade.
+  # Parâmetros FIXOS somados a todo candidato (sem efeito no modelo de dois compartimentos; ver espaço).
+  parametros_fixos: {g_inh: 1.0}
+  calibracao:
+    orcamento: 200
+    semente: 20261013
+    espaco:
+      g_exc: {min: 1.0, max: 1000.0, escala: log}
+      # rodada 3: g_inh sai do espaço (sem efeito: no compartimento de direção a única inibição é o Δ7, escalado por
+      # g_bussola, e a velocidade age no compartimento de ganho); entra g_no (escala do compartimento de ganho).
+      g_no: {min: 0.01, max: 100.0, escala: log}
+      g_bussola: {min: 1.0, max: 3000.0, escala: log}
+      entrada_tonica: {min: -2.0, max: 2.0, escala: linear}
+      base_vel: {min: 0.0, max: 1.0, escala: linear}      # inibição de repouso dos LNO/SpsP (taxa)
+      ganho_vel: {min: 0.0, max: 1.0, escala: linear}     # desinibição por unidade de v·eixo
+    refino:
+      top_k: 10
+      por_centro: 10
+      sigma_log: 0.3
+      sigma_linear_fracao: 0.1
+      semente: 20261014
+
+  # CONTROLE POSITIVO do protocolo dinâmico = modelo de fasores de Lyu 2022 no simulador: pesos PFN->hΔB
+  # ideais (controle_positivo acima) e SEM recorrência nos PFN (o modelo deles é feedforward). Valida o
+  # aparato (trajetórias, simulador, leitura, métrica); não é um par pareado do conectoma.
+  controle_sem_recorrencia_pfn: "^(PFNd|PFNv)$"
+
+  # PORTÃO (só controle positivo de fasores ideais; nenhum outro modelo roda antes): calibrar o controle
+  # e avaliar nas sementes de VALIDAÇÃO DO DESENHO. Passa se: erro principal <= erro_max_graus,
+  # benefício médio >= beneficio_min_graus, benefício > 0 em >= beneficio_positivo_min_trajetorias e
+  # validade >= selecao.validade_min em cada trajetória. Se falhar, o desenho é revisto (registrar).
+  portao:
+    erro_max_graus: 30.0
+    beneficio_min_graus: 20.0
+    beneficio_positivo_min_trajetorias: 4
+
+  # Convergência numérica: repetir o candidato do portão com dt/2; a decisão não pode mudar e a
+  # diferença no erro principal deve ser <= convergencia_tolerancia_graus.
+  convergencia_tolerancia_graus: 2.0
+
+  congelado:
+    data: "2026-10-14"
+    historico:
+      - data: "2026-10-14"
+        mudanca: "ABERTURA da RODADA 3 (decisão do autor): PFN com dois compartimentos (direção: PB/FB; ganho: NO), regra por
+          neurópilo com divisão proporcional por par de tipos (igual para conectoma e nulos); camada VEL ideal no ganho;
+          ganho de repouso 1; entradas no FB -> direção; controle = fasores ideais sem recorrência nos PFN no mesmo modelo.
+          Espaço: g_inh -> g_no (log 0,01–100). Sementes finais novas 401–410. Demais itens = rodada 2."
+        motivo: "diagnóstico de mecanismo (exploratório): com a MESMA entrada de PFN para todos e sem recorrência nos PFN o
+          conectoma superou 10/10 nulos de cada família; o culpado no modelo pontual é a recorrência PFNv->PFNv (98,5%
+          nos nódulos, 99,8% no mesmo lado, sem estrutura de fase, 46% das entradas). Hipótese gerada APÓS as rodadas 1 e
+          2 — declarada como tal; as rodadas anteriores são relatadas como foram."
+      - data: "2026-10-14"
+        mudanca: "PORTÃO da rodada 3: PASSOU — 52 elegíveis em 300; validação: erro 25,3°, benefício 43,8° em 5/5 (N 43,8°,
+          E 93,8°), validade mínima 1,0, erro só da fase 25,1°, cobertura 0,997, benefício contra E só pela fase 94,3°,
+          Spearman amplitude x rapidez 0,72; dt/2 idêntico (Δ 0,003°). Candidato: g_exc 13,8, g_no 3,29, g_bussola 537,
+          tônica 0,25, base_vel 0,93, ganho_vel 0,91 (refino). Nota: no modelo de 2 compartimentos a condição N TEM pico
+          (validade 1,0; erro_disc_N 69°), então o benefício contra N passa a medir direção, não só disponibilidade."
+        motivo: "registro. Falta o congelamento (decisão do autor)."
+      - data: "2026-10-14"
+        mudanca: "CONGELAMENTO da RODADA 3 (decisão do autor). Libera as sementes 401–410. Comparação: conectoma, controle e
+          30 nulos de nulos_deslocamento no modelo de dois compartimentos, com as frações por par de tipos fixadas."
+        motivo: "procedimento pré-registrado."
+
+# ======================================================================================================
+# REGISTRO da RODADA 2 do protocolo dinâmico (congelada em 2026-10-13; comparação feita; resultado em
+# resultados/camada2/etapa3/dinamico/rodada2/). Mantido como estava; o código lê só o bloco `dinamico`.
+dinamico_rodada2:
+  # RODADA 2 (aberta em 2026-10-13 após a rodada 1, cujo resultado vale como foi; ver dinamico_rodada1).
+  rodada: 2
+  trajetorias:
+    duracao_s: 32.0
+    antes_s: 2.0                 # parado (v = 0), bússola em H0
+    # Direção atual H(t): giros sustentados (mesma função da P3), |omega| <= 8 °/s.
+    direcao:
+      trecho_s: {min: 2.0, max: 5.0}
+      omega_abs_graus_por_s: {min: 4.0, max: 8.0}
+      rampa_s: 0.3
+    # Translação do corpo: trechos de theta constante (0 = frente, +90 = direita, no referencial do
+    # CORPO), rapidez uniforme, ou parado; transição linear do vetor velocidade em rampa_s.
+    # BALANCEADA (desde 2026-10-12, após o 1º portão): cada trajetória visita CADA theta e o "parado" UMA vez,
+    # em ordem sorteada (antes: sorteio com reposição — calibração quase sem +90/+135, validação cheia deles).
+    # 9 trechos x 3 s ± 0,5 s cabem em duracao_s; o que sobrar fica parado.
+    translacao:
+      trecho_s: {min: 2.5, max: 3.5}
+      theta_graus: [0, 45, -45, 90, -90, 135, -135, 180]
+      incluir_parado: true
+      balanceada: true
+      rapidez: {min: 0.4, max: 1.0}
+      rampa_s: 0.3
+    # Três conjuntos DISJUNTOS (mesma lógica da P3): calibração; validação do DESENHO (portão);
+    # avaliação FINAL (liberada só depois do congelamento).
+    # 10 trajetórias de calibração desde 2026-10-12 (após o 2º portão; antes 5).
+    sementes_calibracao: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    sementes_validacao_desenho: [101, 102, 103, 104, 105]
+    # Rodada 2: avaliação final com sementes NOVAS (201–210 já usadas na rodada 1).
+    sementes_avaliacao_final: [301, 302, 303, 304, 305, 306, 307, 308, 309, 310]
+  # Entradas impostas (bússola, velocidade) amostradas nesta resolução (a integração usa dt_s).
+  resolucao_entradas_s: 0.01
+
+  # Condições (mesma trajetória e mesma bússola):
+  #   V -> velocidade verdadeira nas camadas de entrada
+  #   N -> sem velocidade (camadas na atividade de repouso, v = 0): linha de base
+  #   E -> componente LATERAL espelhada (v_direita -> -v_direita): testa o SENTIDO da soma vetorial
+  condicoes:
+    V: {frente: 1, direita: 1}
+    N: {frente: 0, direita: 0}
+    E: {frente: 1, direita: -1}
+
+  # Janelas de medida: dentro de cada trecho de translação, depois de assentar_trecho_s do início
+  # (> rampa + ~2 constantes da sinapse rápida). Erro = |fase do hΔB − D(t)|; instante sem pico válido
+  # conta erro_sem_pico_graus.
+  assentar_trecho_s: 0.6
+  erro_sem_pico_graus: 90.0
+  # Pico VÁLIDO no hΔB (RODADA 2): circuito VIVO e MODULADO — média ajustada c0 >= atividade_min E modulação
+  # RELATIVA A/c0 >= modulacao_min_relativa (ajuste r ≈ c0 + A cos(fase − φ)). Na rodada 1 era amplitude ABSOLUTA
+  # A >= 0,1, que mediu força do pico e não acerto: nulos com pico forte e preso passavam (erro ~87°) e o conectoma,
+  # com perfil raso (PFNd também no dendrito do hΔB), ficava no limiar. Limiares genéricos e fracos, escolhidos
+  # bem abaixo dos valores vistos no conectoma (~0,6) e no controle (~0,9) — não ajustados a nenhum deles. Pico
+  # preso passa aqui, mas é punido pelo ERRO, que continua sendo o critério de seleção.
+  pico_valido:
+    atividade_min: 0.01
+    modulacao_min_relativa: 0.1
+  # MÉTRICAS SECUNDÁRIAS (rodada 2, decididas ANTES do congelamento; SÓ RELATO — não entram na seleção, na
+  # elegibilidade nem no portão; não alteram critérios nem limiares): separam PRECISÃO da fase de DISPONIBILIDADE do
+  # pico. Motivo (revisão externa, 2026-10-13): o erro principal atribui 90° a instante sem pico válido, então mistura
+  # as duas coisas; e benefício_N ≈ 90 − erro_V (em N quase não há pico). Relatadas: erro só da fase nos instantes
+  # válidos; erro da fase onde ela existe numericamente (amplitude > amplitude_numerica_min, mesmo abaixo do limiar);
+  # cobertura; fração de fase indefinida; amplitude e A/c0; benefício contra E só pela fase (instantes laterais com
+  # pico válido em V e em E, pareados); na comparação, diferenças POR TRAJETÓRIA nulo − conectoma com IC 95% bootstrap.
+  metricas_secundarias:
+    amplitude_numerica_min: 1.0e-9
+    bootstrap: {n: 10000, semente: 20261013}
+  # A amplitude do hΔB cresce com a rapidez (Lyu 2022): a VALIDADE (elegibilidade, portão) é medida só nos
+  # trechos com rapidez >= validade_rapidez_min (decisão 2026-10-12, antes de qualquer portão). O erro continua
+  # medido em todos os trechos em movimento, com erro_sem_pico_graus nos instantes sem pico válido.
+  validade_rapidez_min: 0.6
+  # ... e só nos trechos com |theta| <= validade_theta_abs_max_graus (desde 2026-10-12, após o 3º portão): Lyu 2022
+  # ED Fig. 8 — a amplitude do hΔB cresce com a rapidez SÓ no deslocamento frontal; para trás é fraca na própria
+  # mosca. Os trechos de ré continuam na MÉTRICA PRINCIPAL (sem pico = erro_sem_pico_graus).
+  validade_theta_abs_max_graus: 90.0
+  # ... e só nos instantes em que a LEITURA tem algum hΔB a até fator x espaçamento médio (360°/N_leitura = 20° com
+  # 18 hΔB) da direção de deslocamento D (desde 2026-10-12, após o 4º portão): o FlyWire não tem hΔB com fase entre
+  # 245° e 329° (buraco de 84°) e, com o pico caindo ali, a amplitude ajustada cai sem que a soma vetorial falhe. Regra
+  # dada pela ANATOMIA da leitura, igual para todos os modelos; esses instantes seguem na métrica principal.
+  validade_dist_leitura_fator_espacamento: 1.0
+
+  # MÉTRICA PRINCIPAL (pré-registrada): erro médio em V nos trechos DISCRIMINANTES (|theta| >= 90°,
+  # onde direção atual e de deslocamento diferem muito), média das trajetórias.
+  # Benefício = min(benefício_N, benefício_E), por trajetória:
+  #   benefício_N = erro_N − erro_V nos trechos discriminantes;
+  #   benefício_E = erro_E − erro_V nos trechos com componente LATERAL (theta ∉ {0, 180}; em 0 e 180
+  #                 o espelho não muda nada).
+  # Secundárias: erro em V nos trechos de frente (|theta| <= 45°); correlação de Spearman entre a
+  # amplitude do hΔB e a rapidez (trechos assentados, inclusive parado); validade.
+  discriminantes_abs_min_graus: 90.0
+  frente_abs_max_graus: 45.0
+
+  # SELEÇÃO (igual para todos os modelos): ELEGÍVEL se o pico do hΔB for válido em >= validade_min do
+  # tempo nos trechos EM MOVIMENTO (V) em TODAS as trajetórias de calibração. Entre os elegíveis: menor
+  # erro principal (desempate: maior benefício). Sem elegível: "sem candidato" (falha registrada).
+  selecao:
+    validade_min: 0.9
+
+  # Calibração em duas etapas, MESMA lista e MESMO ruído para todos os modelos (como na P3):
+  # 1) orcamento candidatos aleatórios no espaço abaixo; 2) refino local em volta de top_k centros do
+  # próprio modelo (metade por escore, metade por qualidade = validade e depois erro).
+  # Parâmetros LIVRES (contam para a H4): g_exc, g_inh, g_bussola, entrada_tonica, base_vel, ganho_vel.
+  # g_bussola = ganho das camadas da bússola ideal (EPG e Delta7), separado de g_exc/g_inh: a bússola é
+  # imposta (engenharia) e, com um g_exc único, a recorrência PFNv->PFNv saturava antes de a bússola mover
+  # os PFN (exploração no controle, 2026-10-12). Com isso, g_inh só age nas camadas de velocidade.
+  calibracao:
+    orcamento: 200
+    semente: 20261013
+    espaco:
+      g_exc: {min: 1.0, max: 1000.0, escala: log}
+      g_inh: {min: 1.0, max: 3000.0, escala: log}
+      g_bussola: {min: 1.0, max: 3000.0, escala: log}
+      entrada_tonica: {min: -2.0, max: 2.0, escala: linear}
+      base_vel: {min: 0.0, max: 1.0, escala: linear}      # inibição de repouso dos LNO/SpsP (taxa)
+      ganho_vel: {min: 0.0, max: 1.0, escala: linear}     # desinibição por unidade de v·eixo
+    refino:
+      top_k: 10
+      por_centro: 10
+      sigma_log: 0.3
+      sigma_linear_fracao: 0.1
+      semente: 20261014
+
+  # CONTROLE POSITIVO do protocolo dinâmico = modelo de fasores de Lyu 2022 no simulador: pesos PFN->hΔB
+  # ideais (controle_positivo acima) e SEM recorrência nos PFN (o modelo deles é feedforward). Valida o
+  # aparato (trajetórias, simulador, leitura, métrica); não é um par pareado do conectoma.
+  controle_sem_recorrencia_pfn: "^(PFNd|PFNv)$"
+
+  # PORTÃO (só controle positivo de fasores ideais; nenhum outro modelo roda antes): calibrar o controle
+  # e avaliar nas sementes de VALIDAÇÃO DO DESENHO. Passa se: erro principal <= erro_max_graus,
+  # benefício médio >= beneficio_min_graus, benefício > 0 em >= beneficio_positivo_min_trajetorias e
+  # validade >= selecao.validade_min em cada trajetória. Se falhar, o desenho é revisto (registrar).
+  portao:
+    erro_max_graus: 30.0
+    beneficio_min_graus: 20.0
+    beneficio_positivo_min_trajetorias: 4
+
+  # Convergência numérica: repetir o candidato do portão com dt/2; a decisão não pode mudar e a
+  # diferença no erro principal deve ser <= convergencia_tolerancia_graus.
+  convergencia_tolerancia_graus: 2.0
+
+  congelado:
+    data: "2026-10-13"
+    historico:
+      - data: "2026-10-13"
+        mudanca: "ABERTURA da RODADA 2 (decisão do autor, opção B): pico válido por modulação RELATIVA (c0 >= 0,01 e
+          A/c0 >= 0,1) no lugar da amplitude absoluta; sementes finais novas 301–310. Demais itens = rodada 1 congelada
+          (trajetórias, condições, métricas, elegibilidade, seleção, espaço, orçamento, interface, restrições de validade,
+          critérios do portão). Novo portão no controle e novo congelamento antes da comparação."
+        motivo: "rodada 1 negativa e não informativa: elegibilidade por amplitude absoluta mediu força do pico, não acerto
+          (nulos elegíveis com erro 84–89° e benefício ~0; conectoma sem candidato por perfil raso do hΔB). Mudança
+          posterior a ver a rodada 1 — declarada como tal; a rodada 1 é relatada como foi."
+      - data: "2026-10-13"
+        mudanca: "PORTÃO da rodada 2: PASSOU — 53 elegíveis em 300 na calibração (rodada 1: 3); validação: erro 27,5°,
+          benefício 62,9° (N 62,9°, E 95,4°) em 5/5, validade mínima 0,97, Spearman amplitude x rapidez 0,71; dt/2
+          idêntico (Δ 0,002°). Candidato: g_exc 51,7, g_inh 47,4, g_bussola 81,0, tônica 0,98, base_vel 0,32,
+          ganho_vel 0,55 (aleatório nº 87)."
+        motivo: "registro. Falta o congelamento (decisão do autor)."
+      - data: "2026-10-13"
+        mudanca: "Antes do congelamento: MÉTRICAS SECUNDÁRIAS só de relato (metricas_secundarias; erro só da fase, cobertura,
+          fase indefinida, A e A/c0, benefício contra E só pela fase, diferenças pareadas por trajetória com IC bootstrap).
+          Conferido: o portão do controle é IDÊNTICO com o código novo (erro 27,523°, benefício 62,892°, validade 0,9662)."
+        motivo: "revisão externa: o erro principal (90° sem pico) mistura precisão e disponibilidade; benefício_N ≈ 90 − erro_V.
+          Métrica principal, seleção, elegibilidade e portão inalterados."
+      - data: "2026-10-13"
+        mudanca: "CONGELAMENTO da RODADA 2 (decisão do autor). Libera as sementes 301–310. Compromisso registrado ANTES de
+          rodar: o diagnóstico pareado exploratório (sementes de calibração 1–10) NÃO altera critérios, limiares nem seleção."
+        motivo: "procedimento pré-registrado."
+
+# ======================================================================================================
+# REGISTRO da RODADA 1 do protocolo dinâmico (congelada em 2026-10-13; comparação feita; resultado em
+# resultados/camada2/etapa3/dinamico/rodada1/). Mantido como estava; o código lê só o bloco `dinamico`.
+dinamico_rodada1:
+  trajetorias:
+    duracao_s: 32.0
+    antes_s: 2.0                 # parado (v = 0), bússola em H0
+    # Direção atual H(t): giros sustentados (mesma função da P3), |omega| <= 8 °/s.
+    direcao:
+      trecho_s: {min: 2.0, max: 5.0}
+      omega_abs_graus_por_s: {min: 4.0, max: 8.0}
+      rampa_s: 0.3
+    # Translação do corpo: trechos de theta constante (0 = frente, +90 = direita, no referencial do
+    # CORPO), rapidez uniforme, ou parado; transição linear do vetor velocidade em rampa_s.
+    # BALANCEADA (desde 2026-10-12, após o 1º portão): cada trajetória visita CADA theta e o "parado" UMA vez,
+    # em ordem sorteada (antes: sorteio com reposição — calibração quase sem +90/+135, validação cheia deles).
+    # 9 trechos x 3 s ± 0,5 s cabem em duracao_s; o que sobrar fica parado.
+    translacao:
+      trecho_s: {min: 2.5, max: 3.5}
+      theta_graus: [0, 45, -45, 90, -90, 135, -135, 180]
+      incluir_parado: true
+      balanceada: true
+      rapidez: {min: 0.4, max: 1.0}
+      rampa_s: 0.3
+    # Três conjuntos DISJUNTOS (mesma lógica da P3): calibração; validação do DESENHO (portão);
+    # avaliação FINAL (liberada só depois do congelamento).
+    # 10 trajetórias de calibração desde 2026-10-12 (após o 2º portão; antes 5).
+    sementes_calibracao: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    sementes_validacao_desenho: [101, 102, 103, 104, 105]
+    sementes_avaliacao_final: [201, 202, 203, 204, 205, 206, 207, 208, 209, 210]
+  # Entradas impostas (bússola, velocidade) amostradas nesta resolução (a integração usa dt_s).
+  resolucao_entradas_s: 0.01
+
+  # Condições (mesma trajetória e mesma bússola):
+  #   V -> velocidade verdadeira nas camadas de entrada
+  #   N -> sem velocidade (camadas na atividade de repouso, v = 0): linha de base
+  #   E -> componente LATERAL espelhada (v_direita -> -v_direita): testa o SENTIDO da soma vetorial
+  condicoes:
+    V: {frente: 1, direita: 1}
+    N: {frente: 0, direita: 0}
+    E: {frente: 1, direita: -1}
+
+  # Janelas de medida: dentro de cada trecho de translação, depois de assentar_trecho_s do início
+  # (> rampa + ~2 constantes da sinapse rápida). Erro = |fase do hΔB − D(t)|; instante sem pico válido
+  # conta erro_sem_pico_graus.
+  assentar_trecho_s: 0.6
+  erro_sem_pico_graus: 90.0
+  # Pico VÁLIDO no hΔB: amplitude da senoide ajustada >= amplitude_min_pico (mesmo valor da P1). NÃO se
+  # exige pico localizado: a atividade do hΔB é uma senoide LARGA (Lyu et al. 2022); platô saturado
+  # tem amplitude ~0 e já é inválido.
+  amplitude_min_pico: 0.1
+  # A amplitude do hΔB cresce com a rapidez (Lyu 2022): a VALIDADE (elegibilidade, portão) é medida só nos
+  # trechos com rapidez >= validade_rapidez_min (decisão 2026-10-12, antes de qualquer portão). O erro continua
+  # medido em todos os trechos em movimento, com erro_sem_pico_graus nos instantes sem pico válido.
+  validade_rapidez_min: 0.6
+  # ... e só nos trechos com |theta| <= validade_theta_abs_max_graus (desde 2026-10-12, após o 3º portão): Lyu 2022
+  # ED Fig. 8 — a amplitude do hΔB cresce com a rapidez SÓ no deslocamento frontal; para trás é fraca na própria
+  # mosca. Os trechos de ré continuam na MÉTRICA PRINCIPAL (sem pico = erro_sem_pico_graus).
+  validade_theta_abs_max_graus: 90.0
+  # ... e só nos instantes em que a LEITURA tem algum hΔB a até fator x espaçamento médio (360°/N_leitura = 20° com
+  # 18 hΔB) da direção de deslocamento D (desde 2026-10-12, após o 4º portão): o FlyWire não tem hΔB com fase entre
+  # 245° e 329° (buraco de 84°) e, com o pico caindo ali, a amplitude ajustada cai sem que a soma vetorial falhe. Regra
+  # dada pela ANATOMIA da leitura, igual para todos os modelos; esses instantes seguem na métrica principal.
+  validade_dist_leitura_fator_espacamento: 1.0
+
+  # MÉTRICA PRINCIPAL (pré-registrada): erro médio em V nos trechos DISCRIMINANTES (|theta| >= 90°,
+  # onde direção atual e de deslocamento diferem muito), média das trajetórias.
+  # Benefício = min(benefício_N, benefício_E), por trajetória:
+  #   benefício_N = erro_N − erro_V nos trechos discriminantes;
+  #   benefício_E = erro_E − erro_V nos trechos com componente LATERAL (theta ∉ {0, 180}; em 0 e 180
+  #                 o espelho não muda nada).
+  # Secundárias: erro em V nos trechos de frente (|theta| <= 45°); correlação de Spearman entre a
+  # amplitude do hΔB e a rapidez (trechos assentados, inclusive parado); validade.
+  discriminantes_abs_min_graus: 90.0
+  frente_abs_max_graus: 45.0
+
+  # SELEÇÃO (igual para todos os modelos): ELEGÍVEL se o pico do hΔB for válido em >= validade_min do
+  # tempo nos trechos EM MOVIMENTO (V) em TODAS as trajetórias de calibração. Entre os elegíveis: menor
+  # erro principal (desempate: maior benefício). Sem elegível: "sem candidato" (falha registrada).
+  selecao:
+    validade_min: 0.9
+
+  # Calibração em duas etapas, MESMA lista e MESMO ruído para todos os modelos (como na P3):
+  # 1) orcamento candidatos aleatórios no espaço abaixo; 2) refino local em volta de top_k centros do
+  # próprio modelo (metade por escore, metade por qualidade = validade e depois erro).
+  # Parâmetros LIVRES (contam para a H4): g_exc, g_inh, g_bussola, entrada_tonica, base_vel, ganho_vel.
+  # g_bussola = ganho das camadas da bússola ideal (EPG e Delta7), separado de g_exc/g_inh: a bússola é
+  # imposta (engenharia) e, com um g_exc único, a recorrência PFNv->PFNv saturava antes de a bússola mover
+  # os PFN (exploração no controle, 2026-10-12). Com isso, g_inh só age nas camadas de velocidade.
+  calibracao:
+    orcamento: 200
+    semente: 20261013
+    espaco:
+      g_exc: {min: 1.0, max: 1000.0, escala: log}
+      g_inh: {min: 1.0, max: 3000.0, escala: log}
+      g_bussola: {min: 1.0, max: 3000.0, escala: log}
+      entrada_tonica: {min: -2.0, max: 2.0, escala: linear}
+      base_vel: {min: 0.0, max: 1.0, escala: linear}      # inibição de repouso dos LNO/SpsP (taxa)
+      ganho_vel: {min: 0.0, max: 1.0, escala: linear}     # desinibição por unidade de v·eixo
+    refino:
+      top_k: 10
+      por_centro: 10
+      sigma_log: 0.3
+      sigma_linear_fracao: 0.1
+      semente: 20261014
+
+  # CONTROLE POSITIVO do protocolo dinâmico = modelo de fasores de Lyu 2022 no simulador: pesos PFN->hΔB
+  # ideais (controle_positivo acima) e SEM recorrência nos PFN (o modelo deles é feedforward). Valida o
+  # aparato (trajetórias, simulador, leitura, métrica); não é um par pareado do conectoma.
+  controle_sem_recorrencia_pfn: "^(PFNd|PFNv)$"
+
+  # PORTÃO (só controle positivo de fasores ideais; nenhum outro modelo roda antes): calibrar o controle
+  # e avaliar nas sementes de VALIDAÇÃO DO DESENHO. Passa se: erro principal <= erro_max_graus,
+  # benefício médio >= beneficio_min_graus, benefício > 0 em >= beneficio_positivo_min_trajetorias e
+  # validade >= selecao.validade_min em cada trajetória. Se falhar, o desenho é revisto (registrar).
+  portao:
+    erro_max_graus: 30.0
+    beneficio_min_graus: 20.0
+    beneficio_positivo_min_trajetorias: 4
+
+  # Convergência numérica: repetir o candidato do portão com dt/2; a decisão não pode mudar e a
+  # diferença no erro principal deve ser <= convergencia_tolerancia_graus.
+  convergencia_tolerancia_graus: 2.0
+
+  congelado:
+    data: "2026-10-13"
+    historico:
+      - data: "2026-10-12"
+        mudanca: "Antes do 1º portão (exploração só no controle, sementes de calibração): interface idealizada
+          (velocidade.modo ideal, bussola.equalizar_por_neuronio, g_bussola); controle dinâmico sem recorrência
+          nos PFN; validade só com rapidez >= 0,6."
+        motivo: "com a interface medida o controle não funcionava (LNO2 assimétrico, LNO1->PFNd, PFNv saturando);
+          opção A aprovada pelo autor. Conectoma e nulos não rodaram."
+      - data: "2026-10-12"
+        mudanca: "Após o 1º PORTÃO (FALHOU: calibração 32,9° com validade 0,95; validação 44,9°, validade mínima
+          0,59, benefício 53,4° em 5/5; dt/2 idêntico): (1) trajetórias BALANCEADAS (cada theta e o parado uma vez
+          por trajetória, trechos 2,5–3,5 s, duração 32 s); (2) controle com MESMO peso total por população de PFN
+          (estático 27,3° -> 24,2°). Limiar do portão (30°) mantido."
+        motivo: "calibração quase sem deslocamento para a direita (+90/+135) e validação cheia deles — erro de
+          25° a 58° conforme a mistura de theta (mesmo sobreajuste da P3); o controle não era soma de fasores
+          correta (40 PFNd pesavam o dobro dos 21 PFNv). Piso estático do controle ~24° (amostragem desigual
+          das fases reais; largura do kernel não resolve: 30° -> 24,2°, 120° -> 19,3°). Conectoma e nulos não rodaram."
+      - data: "2026-10-12"
+        mudanca: "2º PORTÃO (FALHOU por pouco, nada alterado ainda): calibração 23,4° (29 elegíveis); validação
+          erro 29,4° (passa <= 30), benefício 60,6° em 5/5 (passa), Spearman amplitude x rapidez 0,61, validade
+          mínima 0,86 na trajetória 103 (exige 0,9); dt/2 idêntico (Δ 0,002°)."
+        motivo: "registro. A validade e o erro caem nos trechos de RÉ (theta ±135/180) com H ~230–270°: o mesmo ponto
+          fraco do piso estático do controle (ré pura: 45°)."
+      - data: "2026-10-12"
+        mudanca: "Após o 2º portão: calibração com 10 trajetórias (sementes 1–10; antes 1–5). Critérios do portão,
+          espaço, orçamento e validação do desenho inalterados."
+        motivo: "o candidato escolhido tinha validade 0,99 nas 5 de calibração e 0,86 numa de validação: falta
+          cobertura de (theta, H) na calibração, não critério mais leve (opção A aprovada pelo autor; afrouxar a
+          validade foi rejeitado). Conectoma e nulos não rodaram."
+      - data: "2026-10-12"
+        mudanca: "3º PORTÃO (FALHOU no mesmo ponto, nada alterado): só 2 elegíveis em 300 na calibração (10
+          trajetórias); validação: erro 27,2° (passa), benefício 62,8° em 5/5 (passa), Spearman amplitude x
+          rapidez 0,70, validade mínima 0,85 na trajetória 103 (exige 0,9); dt/2 idêntico (Δ 0,015°)."
+        motivo: "registro. A falha de validade se repete nos trechos de RÉ da trajetória 103."
+      - data: "2026-10-12"
+        mudanca: "Após o 3º portão e a leitura dos artigos do Maimon lab: (1) Delta7 da bússola ideal DERIVADO dos pesos
+          EPG->Delta7 medidos (atividade_delta7: derivada; antes von Mises declarado 'oposta'); (2) validade só com
+          |theta| <= 90° (validade_theta_abs_max_graus). Demais critérios, espaço, orçamento e sementes inalterados."
+        motivo: "(1) literatura (Lyu ED3, Lu ED5, Maimon e Abbott 2026): o Δ7 transforma o pico do EPG numa senoide
+          pelos pesos medidos — troca uma suposição por conectoma; (2) Lyu ED Fig. 8: amplitude do hΔB fraca para trás
+          na própria mosca; a ré segue penalizada no erro. Decisão do autor; mudanças posteriores ao 3º portão,
+          registradas como tal. Conectoma e nulos não rodaram."
+      - data: "2026-10-12"
+        mudanca: "4º PORTÃO (FALHOU na validade, nada alterado): 3 elegíveis em 300; validação: erro 28,4° (passa),
+          benefício 61,6° em 5/5 (passa), Spearman 0,71, validade mínima 0,82 (trajetórias 102 e 103); dt/2 idêntico."
+        motivo: "registro. Diagnóstico: a validade cai quando a direção de deslocamento D ~ 270° (ex.: frente com H ~ 270°,
+          amplitude 0,086, erro de fase ainda 19–24°) — é o BURACO das fases dos hΔB no FlyWire (nenhum entre 245° e 329°,
+          84°) somado ao kernel ESTREITO do controle (30°): nenhum hΔB responde quando o pico cai no buraco. Artefato da
+          geometria de leitura x largura do controle, não da soma vetorial."
+      - data: "2026-10-12"
+        mudanca: "Após o 4º portão: validade só nos instantes em que algum hΔB de leitura está a até 1 espaçamento médio
+          (360°/18 = 20°) de D (validade_dist_leitura_fator_espacamento). Demais critérios inalterados."
+        motivo: "artefato do buraco anatômico da leitura (84°); regra pré-especificada pela anatomia, igual para todos;
+          os instantes excluídos seguem no erro. Opção A aprovada pelo autor; 5º portão, mudança posterior ao 4º,
+          registrada como tal. Conectoma e nulos não rodaram."
+      - data: "2026-10-12"
+        mudanca: "5º PORTÃO: PASSOU — 3 elegíveis em 300 na calibração; validação: erro 28,4° (<= 30), benefício 61,6°
+          (benefício_N 61,6°, benefício_E 92,1°) em 5/5, validade mínima 0,95, Spearman amplitude x rapidez 0,71; dt/2
+          idêntico (Δ 0,002°). Fora da leitura: 0–21% do tempo em movimento por trajetória."
+        motivo: "registro. Candidato escolhido: g_exc 73,8, g_inh 66,8, g_bussola 108,2, tônica 1,27, base_vel 0,30,
+          ganho_vel 0,48 (refino). Falta o CONGELAMENTO (decisão do autor) antes da comparação."
+      - data: "2026-10-13"
+        mudanca: "CONGELAMENTO (decisão do autor) com o desenho do 5º portão: trajetórias, condições V/N/E, métricas,
+          elegibilidade, espaço de 6 parâmetros, 200 + 100 candidatos, interface idealizada (velocidade ideal, bússola
+          equalizada, Δ7 derivado), validade (rapidez >= 0,6, |theta| <= 90°, hΔB a <= 20° de D). Libera as sementes
+          201–210 (avaliação final). Comparação: conectoma, controle e 30 nulos de nulos_deslocamento."
+        motivo: "procedimento pré-registrado. Risco declarado ANTES de rodar: só 3/300 candidatos do controle são
+          elegíveis na calibração — conectoma/nulos podem ficar sem candidato (resultado 'sem candidato')."
+
+# ======================================================================================================
+# DIAGNÓSTICO DE MECANISMO (EXPLORATÓRIO, 2026-10-13; NÃO é teste da H1a nem 3ª rodada). Pergunta: ONDE se perde a
+# vantagem estática do conectoma (18,2°) que a dinâmica não reproduziu (rodadas 1 e 2)? Desenho 2×2:
+#   atividade dos PFN: "ideal" (fórmula da análise estática) | "dinamica" (simulada com a interface e os parâmetros do
+#                      candidato do portão da rodada 2, SEM recorrência nos PFN — então IDÊNTICA para todos os modelos)
+#   estágio do hΔB:    "linear" (soma W·PFN instantânea, como na estática) | "dinamico" (neurônio de taxa do simulador,
+#                      com recorrência hΔB->hΔB do próprio modelo; g_exc varrido na MESMA grade para todos)
+# A célula ideal × linear deve reproduzir a análise estática. Mesmas trajetórias de calibração (1–10), condições V e E.
+mecanismo:
+  sementes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  # formas da atividade ideal dos PFN: relu = max(0, v·u)·(1+cos(H−fase))/2 (análise estática);
+  # lu = (1 + 5·max(0, v·u))/6 · (1+cos(H−fase))/2 (Lu et al. 2022, com atividade de repouso)
+  formas_pfn_ideal: [relu, lu]
+  g_exc_hdb: [1, 2, 5, 10, 20, 50, 100, 200, 500]
+  entrada_tonica_hdb: 0.0
+
+# ======================================================================================================
+# MODELO DE PFN COM DOIS COMPARTIMENTOS (rodada 3; src/camada2/compartimentos.py). Regra aprovada em 2026-10-14:
+# sinapse nos NÓDULOS -> compartimento de GANHO; PB, FB e demais -> DIREÇÃO. Peso de cada aresta repartido na proporção
+# medida para o seu PAR DE TIPOS (tabela de sinapses do FlyWire; frações gravadas com checksum em
+# data/processed/sinapses_v783/compartimentos_pfn.json), igual para conectoma e nulos. hΔB segue pontual.
+compartimentos:
+  tipos_dois_compartimentos: [PFNd, PFNv]
+  tipos_pre: [PFNd, PFNv, hDeltaB]          # pré internos ao subcircuito (camadas de entrada: regra abaixo)
+  neuropilo_ganho: "^NO"
+  # Camadas de entrada no compartimento de GANHO: VEL ideal (representa LNO1/LNO2, 100% das sinapses nos nódulos).
+  # EPG e Δ7 (86–99% na PB) ficam na DIREÇÃO. SpsP (97% na PB) não faz parte da interface ideal.
+  camadas_ganho: [VEL]

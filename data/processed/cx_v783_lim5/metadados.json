@@ -1,0 +1,786 @@
+{
+  "gerado_em": "2026-10-11T22:56:20.644093+00:00",
+  "limiar_sinapses": 5,
+  "n_neuronios": 856,
+  "n_arestas": 10655,
+  "n_sinapses": 162016,
+  "n_sinapses_sinal_zero": 0,
+  "variantes_sinal": {
+    "padrao": {
+      "sinapses_excitatorias": 143943,
+      "sinapses_inibitorias": 18073,
+      "sinapses_sinal_zero": 0
+    },
+    "glutamato_excitatorio": {
+      "sinapses_excitatorias": 162016,
+      "sinapses_inibitorias": 0,
+      "sinapses_sinal_zero": 0
+    },
+    "moduladores_excitatorios": {
+      "sinapses_excitatorias": 143943,
+      "sinapses_inibitorias": 18073,
+      "sinapses_sinal_zero": 0
+    },
+    "tiramina_zero": {
+      "sinapses_excitatorias": 142258,
+      "sinapses_inibitorias": 18073,
+      "sinapses_sinal_zero": 1685
+    }
+  },
+  "sinapses_por_cinetica": {
+    "lenta": 1685,
+    "rapida": 160331
+  },
+  "fontes_nt": {
+    "medido_neuronio": 627,
+    "maioria_tipo": 222,
+    "medido_tipo": 7
+  },
+  "correcoes_neurotransmissor": [
+    {
+      "root_id": 720575940617073876,
+      "tipo": "hDeltaJ",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "maioria_tipo"
+    },
+    {
+      "root_id": 720575940634647732,
+      "tipo": "FC2A",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "maioria_tipo"
+    },
+    {
+      "root_id": 720575940634046399,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940633797677,
+      "tipo": "PFGs",
+      "previsto": "serotonin",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940641215104,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940618704043,
+      "tipo": "PFGs",
+      "previsto": "dopamine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940624738234,
+      "tipo": "PFNp",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940612973096,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940625968792,
+      "tipo": "PFGs",
+      "previsto": "dopamine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940617752537,
+      "tipo": "Delta7",
+      "previsto": "acetylcholine",
+      "usado": "glutamate",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940623392949,
+      "tipo": "PFGs",
+      "previsto": "glutamate",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940631483167,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940610219715,
+      "tipo": "PFGs",
+      "previsto": "glutamate",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940621076144,
+      "tipo": "PFGs",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940623154407,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940631725087,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940638678616,
+      "tipo": "PFL2",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940636063204,
+      "tipo": "PFGs",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940617296155,
+      "tipo": "FC2C",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "maioria_tipo"
+    },
+    {
+      "root_id": 720575940628789626,
+      "tipo": "PFGs",
+      "previsto": "dopamine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940622374783,
+      "tipo": "FC2C",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "maioria_tipo"
+    },
+    {
+      "root_id": 720575940630021115,
+      "tipo": "PFGs",
+      "previsto": "serotonin",
+      "usado": "tyramine",
+      "fonte": "medido_tipo"
+    },
+    {
+      "root_id": 720575940615673949,
+      "tipo": "PFGs",
+      "previsto": "serotonin",
+      "usado": "tyramine",
+      "fonte": "medido_tipo"
+    },
+    {
+      "root_id": 720575940644607011,
+      "tipo": "PFNp",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940635467150,
+      "tipo": "PFL2",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940620443764,
+      "tipo": "PFNp",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940645448756,
+      "tipo": "hDeltaJ",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "maioria_tipo"
+    },
+    {
+      "root_id": 720575940639598963,
+      "tipo": "hDeltaJ",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "maioria_tipo"
+    },
+    {
+      "root_id": 720575940632052010,
+      "tipo": "hDeltaC",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940630256402,
+      "tipo": "FC2A",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "maioria_tipo"
+    },
+    {
+      "root_id": 720575940620657140,
+      "tipo": "PFL2",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940625637562,
+      "tipo": "FC2B",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "maioria_tipo"
+    },
+    {
+      "root_id": 720575940622870666,
+      "tipo": "FC2A",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "maioria_tipo"
+    },
+    {
+      "root_id": 720575940606683228,
+      "tipo": "hDeltaJ",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "maioria_tipo"
+    },
+    {
+      "root_id": 720575940617236667,
+      "tipo": "PFGs",
+      "previsto": "dopamine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940627943966,
+      "tipo": "FC2A",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "maioria_tipo"
+    },
+    {
+      "root_id": 720575940626763688,
+      "tipo": "PFL2",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940623937976,
+      "tipo": "PFL2",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940627730206,
+      "tipo": "PFGs",
+      "previsto": "dopamine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940617498688,
+      "tipo": "PFL2",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940611117380,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940620952865,
+      "tipo": "PFL2",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940629922934,
+      "tipo": "PFL2",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940623585255,
+      "tipo": "PFL2",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940624754981,
+      "tipo": "PFL2",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940626306321,
+      "tipo": "PEN_b(PEN2)",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940635153527,
+      "tipo": "PFL2",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940630335596,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940623801125,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940653347830,
+      "tipo": "PFGs",
+      "previsto": "serotonin",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940624222014,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940615783097,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940621825518,
+      "tipo": "PFGs",
+      "previsto": "glutamate",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940622136129,
+      "tipo": "hDeltaK",
+      "previsto": "glutamate",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940641591248,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940625721331,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940607837707,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940631620689,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940626371898,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940616103254,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940641567885,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940622899453,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940632718944,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940606731529,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940623084471,
+      "tipo": "PFGs",
+      "previsto": "serotonin",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940633412971,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940615687380,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940636914287,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940636969182,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940622217654,
+      "tipo": "PFGs",
+      "previsto": "serotonin",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940618787841,
+      "tipo": "PFGs",
+      "previsto": "glutamate",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940619489088,
+      "tipo": "PFGs",
+      "previsto": "serotonin",
+      "usado": "tyramine",
+      "fonte": "medido_tipo"
+    },
+    {
+      "root_id": 720575940627033875,
+      "tipo": "PFGs",
+      "previsto": "glutamate",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940630199759,
+      "tipo": "PFGs",
+      "previsto": "serotonin",
+      "usado": "tyramine",
+      "fonte": "medido_tipo"
+    },
+    {
+      "root_id": 720575940641239181,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940627228328,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940622815123,
+      "tipo": "PFGs",
+      "previsto": "serotonin",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940619574181,
+      "tipo": "PFGs",
+      "previsto": "serotonin",
+      "usado": "tyramine",
+      "fonte": "medido_tipo"
+    },
+    {
+      "root_id": 720575940620197441,
+      "tipo": "PFGs",
+      "previsto": "glutamate",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940653346550,
+      "tipo": "PFGs",
+      "previsto": "serotonin",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940628576250,
+      "tipo": "PFGs",
+      "previsto": "serotonin",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940616040148,
+      "tipo": "PFGs",
+      "previsto": "glutamate",
+      "usado": "tyramine",
+      "fonte": "medido_tipo"
+    },
+    {
+      "root_id": 720575940625902823,
+      "tipo": "PFGs",
+      "previsto": "serotonin",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940624126183,
+      "tipo": "FC2C",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "maioria_tipo"
+    },
+    {
+      "root_id": 720575940641173376,
+      "tipo": "PFGs",
+      "previsto": "glutamate",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940635990640,
+      "tipo": "PFL2",
+      "previsto": "acetylcholine",
+      "usado": "tyramine",
+      "fonte": "medido_neuronio"
+    },
+    {
+      "root_id": 720575940631004728,
+      "tipo": "FC2B",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "maioria_tipo"
+    },
+    {
+      "root_id": 720575940620932813,
+      "tipo": "hDeltaK",
+      "previsto": "serotonin",
+      "usado": "acetylcholine",
+      "fonte": "medido_neuronio"
+    }
+  ],
+  "camadas_entrada": {
+    "ER": {
+      "padrao": "^ER\\d",
+      "n_neuronios": 224,
+      "n_arestas": 3496,
+      "n_sinapses": 30762,
+      "fontes_nt": {
+        "medido_neuronio": 224
+      },
+      "sinapses_por_nt": {
+        "gaba": 30762
+      }
+    },
+    "LNO1": {
+      "padrao": "^LNO1$",
+      "n_neuronios": 4,
+      "n_arestas": 103,
+      "n_sinapses": 3780,
+      "fontes_nt": {
+        "medido_neuronio": 4
+      },
+      "sinapses_por_nt": {
+        "gaba": 3780
+      }
+    },
+    "LNO2": {
+      "padrao": "^LNO2$",
+      "n_neuronios": 2,
+      "n_arestas": 39,
+      "n_sinapses": 3994,
+      "fontes_nt": {
+        "medido_neuronio": 2
+      },
+      "sinapses_por_nt": {
+        "glutamate": 3994
+      }
+    },
+    "SpsP": {
+      "padrao": "^SpsP$",
+      "n_neuronios": 7,
+      "n_arestas": 73,
+      "n_sinapses": 674,
+      "fontes_nt": {
+        "maioria_tipo": 7
+      },
+      "sinapses_por_nt": {
+        "glutamate": 674
+      }
+    }
+  },
+  "config": {
+    "versao_flywire": 783,
+    "tag_anotacoes": "v3.2.0",
+    "padrao_tipos": "^(EPG|PEG|PEN|Delta7|PFN|PFL|hDelta|FC2|PFG)",
+    "camadas_entrada": {
+      "ER": "^ER\\d",
+      "LNO1": "^LNO1$",
+      "LNO2": "^LNO2$",
+      "SpsP": "^SpsP$"
+    },
+    "limiares_sinapses": [
+      1,
+      5
+    ],
+    "sinal_neurotransmissor": {
+      "acetylcholine": 1,
+      "gaba": -1,
+      "glutamate": -1,
+      "tyramine": 1,
+      "dopamine": 0,
+      "serotonin": 0,
+      "octopamine": 0
+    },
+    "cinetica_neurotransmissor": {
+      "acetylcholine": "rapida",
+      "gaba": "rapida",
+      "glutamate": "rapida",
+      "tyramine": "lenta",
+      "serotonin": "lenta",
+      "dopamine": "lenta",
+      "octopamine": "lenta"
+    },
+    "variantes_sinal": {
+      "glutamato_excitatorio": {
+        "glutamate": 1
+      },
+      "moduladores_excitatorios": {
+        "dopamine": 1,
+        "serotonin": 1,
+        "octopamine": 1
+      },
+      "tiramina_zero": {
+        "tyramine": 0
+      }
+    },
+    "modo_neurotransmissor": "medido_depois_maioria",
+    "nt_rapidos": [
+      "acetylcholine",
+      "gaba",
+      "glutamate",
+      "glycine",
+      "histamine"
+    ],
+    "nt_aminas": [
+      "dopamine",
+      "serotonin",
+      "octopamine",
+      "tyramine"
+    ],
+    "nt_por_tipo": {}
+  },
+  "entradas": {
+    "proofread_connections_783.feather": {
+      "url": "https://zenodo.org/records/10676866/files/proofread_connections_783.feather?download=1",
+      "bytes": 852022274,
+      "sha256": "24f960ae3e7d4f8cd30db3b62e99fb5179cc3d1e76d8c155bfb441e9737d3faf"
+    },
+    "proofread_root_ids_783.npy": {
+      "url": "https://zenodo.org/records/10676866/files/proofread_root_ids_783.npy?download=1",
+      "bytes": 1114168,
+      "sha256": "7c7b7e818e9232e5ab64793d52ba20574dbe9da3a6509fbc74193b0f259a01be"
+    },
+    "neuron_annotations.tsv": {
+      "url": "https://raw.githubusercontent.com/flyconnectome/flywire_annotations/v3.2.0/supplemental_files/Supplemental_file1_neuron_annotations.tsv",
+      "bytes": 31720298,
+      "sha256": "b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd"
+    },
+    "_baixado_em": "2026-10-11T00:27:12.034466+00:00"
+  }
+}

@@ -1,0 +1,620 @@
+{
+  "gerado_em": "2026-10-25T19:29:54.500655+00:00",
+  "exploratorio": true,
+  "desenho": {
+    "fonte": {
+      "bucket": "lee-lab_brain-and-nerve-cord-fly-connectome",
+      "conjuntos": {
+        "malecns_09": {
+          "sinapses": {
+            "objeto": "compiled_data/malecns_09/malecns_09_synapses.parquet",
+            "geracao": 1778091166545968,
+            "md5": "6swJgp74V8+j1kpXf1SY2Q==",
+            "colunas": {
+              "pre": "pre",
+              "pos": "post",
+              "neuropilo": "neuropil",
+              "escore": "confidence"
+            }
+          },
+          "meta": {
+            "objeto": "compiled_data/malecns_09/malecns_09_meta.feather",
+            "geracao": 1778087827887849,
+            "md5": "3laSCCvkS0wmjoJD4AZp6g==",
+            "id": "malecns_09_id",
+            "tipo": "cell_type"
+          }
+        },
+        "banc_888": {
+          "sinapses": {
+            "objeto": "compiled_data/banc_888/banc_888_synapses_v3_enriched.parquet",
+            "geracao": 1786578708197684,
+            "md5": "6b9Sia50tiFsg/PdhXNS8A==",
+            "colunas": {
+              "pre": "pre_root_id",
+              "pos": "post_root_id",
+              "neuropilo": "neuropil",
+              "escore": "mean_score"
+            }
+          },
+          "meta": {
+            "objeto": "compiled_data/banc_888/banc_888_meta.feather",
+            "geracao": 1787336614757441,
+            "md5": "jCuTpgjHFj7J2U1o4HVv9A==",
+            "id": "root_id",
+            "tipo": "cell_type"
+          }
+        },
+        "hemibrain_121": {
+          "sinapses": {
+            "objeto": "compiled_data/hemibrain_121/hemibrain_121_synapses.parquet",
+            "geracao": 1777046267463589,
+            "md5": "69ASE9OpCVKds8Cs00OqJA==",
+            "colunas": {
+              "pre": "pre",
+              "pos": "post",
+              "neuropilo": "neuropil",
+              "escore": "confidence"
+            }
+          },
+          "meta": {
+            "objeto": "compiled_data/hemibrain_121/hemibrain_121_meta.feather",
+            "geracao": 1777046243367829,
+            "md5": "X5fZkw3EHfmigoMGwvq0Bg==",
+            "id": "hemibrain_121_id",
+            "tipo": "cell_type"
+          }
+        },
+        "fafb_783": {
+          "sinapses": {
+            "objeto": "compiled_data/fafb_783/fafb_783_synapses.parquet",
+            "geracao": 1788202446221480,
+            "md5": "qJUwkoDyQZKtpsys7Q7/Iw==",
+            "colunas": {
+              "pre": "pre",
+              "pos": "post",
+              "neuropilo": "neuropil",
+              "escore": "confidence"
+            }
+          },
+          "meta": {
+            "objeto": "compiled_data/fafb_783/fafb_783_meta.feather",
+            "geracao": 1787944265562460,
+            "md5": "jsHqjM9oxYq/hdPKDX837A==",
+            "id": "fafb_783_id",
+            "tipo": "cell_type"
+          }
+        }
+      }
+    },
+    "tipos_pos": [
+      "PFNd",
+      "PFNv",
+      "hDeltaB"
+    ],
+    "pares": [
+      [
+        "Delta7",
+        "PFNd"
+      ],
+      [
+        "Delta7",
+        "PFNv"
+      ],
+      [
+        "EPG",
+        "PFNd"
+      ],
+      [
+        "EPG",
+        "PFNv"
+      ],
+      [
+        "PFNd",
+        "PFNd"
+      ],
+      [
+        "PFNv",
+        "PFNv"
+      ],
+      [
+        "PFNd",
+        "PFNv"
+      ],
+      [
+        "PFNv",
+        "PFNd"
+      ],
+      [
+        "PFNd",
+        "hDeltaB"
+      ],
+      [
+        "PFNv",
+        "hDeltaB"
+      ],
+      [
+        "hDeltaB",
+        "hDeltaB"
+      ],
+      [
+        "hDeltaB",
+        "PFNd"
+      ],
+      [
+        "hDeltaB",
+        "PFNv"
+      ],
+      [
+        "LNO2",
+        "PFNd"
+      ],
+      [
+        "LNO1",
+        "PFNv"
+      ],
+      [
+        "LNO1",
+        "PFNd"
+      ],
+      [
+        "SpsP",
+        "PFNd"
+      ]
+    ],
+    "neuropilos": {
+      "PB": "^PB",
+      "NO": "^NO",
+      "FB": "^FB",
+      "EB": "^EB"
+    },
+    "minimo_sinapses_por_neuronio": 2,
+    "extrato": "data/raw_local/leelab_compiled/extratos",
+    "saida": "resultados/separacao_flywire_hemibrain/C1_quatro_conectomas_pb_no"
+  },
+  "commit_git": "445ef8086f04d4816825d172412595274f1080c9",
+  "extratos": {
+    "malecns_09": {
+      "conjunto": "malecns_09",
+      "objeto": "compiled_data/malecns_09/malecns_09_synapses.parquet",
+      "geracao": 1778091166545968,
+      "md5_objeto_gcs": "6swJgp74V8+j1kpXf1SY2Q==",
+      "linhas_objeto": 301131971,
+      "row_groups": 3012,
+      "linhas_extrato": 116372,
+      "sha256_extrato": "aff3953543e3716b89bbed46a53070b8b5c511d9ea703d44ef67611060e7374a",
+      "n_pos_alvo": 79,
+      "extraido_em": "2026-10-25T19:18:28.589544+00:00"
+    },
+    "banc_888": {
+      "conjunto": "banc_888",
+      "objeto": "compiled_data/banc_888/banc_888_synapses_v3_enriched.parquet",
+      "geracao": 1786578708197684,
+      "md5_objeto_gcs": "6b9Sia50tiFsg/PdhXNS8A==",
+      "linhas_objeto": 198816365,
+      "row_groups": 1989,
+      "linhas_extrato": 51271,
+      "sha256_extrato": "54d64d383e07adf147ccfc32e146b2f65c9ec312f4f70e6ce309801f792fe4a1",
+      "n_pos_alvo": 82,
+      "extraido_em": "2026-10-25T19:28:27.984616+00:00"
+    },
+    "hemibrain_121": {
+      "conjunto": "hemibrain_121",
+      "objeto": "compiled_data/hemibrain_121/hemibrain_121_synapses.parquet",
+      "geracao": 1777046267463589,
+      "md5_objeto_gcs": "69ASE9OpCVKds8Cs00OqJA==",
+      "linhas_objeto": 41466703,
+      "row_groups": 40,
+      "linhas_extrato": 105543,
+      "sha256_extrato": "1a15a366253f3aa0f1c7df554adb6c2a0b3bc8dd272311fca0b4c353114bf013",
+      "n_pos_alvo": 79,
+      "extraido_em": "2026-10-25T19:10:29.434643+00:00"
+    },
+    "fafb_783": {
+      "conjunto": "fafb_783",
+      "objeto": "compiled_data/fafb_783/fafb_783_synapses.parquet",
+      "geracao": 1788202446221480,
+      "md5_objeto_gcs": "qJUwkoDyQZKtpsys7Q7/Iw==",
+      "linhas_objeto": 55595125,
+      "row_groups": 556,
+      "linhas_extrato": 59148,
+      "sha256_extrato": "f738c1eb0661f41591d32c3275a9a430e1e0c8aed9594d68a37cb0511577e14c",
+      "n_pos_alvo": 79,
+      "extraido_em": "2026-10-25T19:14:15.271121+00:00"
+    }
+  },
+  "diagnostico": {
+    "malecns_09": {
+      "ids_com_tipos_conflitantes": 0,
+      "n_neuronios_por_tipo": {
+        "Delta7": 42,
+        "EPG": 46,
+        "LNO1": 4,
+        "LNO2": 2,
+        "PFNd": 40,
+        "PFNv": 20,
+        "SpsP": 4,
+        "hDeltaB": 19
+      },
+      "nomes_brutos_por_canonico": {
+        "PB": [
+          "PB"
+        ],
+        "NO": [
+          "NO"
+        ],
+        "FB": [
+          "FB"
+        ],
+        "EB": [],
+        "outro": [
+          "AB",
+          "ATL",
+          "CentralBrain-unspecified",
+          "IB"
+        ]
+      },
+      "escore_quantis": {
+        "0.0": 0.7,
+        "0.05": 0.746,
+        "0.5": 0.932,
+        "0.95": 0.973,
+        "1.0": 0.991
+      },
+      "sinapses_extrato": 116372,
+      "pos_sem_tipo": 0
+    },
+    "banc_888": {
+      "ids_com_tipos_conflitantes": 115,
+      "n_neuronios_por_tipo": {
+        "Delta7": 40,
+        "EPG": 45,
+        "LNO1": 4,
+        "LNO2": 2,
+        "PFNd": 39,
+        "PFNv": 23,
+        "SpsP": 4,
+        "hDeltaB": 20
+      },
+      "nomes_brutos_por_canonico": {
+        "PB": [
+          "PB"
+        ],
+        "NO": [
+          "NO"
+        ],
+        "FB": [
+          "FB"
+        ],
+        "EB": [
+          "EB"
+        ],
+        "outro": [
+          "ATL",
+          "CRE",
+          "IB",
+          "ICL",
+          "VES",
+          "outside"
+        ]
+      },
+      "escore_quantis": {
+        "0.0": 0.0543,
+        "0.05": 0.072,
+        "0.5": 0.12,
+        "0.95": 0.1879,
+        "1.0": 0.3315
+      },
+      "sinapses_extrato": 51271,
+      "pos_sem_tipo": 0
+    },
+    "hemibrain_121": {
+      "ids_com_tipos_conflitantes": 0,
+      "n_neuronios_por_tipo": {
+        "Delta7": 42,
+        "EPG": 44,
+        "LNO1": 4,
+        "LNO2": 2,
+        "PFNd": 40,
+        "PFNv": 20,
+        "SpsP": 4,
+        "hDeltaB": 19
+      },
+      "nomes_brutos_por_canonico": {
+        "PB": [
+          "PB",
+          "PB(L1)",
+          "PB(L2)",
+          "PB(L3)",
+          "PB(L4)",
+          "PB(L5)",
+          "PB(L6)",
+          "PB(L7)",
+          "PB(L8)",
+          "PB(L9)",
+          "PB(R1)",
+          "PB(R2)",
+          "PB(R3)",
+          "PB(R4)",
+          "PB(R5)",
+          "PB(R6)",
+          "PB(R7)",
+          "PB(R8)",
+          "PB(R9)"
+        ],
+        "NO": [
+          "NO",
+          "NO1",
+          "NO2",
+          "NO3"
+        ],
+        "FB": [
+          "FB",
+          "FB-column3",
+          "FBl1",
+          "FBl2",
+          "FBl3",
+          "FBl4",
+          "FBl5",
+          "FBl6"
+        ],
+        "EB": [],
+        "outro": [
+          "ATL",
+          "ICL",
+          "LAL",
+          "SPS",
+          "mALT"
+        ]
+      },
+      "escore_quantis": {
+        "0.0": 0.5,
+        "0.05": 0.76,
+        "0.5": 0.962,
+        "0.95": 0.994,
+        "1.0": 1.0
+      },
+      "sinapses_extrato": 105543,
+      "pos_sem_tipo": 0
+    },
+    "fafb_783": {
+      "ids_com_tipos_conflitantes": 0,
+      "n_neuronios_por_tipo": {
+        "Delta7": 42,
+        "EPG": 47,
+        "LNO1": 4,
+        "LNO2": 2,
+        "PFNd": 40,
+        "PFNv": 21,
+        "SpsP": 7,
+        "hDeltaB": 18
+      },
+      "nomes_brutos_por_canonico": {
+        "PB": [
+          "PB"
+        ],
+        "NO": [
+          "NO"
+        ],
+        "FB": [
+          "FB"
+        ],
+        "EB": [
+          "EB"
+        ],
+        "outro": [
+          "ATL",
+          "IB",
+          "ICL",
+          "VES",
+          "meshes",
+          "outside_neuropil"
+        ]
+      },
+      "escore_quantis": {
+        "0.0": 51.0,
+        "0.05": 67.0,
+        "0.5": 142.0,
+        "0.95": 162.0,
+        "1.0": 182.0
+      },
+      "sinapses_extrato": 59148,
+      "pos_sem_tipo": 0
+    }
+  },
+  "razao_sobre_fafb_pares": {
+    "malecns_09": {
+      "FB": {
+        "mediana": 1.1951307996316614,
+        "n_pares": 6,
+        "min": 0.8011924342105264,
+        "max": 2.236111111111111
+      },
+      "NO": {
+        "mediana": 3.0574950690335303,
+        "n_pares": 7,
+        "min": 2.3221362977283713,
+        "max": 4.955242966751918
+      },
+      "PB": {
+        "mediana": 3.2811380844393225,
+        "n_pares": 6,
+        "min": 1.8121621621621622,
+        "max": 8.882352941176471
+      }
+    },
+    "banc_888": {
+      "FB": {
+        "mediana": 0.6912023166776018,
+        "n_pares": 8,
+        "min": 0.2151505743557901,
+        "max": 22.995169082125603
+      },
+      "NO": {
+        "mediana": 1.2249983605482326,
+        "n_pares": 7,
+        "min": 0.8455106766143555,
+        "max": 18.831521739130437
+      },
+      "PB": {
+        "mediana": 1.0219480872446323,
+        "n_pares": 6,
+        "min": 0.3311003311003311,
+        "max": 1.6938745278127547
+      }
+    },
+    "hemibrain_121": {
+      "FB": {
+        "mediana": 0.8369386866494897,
+        "n_pares": 6,
+        "min": 0.7864834392718835,
+        "max": 1.537162162162162
+      },
+      "NO": {
+        "mediana": 2.0,
+        "n_pares": 7,
+        "min": 1.6702801461632155,
+        "max": 3.629156010230179
+      },
+      "PB": {
+        "mediana": 4.54268653109781,
+        "n_pares": 6,
+        "min": 2.450941526263627,
+        "max": 9.411764705882353
+      }
+    }
+  },
+  "razao_sobre_fafb_entrada_total": {
+    "malecns_09": {
+      "FB": {
+        "mediana": 2.522037914691943,
+        "n_pares": 3,
+        "min": 1.3340839238792899,
+        "max": 2.763253012048193
+      },
+      "NO": {
+        "mediana": 3.0390640440528296,
+        "n_pares": 2,
+        "min": 2.948409657022418,
+        "max": 3.1297184310832415
+      },
+      "PB": {
+        "mediana": 2.8730654443511794,
+        "n_pares": 2,
+        "min": 2.6102497846683894,
+        "max": 3.13588110403397
+      },
+      "outro": {
+        "mediana": 0.5345666991236612,
+        "n_pares": 3,
+        "min": 0.39698630136986307,
+        "max": 27.473684210526315
+      }
+    },
+    "banc_888": {
+      "EB": {
+        "mediana": 0.007737656595431098,
+        "n_pares": 1,
+        "min": 0.007737656595431098,
+        "max": 0.007737656595431098
+      },
+      "FB": {
+        "mediana": 1.2711143516830723,
+        "n_pares": 3,
+        "min": 0.3798245083207262,
+        "max": 7.023048716605553
+      },
+      "NO": {
+        "mediana": 1.3568399658972012,
+        "n_pares": 2,
+        "min": 1.2583869973424862,
+        "max": 1.4552929344519165
+      },
+      "PB": {
+        "mediana": 1.266038003988796,
+        "n_pares": 2,
+        "min": 0.8074383268181717,
+        "max": 1.7246376811594202
+      },
+      "outro": {
+        "mediana": 1.4195949970220372,
+        "n_pares": 3,
+        "min": 1.2763088907197961,
+        "max": 3.3923076923076927
+      }
+    },
+    "hemibrain_121": {
+      "FB": {
+        "mediana": 2.143601895734597,
+        "n_pares": 3,
+        "min": 1.1631563022533642,
+        "max": 2.390963855421687
+      },
+      "NO": {
+        "mediana": 2.272769933167283,
+        "n_pares": 2,
+        "min": 2.2197068403908795,
+        "max": 2.325833025943686
+      },
+      "PB": {
+        "mediana": 4.6031343778973755,
+        "n_pares": 2,
+        "min": 3.674633936261843,
+        "max": 5.531634819532908
+      },
+      "outro": {
+        "mediana": 0.14958904109589044,
+        "n_pares": 3,
+        "min": 0.017526777020447908,
+        "max": 1.165991902834008
+      }
+    }
+  },
+  "Q_relativo_ao_FB": {
+    "malecns_09": {
+      "PB": 2.7454217441727446,
+      "NO": 2.558293259596229
+    },
+    "banc_888": {
+      "PB": 1.4785079022258263,
+      "NO": 1.7722717806219535
+    },
+    "hemibrain_121": {
+      "PB": 5.427741127947511,
+      "NO": 2.389661311997161
+    }
+  },
+  "calibracao_A3": {
+    "FB": {
+      "A3_hemibrain_sobre_flywire": 0.9412925696594427,
+      "C1_hemibrain121_sobre_fafb783": 0.8369386866494897,
+      "dentro_15pct": true
+    },
+    "NO": {
+      "A3_hemibrain_sobre_flywire": 1.8956085319949811,
+      "C1_hemibrain121_sobre_fafb783": 2.0,
+      "dentro_15pct": true
+    },
+    "PB": {
+      "A3_hemibrain_sobre_flywire": 4.676785540013013,
+      "C1_hemibrain121_sobre_fafb783": 4.54268653109781,
+      "dentro_15pct": true
+    }
+  },
+  "calibrado": true,
+  "classificacao": {
+    "PB": {
+      "malecns_09": "como_hemibrain",
+      "banc_888": "como_flywire"
+    },
+    "NO": {
+      "malecns_09": "como_hemibrain",
+      "banc_888": "como_hemibrain"
+    }
+  },
+  "caso_por_neuropilo": {
+    "PB": "ii",
+    "NO": "i"
+  },
+  "nota": null
+}
