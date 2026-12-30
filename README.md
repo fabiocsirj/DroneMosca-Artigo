@@ -72,4 +72,18 @@ Os dados em `data/` e parte de `resultados/` derivam de conectomas públicos. Ao
 - **Male CNS v0.9** (FlyEM/Janelia): Berg et al. 2026.
 - **FlyWire v783**: Dorkenwald et al. 2024, *Nature* 634:124; tipos celulares de Schlegel et al. 2024, *Nature* 634:139; sinapses de Buhmann et al. 2021.
 
-O autor ainda não definiu uma licença de reúso para o código e os textos deste repositório.
+## Licenças
+
+| Conteúdo | Licença |
+|---|---|
+| Código e configurações: `src/`, `scripts/`, `tests/`, `config/` | [MIT](LICENSE) |
+| Textos, figuras e resultados: `artigo/`, `docs/`, `protocolos_congelados/`, `resultados/`, `README.md` e `REGISTRO.md` | [CC BY 4.0](LICENSE-CC-BY-4.0.txt) |
+| Dados derivados dos conectomas: `data/` | Licenças das fontes originais, acima. A contribuição do autor está sob CC BY 4.0 |
+
+As licenças do autor não alteram os direitos sobre o material de terceiros. Isso vale também para os trechos dos conectomas reproduzidos em
+`resultados/`.
+
+## Versões
+
+- **v1.1:** acrescenta as licenças. Dados, código e resultados são os mesmos da v1.0.
+- **v1.0:** primeira publicação.
