@@ -69,8 +69,19 @@ daquele repositório. Por isso:
 Os dados em `data/` e parte de `resultados/` derivam de conectomas públicos. Ao reutilizá-los, cite as fontes originais e siga as licenças delas:
 
 - **Hemibrain v1.2** (CC BY): Scheffer et al. 2020, *eLife* 9:e57443.
-- **Male CNS v0.9** (FlyEM/Janelia): Berg et al. 2026.
-- **FlyWire v783**: Dorkenwald et al. 2024, *Nature* 634:124; tipos celulares de Schlegel et al. 2024, *Nature* 634:139; sinapses de Buhmann et al. 2021.
+- **Male CNS v0.9** ([CC BY 4.0](https://male-cns.janelia.org/download/)): Berg et al. 2026, *Cell* 189:5504.
+- **FlyWire v783**, conexões ([CC BY 4.0](https://zenodo.org/records/10676866)): Dorkenwald et al. 2024, *Nature* 634:124; sinapses de Buhmann et al. 2021.
+- **FlyWire v783**, anotações ([sem licença declarada](https://github.com/flyconnectome/flywire_annotations/tree/v3.2.0)): Schlegel et al. 2024, *Nature* 634:139.
+
+### Pontos em aberto sobre as licenças
+
+Consulta às fontes em 30/12/2026:
+
+- **Anotações do FlyWire.** O repositório `flywire_annotations`, de onde vêm os tipos celulares e os demais atributos dos neurônios, não declara
+  licença. Ele pede apenas a citação dos artigos. Antes de redistribuir as colunas derivadas dele, como as de
+  `data/processed/cx_v783_lim5/neuronios.csv`, consulte os autores.
+- **Versão do Male CNS.** A página oficial declara CC BY 4.0 para o conjunto Male CNS, mas hoje descreve os arquivos da v1.0. Não encontramos um
+  aviso específico para a v0.9, usada aqui.
 
 ## Licenças
 
@@ -85,5 +96,6 @@ As licenças do autor não alteram os direitos sobre o material de terceiros. Is
 
 ## Versões
 
+- **Depois da v1.1:** só este README mudou, com o detalhamento das licenças das fontes.
 - **v1.1:** acrescenta as licenças. Dados, código e resultados são os mesmos da v1.0.
 - **v1.0:** primeira publicação.
