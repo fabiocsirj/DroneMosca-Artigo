@@ -1,17 +1,24 @@
-"""Recalcula as Tabelas 2 a 6 do artigo e a Tabela S3 do suplemento a partir dos dados arquivados. Não simula nada.
+"""Recalcula as Tabelas 2 a 8 do artigo e a Tabela S3 do suplemento a partir dos dados arquivados. Não simula nada.
 
   python scripts/tabelas_artigo.py          # imprime e grava artigo/tabelas/*.csv
 
-O procedimento de cada tabela está na seção S3 do suplemento. Nos dados, `leitura = L3` é a leitura anatômica,
-`comparacao = B` é a recalibração individual (sem relação com a rede B) e a família `medida` é a rede D.
+O procedimento das Tabelas 2 a 6 e S3 está na seção S3 do suplemento, e o das Tabelas 7 e 8, nas seções S9 e S10. Nos dados,
+`leitura = L3` é a leitura anatômica, `comparacao = B` é a recalibração individual (sem relação com a rede B) e a família
+`medida` é a rede D.
+
+Nas Tabelas 3, 7 e 8, os valores pontuais (erro de D, medianas, ganhos, contagens e frações) são recalculados a partir dos erros
+por rede e conferidos com as decisões registradas. Os IC95%, os valores-p de Holm e as classes vêm das decisões registradas, pois
+dependem de reamostragens já feitas.
 """
 import json
+import math
 from pathlib import Path
 
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
 FINAL, EXT = RAIZ / "resultados/interface_fiacao/final", RAIZ / "resultados/generalizacao_soma"
+CALIB, ANG = RAIZ / "resultados/calibracao_direcional", RAIZ / "resultados/controle_fase"
 SAIDA = RAIZ / "artigo/tabelas"
 CJ = {"hemibrain": "Hemibrain", "malecns": "Male CNS"}
 FAM = {"pesos_embaralhados": "Embaralhamento global", "religado_graus": "Religação por graus",
@@ -19,6 +26,14 @@ FAM = {"pesos_embaralhados": "Embaralhamento global", "religado_graus": "Religa�
 UNI = {"uniforme_global": "Uniforme global", "uniforme_blocos": "Uniforme por par de tipos"}
 SEMENTES_INTERVENCAO = range(19621, 19641)
 LEITURAS = {"L3": "Leitura anatômica", "linear_otimo": "Decodificador livre"}
+METRICAS = {"erro_geral": "Grade multidirecional", "erro_cruzeiro": "Cruzeiro frontal"}
+OBJETIVOS = {"missao": "Original", "equilibrado": "Equilibrado", "relativo": "Relativo"}   # sem as variantes de sensibilidade
+
+def conferir(recalculado: float, registrado: float, o_que: str) -> float:
+    """Os CSVs e JSONs registrados guardam cerca de 9 algarismos significativos."""
+    if not math.isclose(recalculado, registrado, rel_tol=1e-6, abs_tol=1e-5):
+        raise AssertionError(f"{o_que}: recalculado {recalculado!r}, registrado {registrado!r}")
+    return recalculado
 
 
 def composicao() -> pd.DataFrame:
@@ -110,14 +125,77 @@ def limite(d: pd.DataFrame) -> pd.DataFrame:
                          "limite_inferior": 100 * (x["magnitude_tras"] - 1).abs(), "erro_observado": x["erro_tras"], "erro_angular": x["angulo_tras"]})
 
 
+def calibracao() -> pd.DataFrame:
+    """Tabela 7: ganhos de D com os objetivos de calibração original, equilibrado e relativo (seção S9)."""
+    d = pd.read_csv(CALIB / "redes.csv.gz")
+    reg = pd.read_csv(CALIB / "tabela_contrastes.csv").set_index(["objetivo", "metrica", "conjunto", "familia"])
+
+    def erros_de(o, c, f, m):
+        return d[(d["objetivo"] == o) & (d["conjunto"] == c) & (d["familia"] == f)].set_index("semente")[m].sort_index()
+
+    r = []
+    for o, rot_o in OBJETIVOS.items():
+        for m, rot_m in METRICAS.items():
+            for c, nome in CJ.items():
+                med = conferir(float(erros_de(o, c, "medida", m).iloc[0]), reg.loc[(o, m, c, next(iter(FAM))), "erro_D"], f"D {o} {m} {c}")
+                for f, rot in FAM.items():
+                    q, x = reg.loc[(o, m, c, f)], erros_de(o, c, f, m)
+                    assert len(x) == q["n"] == 200, "faltam redes"
+                    z = {"objetivo": rot_o, "metrica": rot_m, "conjunto": nome, "rede": rot, "D": med,
+                         "mediana_controles": conferir(x.median(), q["mediana_controles"], f"mediana {o} {m} {c} {f}"),
+                         "ganho": conferir(x.median() - med, q["ganho_pp"], f"ganho {o} {m} {c} {f}"), "ic_inf": q["ic95_inf"], "ic_sup": q["ic95_sup"],
+                         "iguais_ou_menores": int(conferir(int((x <= med).sum()), q["k"], f"k {o} {m} {c} {f}")), "p_holm": q["p_holm"], "classe": q["classe"]}
+                    if o != "missao":   # mudança do ganho em relação ao objetivo original, com as mesmas redes nos dois objetivos
+                        x0, d0 = erros_de("missao", c, f, m), float(erros_de("missao", c, "medida", m).iloc[0])
+                        assert x0.index.equals(x.index), "as redes dos dois objetivos não são as mesmas"
+                        g0 = x0.median() - d0
+                        z |= {"mudanca": conferir(z["ganho"] - g0, q["mudanca_pp"], f"mudança {o} {m} {c} {f}"), "mudanca_ic_inf": q["mudanca_inf"],
+                              "mudanca_ic_sup": q["mudanca_sup"], "parcela": conferir(z["ganho"] / g0, q["fracao_mantida"], f"parcela {o} {m} {c} {f}"),
+                              "parcela_ic_inf": q["fracao_inf"], "parcela_ic_sup": q["fracao_sup"], "classe_mudanca": q["classe_mudanca"]}
+                    r.append(z)
+    return pd.DataFrame(r)
+
+
+def controle_angular() -> pd.DataFrame:
+    """Tabela 8: contrastes registrados do controle angular de 30° (seção S10). Q1 = angular − D, Q2 = referência − D,
+    Q3 = referência − angular e Q4 = Q3/Q2."""
+    d = pd.read_csv(ANG / "redes.csv.gz")
+    d = d[d["comparacao"] == "B"]
+    dec = json.loads((ANG / "decisao.json").read_text(encoding="utf-8"))
+    assert all(dec["conferencias"].values()), "conferências registradas não aprovadas"
+    r = []
+    for m, reg in dec["decisoes"]["principal"].items():      # ordem registrada: cruzeiro frontal e grade multidirecional
+        rot_m = METRICAS[m]
+        for c, nome in CJ.items():
+            x, q = d[d["conjunto"] == c], reg["por_conjunto"][c]
+            med = float(x.loc[x["familia"] == "medida", m].iloc[0])
+            ang, ref = (x.loc[x["familia"] == f, m] for f in ("angular", "referencia"))
+            z = {"metrica": rot_m, "conjunto": nome, "D": conferir(med, q["Q1_D_contra_angular"]["D"], f"D {m} {c}"),
+                 "mediana_angular": ang.median(), "mediana_referencia": ref.median()}
+            for k, v, s in (("Q1", ang, "Q1_D_contra_angular"), ("Q2", ref, "Q2_D_contra_referencia")):
+                assert len(v) == q[s]["n"] == 200, "faltam redes"
+                z |= {k: conferir(v.median() - med, q[s]["ganho"], f"{k} {m} {c}"), f"{k}_ic_inf": q[s]["ic95"][0], f"{k}_ic_sup": q[s]["ic95"][1],
+                      f"{k}_iguais_ou_menores": int(conferir(int((v <= med).sum()), q[s]["nulos_ate_D"], f"{k} k {m} {c}")),
+                      f"{k}_p_holm": q[s]["p_holm"], f"{k}_classe": q[s]["classe"]}
+            q3, q4 = q["Q3_referencia_menos_angular"], q["Q4_fracao_explicada"]
+            delta = conferir(ref.median() - ang.median(), q3["delta"], f"Q3 {m} {c}")
+            z |= {"Q3": delta, "Q3_ic_inf": q3["ic95_delta"][0], "Q3_ic_sup": q3["ic95_delta"][1],
+                  "Q3_classe": q3["classe"], "Q4": conferir(delta / z["Q2"], q4["fracao"], f"Q4 {m} {c}"), "Q4_ic_inf": q4["ic95"][0], "Q4_ic_sup": q4["ic95"][1],
+                  "leitura": q["leitura"], "leitura_geral": reg["leitura_geral"]}
+            r.append(z)
+    return pd.DataFrame(r)
+
+
 def main() -> None:
     d = principal()
     SAIDA.mkdir(parents=True, exist_ok=True)
     pd.set_option("display.width", 250, "display.max_columns", 40)
     for nome, t in (("tabela2_composicao", composicao()), ("tabela3_erros", erros(d)), ("tabela4_decodificador", decodificador()),
-                    ("tabela5_rapidez", rapidez(d)), ("tabela6_intervencoes", intervencoes()), ("tabelaS3_limite", limite(d))):
+                    ("tabela5_rapidez", rapidez(d)), ("tabela6_intervencoes", intervencoes()), ("tabelaS3_limite", limite(d)),
+                    ("tabela7_calibracao", calibracao()), ("tabela8_controle_angular", controle_angular())):
         t.to_csv(SAIDA / f"{nome}.csv", index=False, float_format="%.6g")
-        print(f"\n== {nome}\n{t.round(3).T.to_string(header=False)}" if len(t.columns) > 9 else f"\n== {nome}\n{t.round(3).to_string(index=False)}")
+        transpor = len(t.columns) > 9 and len(t) <= 14    # tabelas largas e curtas ficam mais legíveis transpostas
+        print(f"\n== {nome}\n{t.round(3).T.to_string(header=False)}" if transpor else f"\n== {nome}\n{t.round(3).to_string(index=False)}")
 
 
 if __name__ == "__main__":

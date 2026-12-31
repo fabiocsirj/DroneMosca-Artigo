@@ -1,0 +1,146 @@
+# CONTROLE ANGULAR DAS CONTAGENS PFN → hΔB — experimento 2.3 do artigo 1 (Agente B2, nuvem, 2026-12-31; docs/controle_fase_protocolo.md).
+# Pergunta (entregas/artigo_1/discussao.tex, sec. disc-conectividade): quanto da vantagem das contagens sinápticas individuais de D se explica
+# pela organização angular, isto é, pela relação entre contagem e diferença de fase anatômica entre o PFN de origem e o hΔB de destino?
+# Registrado ANTES de calcular qualquer erro das fiações deste protocolo. Ver `ja_visto` e `historico`.
+status: registrado
+saida: resultados/controle_fase
+conjuntos: [hemibrain, malecns]          # Hemibrain v1.2 e Male CNS v0.9, os mesmos circuitos de D da análise principal (lim5)
+
+# Tudo o que não é a fiação vem da análise principal, sem alteração: interface_nulos (circuito, ponto de operação, 9 opções de entrada,
+# leitura L3 de 12 parâmetros, ajuste com as sementes 15001–15040 e seleção com 15041–15080, grades de avaliação) e interface_prospectiva
+# (posição, Holm, bootstrap do ganho, classes). A execução confere estes sha256 e recusa qualquer diferença.
+herda:
+  config/interface_fiacao.yaml: 6e1010f37a72160d59ed3f2ca33ba20c9458abe3bfe9045d33c6b59ac143aa9d
+  config/interface_soma.yaml: f3f8f92d4bac57f027b8d1900fc72abfaf768556e7d13e9530713747c8468505
+  config/erro_distancia.yaml: 589a4cfba1ccf9cf69d9bbecbde482d1885822f7a572212944c6f14c62a97bd9
+  config/etapa3.yaml: 620d21349d445a5aed53cd4ea018fafdd32e94190d69ef3844563b0fc6fe449e
+  config/hemibrain.yaml: 1e58920dd9aa0df444c2917ec05047ae46d7bdd0a16e98860ac13d7b3101688b
+  config/malecns.yaml: f90cf50f7a16de4e1fd07065b29b2d165ff75d19afc51fc1184731ac6318369a
+  config/simulador.yaml: cf88b85d1bac86b6fc62816edf9a1265f73b18f664a5ec9a088b548675976f62
+  config/h2.yaml: 80a698e7a2c594155cfe0ed76059f9db7561dacd708cef37830a5f6e9d035a47
+  data/processed/cx_hemibrain_lim5/arestas.csv: 45299d4038003c73f69256c7f406f763a3fb9ce2ade0ec181603d2b3362d22c4
+  data/processed/cx_hemibrain_lim5/neuronios.csv: 208529ec43dba686de500d4e031472907376a58289b622cc25f968bd321e24f0
+  data/processed/cx_hemibrain_lim5/compartimentos_pfn.json: 9096eea9cd2beb1607304898bd033c87f106f051a75011bbed9e79362c12f431
+  data/processed/cx_malecns_lim5/arestas.csv: bff8c1b15fef651d92dfd1816f1bddbd0010a9fcdfdcf0b3dc5ef044c50bc74c
+  data/processed/cx_malecns_lim5/neuronios.csv: b0bb874d0f72a3e09e6c48e43895f8ee5fa462c0c75a59dc106c985270e66383
+  data/processed/cx_malecns_lim5/compartimentos_pfn.json: c936f2de4d3dd0cc9e6a53dcd56b3764d4322b6f4d2433f6ca990174aea319b6
+  data/processed/fases_hemibrain/fases_fb.csv: ac3dae5ea17dfb1095d81ce314b4ba7394020aad43bc7bb6bf88efb3921db002
+  data/processed/fases_malecns/fases_fb.csv: f41f112521662250553c290740d8d12bf4f617c7fb8a9b081b9c7e5cbdeab4f6
+  src/camada1/modelos_nulos.py: 0c04347bd4bd010be497f7872e9bf726286d524dcbc1343bd4ba6a21c98dd112
+  src/camada2/circuito.py: a88c6829490233afae818d090d2ed6f24682ef844add4eda2921ac2b0f779f28
+  src/camada2/etapa3_entradas.py: 0d87160eaa63b78cec4a009620da5ff8d63e6f3ee153659f68957b4ef297c9a5
+  src/camada2/etapa3_deslocamento.py: d7f8f7703a3b797d3a4dbabfe3577cd2e1b744069f4e5b68a67d66a31f6beebc
+  src/camada2/h2_substrato.py: 59dbb0cb3d3402dd434f9086e2e7d055ad49af7bd8c903e1cfbe822d606176f8
+  src/camada2/interface_soma.py: 261f12fec02d9f6cce12ddf863400c393e658e02811cbcd8bf5f14b3c903b80e
+  src/camada2/interface_leitura.py: 504e7947e0357cf4b7d8e36e4bf5dab59e587cb1195a26670471c0673e72154e
+  src/camada2/interface_comparacao.py: 99deebdc6bee20bd93d2dc7193ef58a01b256ebca0b0d19cda2abe02ba40c98d
+  src/camada2/interface_nulos.py: 2794e425fc93508c6ecc63921b3e761e6885c7df3b409c56e4d19c32e125790a
+  src/camada2/interface_prospectiva.py: 6e0a202502fb0589d394a35a06373014451e0d46cd400edc130e5e31478d1803
+  src/camada2/interface_pareada.py: bfff6ae7a903be60bf83701dca5080018052c63d5ccde7dcea08f23c2c457b8c
+  src/camada2/modelo_taxa.py: 11baaa8181bc1eba02233bb1c2eb298f84d74267f78919d925a4c33fddef8940
+  src/camada2/retorno_reto.py: f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36
+  resultados/interface_fiacao/final/regime.csv.gz: ccd080f56bc7533cb51a8b6313511161a4fa8093109a4d4d5c99dd9190409514
+
+# ------------------------------------------------------------------------------------------------ o que é permutado
+bloco:
+  origem: "^PFN[dv]$"                    # PFNd e PFNv
+  destino: "^hDeltaB$"
+  # Só as arestas PFN → hΔB presentes em D (446 no Hemibrain, 468 no Male CNS). Nenhuma aresta é criada, removida ou trocada de par: só as
+  # contagens mudam de aresta, dentro do estrato. Todas as demais arestas internas (PFN → PFN, hΔB → hΔB, hΔB → PFN), as entradas externas
+  # (EPG, Δ7, entradas virtuais), os denominadores N_i (sinapses_entrada_total), os compartimentos e as fases ficam como em D.
+
+# Diferença de fase anatômica circular da aresta j → i, em graus, no intervalo [−180, 180):
+#   Δ_ij = wrap(φ_i − φ_j − δ_j),  δ_j = σ_lat · deslocamento[tipo_j][lado_j]
+# φ_i: fase do hΔB pelo axônio no FB (fases_fb.csv); φ_j: fase do glomérulo do PFN na PB (passo de 45°, lado direito deslocado de 22,5°).
+# δ_j e σ_lat (−1 no Hemibrain e no Male CNS) são os da equação dos pesos idealizados de B (config/etapa3.yaml -> controle_positivo e
+# config/{hemibrain,malecns}.yaml -> sigma_lateral). Δ = 0 é o alvo ideal de B, onde o peso idealizado é máximo.
+# Dentro de um par (tipo, lado), δ_j é constante: centrar em δ_j só translada a grade de faixas, sem mudar quais arestas ficam juntas além
+# dessa translação. A escolha faz o centro de uma faixa coincidir com o máximo do núcleo de B.
+fase:
+  arredondar_graus: 1.0e-9               # Δ é arredondado a 1e-9° antes de atribuir a faixa: a fronteira fica imune a erro de ponto flutuante
+  # Faixas semiabertas [início, fim) na circunferência, com largura w que divide 360 e centro da faixa 0 em `centro_graus`:
+  #   k = floor((Δ − centro + w/2) / w) mod (360 / w)
+  # A faixa que contém ±180 junta [180 − w/2, 180) e [−180, −180 + w/2) quando 180 é múltiplo ímpar de w/2 a partir do centro.
+
+estratos:
+  # Estrato = par ordenado de tipos (PFNd → hΔB ou PFNv → hΔB) × lado do PFN de origem × faixa de Δ.
+  # Lado: só o do PFN (left/right na PB). Os hΔB não têm lado anotado nestes conjuntos (side vazio) e o modelo não distingue lado no destino.
+  # O lado do PFN define δ_j e a população de entrada virtual, e é o mesmo critério da religação em blocos da análise principal.
+  # Sinal: todas as conexões internas são colinérgicas (+1); a execução confere, e o sinal é preservado por construção.
+  principal: {largura_graus: 30, centro_graus: 0}
+  # 30°: igual ao desvio-padrão do núcleo dos pesos idealizados de B (κ = (π/6)^-2 rad^-2, ou seja σ = 30°). Para um PFN fixo, os 19 hΔB
+  # se espalham em ~19° de fase; 30° junta em média 1,6 hΔB por PFN e por faixa. A média do cosseno numa faixa de largura w é
+  # sin(w/2)/(w/2) = 0,989 para 30°: o 1º harmônico do perfil por faixa fica quase intacto; o 2º (bimodalidade axônio/dendrito dos PFNd),
+  # sin(w)/w = 0,955.
+  referencia: {largura_graus: 360, centro_graus: 0}
+  # Uma só faixa: par ordenado de tipos × lado do PFN, sem estratificação angular, com os demais fatores iguais (mesmo bloco, mesma topologia).
+  sensibilidade:                         # relato, não decide
+    w15: {largura_graus: 15, centro_graus: 0}
+    w60: {largura_graus: 60, centro_graus: 0}
+    w30_deslocada: {largura_graus: 30, centro_graus: 15}      # mesma largura, fronteiras deslocadas de meia faixa
+
+familias:                                # nome: (estratos, número de redes por conjunto, sementes). A mesma semente vale nos dois conjuntos.
+  angular: {estratos: principal, redes: 200, sementes: angular}
+  referencia: {estratos: referencia, redes: 200, sementes: referencia}
+  w15: {estratos: w15, redes: 200, sementes: w15}
+  w60: {estratos: w60, redes: 200, sementes: w60}
+  w30_deslocada: {estratos: w30_deslocada, redes: 200, sementes: w30_deslocada}
+
+# Permutação: gerador numpy default_rng(semente); estratos em ordem crescente do rótulo inteiro (np.unique dos nomes "tipo|lado|faixa");
+# em cada estrato, contagens = rng.permutation(contagens), na ordem das arestas de interface_nulos.arestas. Toda rede é mantida, inclusive
+# uma permutação que coincida com D: o teste de posição é um teste de permutação de Monte Carlo sobre o grupo de permutações por estrato.
+
+# ------------------------------------------------------------------------------------------------ avaliação (igual à análise principal)
+avaliacao:
+  leitura: L3                            # 12 parâmetros, fase anatômica de cada hΔB
+  comparacao: B                          # recalibrada em cada rede: 9 opções de entrada, coeficientes e seleção como em D
+  relato: [B_estrita]                    # só células que atingem a folga
+  metricas: [erro_cruzeiro, erro_geral]  # voo frontal (72 rumos, 12 m/s) e grade multidirecional (24 rumos × 12 direções × 3, 6, 9, 12 m/s)
+  relato_metricas: [angulo_cruzeiro, magnitude_cruzeiro, angulo_geral, magnitude_geral, erro_frente, erro_obliquo, erro_lateral, erro_obliquo_tras, erro_tras]
+  erro_sem_calibracao: 100.0             # rede sem célula utilizável conta como falha com erro 100, nunca é descartada
+  reproducao_D: {tolerancia_rel: 1.0e-6} # D recalculado aqui contra resultados/interface_fiacao/final/regime.csv.gz
+
+# ------------------------------------------------------------------------------------------------ decisões
+decisao:
+  margem_pp: 1.0                         # p.p. (m/100 m), a mesma da análise principal
+  alfa: 0.05
+  bootstrap: 10000
+  semente_bootstrap: 23999               # inédita; o ganho de D contra uma família usa interface_prospectiva.ganho_fiacoes (semente 17699, a do artigo)
+  # Por conjunto e métrica (unidade = rede):
+  #  Q1. D contra angular:    ganho G_ang = mediana(angular) − D; IC95% por reamostragem de redes; p de posição (1 + k)/(1 + n).
+  #  Q2. D contra referência: ganho G_ref = mediana(referência) − D; idem.
+  #      Holm entre Q1 e Q2 de cada conjunto e métrica. Classe pela regra do artigo: superior exige limite inferior > margem e p de Holm ≤ alfa.
+  #  Q3. Organização angular: Δ_fam = mediana(referência) − mediana(angular); IC95% reamostrando as duas famílias de forma independente.
+  #      Classe com interface_prospectiva.classificar e a mesma margem (positivo = estratificar por fase reduz o erro).
+  #  Q4. Fração explicada F = Δ_fam / G_ref, com IC95% percentil nas mesmas reamostragens (D fixo). Só é relatada como fração quando Q2 é
+  #      superior; caso contrário F fica sem interpretação (denominador indistinguível de zero ou da margem).
+  # Leitura conjunta registrada (por conjunto e métrica; a conclusão geral exige a mesma leitura nos dois conjuntos):
+  #  - Q2 superior, Q3 superior, Q1 equivalente  -> "a organização angular nesta resolução explica a vantagem das contagens sobre a referência,
+  #                                                  sem resíduo acima da margem"
+  #  - Q2 superior, Q3 superior, Q1 superior     -> "explica parte; resta contribuição das contagens individuais além das faixas"
+  #  - Q2 superior, Q3 equivalente, Q1 superior  -> "a organização angular nesta resolução não explica a vantagem"
+  #  - qualquer outra combinação                 -> "inconclusiva", descrevendo as classes. Classe inconclusiva não é prova de igualdade, e
+  #    nenhuma leitura é causal: a permutação mede quanto do desempenho se mantém quando só a organização angular é preservada.
+
+ja_visto:
+  - "Todos os resultados publicados do artigo 1 e das análises de interface_fiacao e generalizacao_soma, inclusive os erros de D (2,31 e 2,71 em
+    voo frontal; 21,10 e 13,56 na grade) e das famílias de 200 redes."
+  - "Estrutura do bloco PFN → hΔB antes do registro: número de arestas por tipo e lado, contagens por faixa de 30°, comprimento resultante do
+    1º harmônico das contagens (PFNd 0,20–0,21; PFNv 0,90–0,93) e distância mínima de Δ às fronteiras de 30° (0,09° e 0,46°)."
+  - "Reprodução de D nesta nuvem (_nulo de interface_nulos, família medida, L3): igual ao publicado em 9 algarismos nos dois conjuntos."
+  - "Nenhum erro de rede permutada deste protocolo foi calculado antes deste registro."
+
+sementes:                                # 23001–24999 ausentes de config/, src/, scripts/, tests/, docs/ e das colunas de semente em resultados/ na base d025f9d
+  angular: {inicio: 23001, n: 200}
+  referencia: {inicio: 23201, n: 200}
+  w15: {inicio: 23401, n: 200}
+  w60: {inicio: 23601, n: 200}
+  w30_deslocada: {inicio: 23801, n: 200}
+  custo: {inicio: 24901, n: 8}           # piloto de custo e testes de estrutura: só tempo, memória e invariantes; os erros não são gravados nem lidos
+
+execucao:
+  processos: 4                           # a nuvem tem 4 CPUs; um fio por processo (OMP/OPENBLAS = 1)
+  plataforma: "contêiner Linux da nuvem (Claude Code na web), Python 3.13, numpy 2.5.3, scipy 1.18.1"
+
+historico:
+  - {data: "2026-12-31", mudanca: "protocolo registrado antes de calcular qualquer erro das fiações permutadas. Base d025f9d."}
