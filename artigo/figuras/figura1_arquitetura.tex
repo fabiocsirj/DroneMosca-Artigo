@@ -1,0 +1,39 @@
+% Rede D na análise principal. As setas tracejadas representam ajustes.
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  bloco/.style={rounded corners=3pt, draw=#1, fill=#1!7, line width=.8pt,
+                minimum height=1.05cm, minimum width=3cm, align=center},
+  fluxo/.style={-{Stealth[length=2.3mm]}, line width=.8pt, draw=black!75},
+  ajuste/.style={fluxo, dashed, draw=calib},
+  nota/.style={font=\sffamily\footnotesize, inner sep=2pt, align=center}]
+  \definecolor{engenharia}{HTML}{21599B}
+  \definecolor{conectoma}{HTML}{00685F}
+  \definecolor{calib}{HTML}{A84D0B}
+  \definecolor{saida}{HTML}{673994}
+  \node[bloco=engenharia] (rumo) at (0,0) {\textbf{Rumo} $H$};
+  \node[bloco=engenharia] (vel) at (0,-1.65) {\textbf{Velocidade}\\no corpo};
+  \node[bloco=conectoma] (epg) at (3.65,0) {\textbf{EPG} → \textbf{Δ7}};
+  \node[bloco=engenharia] (mov) at (3.65,-1.65) {\textbf{Quatro entradas}\\inibitórias $c_p$};
+  \node[bloco=conectoma] (pfn) at (7.47,-.825) {\textbf{PFNd e PFNv}\\40 + 20 neurônios};
+  \node[bloco=conectoma] (hdb) at (11.87,-.825) {\textbf{hΔB}\\19 neurônios};
+  \draw[fluxo] (rumo) -- (epg);
+  \draw[fluxo] (vel) -- (mov);
+  \draw[fluxo] (epg.east) -- ([yshift=2.8mm]pfn.west);
+  \draw[fluxo] (mov.east) -- ([yshift=-2.8mm]pfn.west);
+  \draw[fluxo,conectoma] (pfn) -- node[nota,above] {Pesos\\$n_{ij}/N_i$} (hdb);
+  \node[bloco=calib,minimum width=5.4cm] (op) at (1.55,-3.6)
+      {\textbf{Ponto de operação}\\Entrada tônica e ganhos globais};
+  \draw[ajuste] (op.east) -| ([xshift=-11mm]pfn.south);
+  \node[bloco=calib,minimum width=5.95cm] (ler) at (9.67,-3.6)
+      {\textbf{Leitura anatômica}\\$m_1 z + m_2 \overline z + \sum_{p=1}^{4} o_p R_p$};
+  \draw[fluxo] (pfn.south) -- node[nota,right] {Médias $R_p$\\dos PFN} (pfn.south |- ler.north);
+  \draw[fluxo] (hdb.south) -- node[nota,left] {Sinal $z$\\dos hΔB} (hdb.south |- ler.north);
+  \node[bloco=saida,minimum width=5.95cm] (out) at (9.67,-5.25)
+      {\textbf{Vetor de velocidade no ambiente} $\widehat v$};
+  \draw[fluxo] (ler) -- (out);
+  \foreach \cor/\nome/\x/\y in {
+      engenharia/Engenharia/0/-4.9,conectoma/Conectoma/3.2/-4.9,
+      calib/Calibração/0/-5.55,saida/Saída estimada/3.2/-5.55}{
+    \fill[\cor] (\x,\y) circle (3pt) node[right=3pt,black] {\nome};
+  }
+\end{tikzpicture}

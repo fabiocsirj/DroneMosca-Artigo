@@ -1,4 +1,4 @@
-"""Recalcula as tabelas de resultados do artigo e a Tabela S3 do suplemento a partir dos dados arquivados. Não simula nada.
+"""Recalcula as Tabelas 2 a 6 do artigo e a Tabela S3 do suplemento a partir dos dados arquivados. Não simula nada.
 
   python scripts/tabelas_artigo.py          # imprime e grava artigo/tabelas/*.csv
 
@@ -114,8 +114,8 @@ def main() -> None:
     d = principal()
     SAIDA.mkdir(parents=True, exist_ok=True)
     pd.set_option("display.width", 250, "display.max_columns", 40)
-    for nome, t in (("tabela1_composicao", composicao()), ("tabela2_erros", erros(d)), ("tabela3_decodificador", decodificador()),
-                    ("tabela4_rapidez", rapidez(d)), ("tabela5_intervencoes", intervencoes()), ("tabelaS3_limite", limite(d))):
+    for nome, t in (("tabela2_composicao", composicao()), ("tabela3_erros", erros(d)), ("tabela4_decodificador", decodificador()),
+                    ("tabela5_rapidez", rapidez(d)), ("tabela6_intervencoes", intervencoes()), ("tabelaS3_limite", limite(d))):
         t.to_csv(SAIDA / f"{nome}.csv", index=False, float_format="%.6g")
         print(f"\n== {nome}\n{t.round(3).T.to_string(header=False)}" if len(t.columns) > 9 else f"\n== {nome}\n{t.round(3).to_string(index=False)}")
 

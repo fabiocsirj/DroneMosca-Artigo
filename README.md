@@ -10,7 +10,7 @@ velocidade com menor erro do que redes reorganizadas, ajustando só a entrada e 
 
 | Pasta | Conteúdo |
 |---|---|
-| [`artigo/`](artigo/) | Material suplementar, figuras e tabelas recalculadas |
+| [`artigo/`](artigo/) | Material suplementar, figuras e tabelas recalculadas, com a numeração do artigo. A Figura 1 é um diagrama em TikZ |
 | [`protocolos_congelados/`](protocolos_congelados/) | Protocolos com o conteúdo exato do momento do registro. Datas e somas SHA-256 em [`REGISTRO.md`](REGISTRO.md) |
 | [`docs/`](docs/) | Relatórios completos do estudo principal e da extensão, [errata](docs/generalizacao_soma_errata.md) e [comparação FlyWire × Hemibrain](docs/separacao_flywire_hemibrain.md) |
 | [`resultados/interface_fiacao/final/`](resultados/interface_fiacao/final/) | Avaliação confirmatória: erros por rede, decisões e tabelas |
@@ -27,13 +27,13 @@ Com Python 3.12 ou mais recente:
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-python scripts/tabelas_artigo.py                  # tabelas do artigo e Tabela S3, a partir dos dados arquivados
-python scripts/figuras_artigo.py                  # Figuras 2 e 3
+python scripts/tabelas_artigo.py                  # Tabelas 2 a 6 e S3, a partir dos dados arquivados
+python scripts/figuras_artigo.py                  # Figuras 3 a 5
 python scripts/verificar_amostra.py --processos 4 # refaz 10 redes desde as contagens e compara (cerca de 1 min)
 python -m pytest -q tests                         # testes (cerca de 1 min)
 
 python scripts/baixar_morfologia_hemibrain.py     # lê 2 GB das fontes públicas e guarda 44 MB
-python scripts/figura_fases_3d.py                 # Figura 1
+python scripts/figura_fases_3d.py                 # Figura 2
 ```
 
 A avaliação completa do estudo principal levou 4 h 23 min no estágio de regime, com quatro processos em um i5-4440. O comando está em
@@ -97,6 +97,7 @@ As licenças do autor não alteram os direitos sobre o material de terceiros. Is
 
 ## Versões
 
+- **v1.3:** acompanha a revisão do artigo, com a nova numeração de figuras e tabelas e a Figura 5. Dados e resultados são os mesmos da v1.0.
 - **v1.2:** novo título do artigo. O suplemento inclui a validação no FlyWire (S6) e as leituras com fases derivadas de cada rede (S7), e este
   README detalha as licenças das fontes. Dados, código e resultados são os mesmos da v1.0.
 - **v1.1:** acrescenta as licenças. Dados, código e resultados são os mesmos da v1.0.

@@ -34,7 +34,7 @@
 
 \maketitle
 
-As redes A, B e D, a leitura anatômica, o decodificador livre e as métricas seguem as definições do artigo. Os erros são dados em porcentagem da distância percorrida. Os caminhos de arquivos são relativos à versão v1.2 do repositório público DroneMosca-Artigo (\url{https://github.com/fabiocsirj/DroneMosca-Artigo/tree/v1.2}).
+As redes A, B e D, a leitura anatômica, o decodificador livre e as métricas seguem as definições do artigo. Os erros são dados em porcentagem da distância percorrida. Os caminhos de arquivos são relativos à versão v1.3 do repositório público DroneMosca-Artigo (\url{https://github.com/fabiocsirj/DroneMosca-Artigo/tree/v1.3}).
 
 \section{Correção documentada}
 \label{sup:correcao}
@@ -65,7 +65,7 @@ em que $d$ é a dimensão de $G$. O último termo estabiliza o sistema em todos 
 \section{Fontes e reprodução das tabelas e figuras}
 \label{sup:fontes}
 
-Para reproduzir as Tabelas~\ref{tab:flywire} e~\ref{tab:fases}, ver as seções~\ref{sup:flywire} e~\ref{sup:fases}. O roteiro \url{scripts/tabelas_artigo.py} recalcula, a partir dos dados arquivados, as tabelas do artigo e a Tabela~\ref{tab:limite}, seguindo os procedimentos da Tabela~\ref{tab:fontes}. As pastas \url{resultados/interface_fiacao/final} (estudo principal) e \url{resultados/generalizacao_soma} (extensão) contêm os registros por rede, as decisões e as tabelas agregadas. Nos arquivos, \texttt{L3} identifica a leitura anatômica, \url{linear_otimo} identifica o decodificador livre e \texttt{medida} identifica a rede D. A opção \texttt{comparacao = B} indica a recalibração individual, sem relação com a rede B.
+Para reproduzir as Tabelas~\ref{tab:flywire} e~\ref{tab:fases}, ver as seções~\ref{sup:flywire} e~\ref{sup:fases}. O roteiro \url{scripts/tabelas_artigo.py} recalcula, a partir dos dados arquivados, as Tabelas 2 a 6 do artigo e a Tabela~\ref{tab:limite}, seguindo os procedimentos da Tabela~\ref{tab:fontes}. As pastas \url{resultados/interface_fiacao/final} (estudo principal) e \url{resultados/generalizacao_soma} (extensão) contêm os registros por rede, as decisões e as tabelas agregadas. Nos arquivos, \texttt{L3} identifica a leitura anatômica, \url{linear_otimo} identifica o decodificador livre e \texttt{medida} identifica a rede D. A opção \texttt{comparacao = B} indica a recalibração individual, sem relação com a rede B.
 
 \begin{table}[!ht]
 \centering
@@ -78,25 +78,27 @@ Para reproduzir as Tabelas~\ref{tab:flywire} e~\ref{tab:fases}, ver as seções~
 \toprule
 Tabela & Fonte e procedimento \\
 \midrule
-1 & Em cada conjunto de \url{data/processed}, selecionar PFNd, PFNv e hDeltaB em \url{neuronios.csv}. Em \url{arestas.csv}, contar apenas pares com as duas pontas no conjunto selecionado e, separadamente, os pares PFN → hDeltaB. \\
+1 & A partir das definições dos modelos na seção 3.1 do artigo, somar os PFN e hΔB de cada arquitetura e identificar a origem das fases, dos pesos e a presença de recorrência nos PFN. \\
 \addlinespace
-2 & No \url{regime.csv.gz} principal, selecionar \texttt{comparacao = B} e \texttt{leitura = L3}. Agrupar os controles por conjunto e família. Os ganhos e intervalos estão em \url{decisao_estagio1_regime.json}. As linhas dos modelos A e B vêm de \url{resultados/interface_fiacao/etapa2_leituras.csv}, com leitura \texttt{L3} e tipo \url{interface_fixa}. \\
+2 & Em cada conjunto de \url{data/processed}, selecionar PFNd, PFNv e hDeltaB em \url{neuronios.csv}. Em \url{arestas.csv}, contar apenas pares com as duas pontas no conjunto selecionado e, separadamente, os pares PFN → hDeltaB. \\
 \addlinespace
-3 & No \url{decodificador.csv.gz} principal, selecionar os decodificadores \texttt{L3} e \url{linear_otimo} e separar por conjunto e ruído. Para cada família, calcular a mediana e contar erros menores ou iguais ao de D. Excluir os uniformes das quatro famílias aleatorizadas. \\
+3 & No \url{regime.csv.gz} principal, selecionar \texttt{comparacao = B} e \texttt{leitura = L3}. Agrupar os controles por conjunto e família. Os ganhos e intervalos estão em \url{decisao_estagio1_regime.json}. As linhas dos modelos A e B vêm de \url{resultados/interface_fiacao/etapa2_leituras.csv}, com leitura \texttt{L3} e tipo \url{interface_fixa}. \\
 \addlinespace
-4 e \ref{tab:limite} & No \url{regime.csv.gz} principal, selecionar \texttt{comparacao = B} e \texttt{leitura = L3}. Usar \url{erro_geral}, \url{angulo_geral}, \url{magnitude_geral}, \url{magnitude_frente} e \url{magnitude_tras}. Para as famílias aleatorizadas, calcular as medianas por conjunto e família e obter os extremos separadamente para embaralhamentos e religações. Para o movimento para trás, usar também \url{angulo_tras} e \url{erro_tras}. \\
+4 & No \url{decodificador.csv.gz} principal, selecionar os decodificadores \texttt{L3} e \url{linear_otimo} e separar por conjunto e ruído. Para cada família, calcular a mediana e contar erros menores ou iguais ao de D. Excluir os uniformes das quatro famílias aleatorizadas. \\
 \addlinespace
-5 & Na extensão, consultar \url{tabela_M2_M3_intervencoes.csv}. Para o painel B, selecionar \texttt{leitura = L3} e as sementes 19621–19640 em \url{regime.csv.gz}. Parear por conjunto e semente. Do erro de \url{religado_graus}, subtrair o de \url{transplante_PFN_hdb}. Calcular a mediana das diferenças e contar as positivas, separadamente para \url{erro_cruzeiro} e \url{erro_geral}. Repetir com \url{totais_hdb_iguais} para a intervenção alternativa. \\
+5 e \ref{tab:limite} & No \url{regime.csv.gz} principal, selecionar \texttt{comparacao = B} e \texttt{leitura = L3}. Usar \url{erro_geral}, \url{angulo_geral}, \url{magnitude_geral}, \url{magnitude_frente} e \url{magnitude_tras}. Para as famílias aleatorizadas, calcular as medianas por conjunto e família e obter os extremos separadamente para embaralhamentos e religações. Para o movimento para trás, usar também \url{angulo_tras} e \url{erro_tras}. \\
+\addlinespace
+6 & Na extensão, consultar \url{tabela_M2_M3_intervencoes.csv}. Para o painel B, selecionar \texttt{leitura = L3} e as sementes 19621–19640 em \url{regime.csv.gz}. Parear por conjunto e semente. Do erro de \url{religado_graus}, subtrair o de \url{transplante_PFN_hdb}. Calcular a mediana das diferenças e contar as positivas, separadamente para \url{erro_cruzeiro} e \url{erro_geral}. Repetir com \url{totais_hdb_iguais} para a intervenção alternativa. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Os valores foram arredondados após a agregação. A Figura 1 do artigo usa os esqueletos e as malhas públicos do Hemibrain v1.2, obtidos por \url{scripts/baixar_morfologia_hemibrain.py}, e é gerada por \url{scripts/figura_fases_3d.py}. As figuras 2 e 3 são geradas por \url{scripts/figuras_artigo.py}. Nenhum desses roteiros repete simulações ou recalcula decisões. Para conferir o código desde as contagens de sinapses, \url{scripts/verificar_amostra.py} recalibra e avalia D e a primeira rede de cada família nos dois conectomas e compara os erros com os arquivados.
+Os valores foram arredondados após a agregação. A Figura 1 esquematiza as equações das seções 3.1 a 3.3 do artigo. A Figura 2 usa os esqueletos e as malhas públicos do Hemibrain v1.2, obtidos por \url{scripts/baixar_morfologia_hemibrain.py}, e é gerada por \url{scripts/figura_fases_3d.py}. As Figuras 3 e 4 usam os dados de \url{regime.csv.gz} da análise principal com recalibração individual e leitura anatômica. A Figura 3 inclui também os erros de B da Tabela 3. A Figura 5 usa a coluna \url{ganho} de \url{tabela1_decodificadores.csv} para \texttt{L3} e \url{linear_otimo} nos três níveis de ruído. O roteiro \url{scripts/figuras_artigo.py} desta revisão gera as Figuras 3 a 5 sem repetir simulações nem recalcular decisões. Para conferir o código desde as contagens de sinapses, \url{scripts/verificar_amostra.py} recalibra e avalia D e a primeira rede de cada família nos dois conectomas e compara os erros com os arquivados.
 
 \section{Regras de classificação dos contrastes}
 \label{sup:regras}
 
-Denotamos por $[L,U]$ o IC95\% individual e por $m$ a margem, de 1\% da distância.
+Denotamos por $[L,U]$ o IC95\% individual e por $m$ a margem de um ponto percentual (p.p.).
 
 \subsection{Rede medida frente aos controles}
 
@@ -128,7 +130,7 @@ Se as classes coincidem nos dois conectomas, conservamos essa classe. Se diferem
 
 \subsection{Perturbações das contagens}
 
-Na análise de vantagem, reamostramos independentemente as versões perturbadas e os controles. A superioridade requer simultaneamente limites inferiores acima de 1\% da distância para a diferença de medianas e de 0,95 para a AUC, conforme a seção 3.6 do artigo. Na análise de estabilidade, o ganho de D é a mediana do erro perturbado menos o erro original (seção~\ref{sup:correcao}). Aplicamos as cinco classes da Tabela~\ref{tab:classes} sem teste de posição.
+Na análise de vantagem, reamostramos independentemente as versões perturbadas e os controles. A superioridade requer simultaneamente limites inferiores acima de 1~p.p. para a diferença de medianas e de 0,95 para a AUC, conforme a seção 3.6 do artigo. Na análise de estabilidade, o ganho de D é a mediana do erro perturbado menos o erro original (seção~\ref{sup:correcao}). Aplicamos as cinco classes da Tabela~\ref{tab:classes} sem teste de posição.
 
 \section{Limite inferior do erro vetorial imposto pela rapidez}
 \label{sup:limite}
@@ -188,7 +190,7 @@ Recalibramos cada rede com a leitura anatômica e mantivemos os 800 controles na
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrll@{}}
 \toprule
-Família & Mediana & Ganho [IC95\%] & $k$ & $p_{\mathrm{Holm}}$ & Classe de D \\
+Família & Mediana (\%) & Ganho (p.p.) [IC95\%] & $k$ & $p_{\mathrm{Holm}}$ & Classe de D \\
 \midrule
 \multicolumn{6}{@{}l}{\textbf{Cruzeiro frontal a 12 m/s} (D = 15,34\%)} \\
 \addlinespace[2pt]

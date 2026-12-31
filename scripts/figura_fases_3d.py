@@ -1,7 +1,7 @@
 """Figura do artigo 1: posição 3D dos PFN e hΔB do Hemibrain, a fase de cada um e os pesos idealizados da rede B (eq. 1).
 
 Medido: esqueletos, malhas, sinapses e fases. Regra de engenharia: o peso w0 dos painéis c e d. Só ilustração, sem simulação.
-Requer scripts/baixar_morfologia_hemibrain.py. Grava artigo/figuras/figura1_fases_3d.png e .json (parâmetros e SHA-256).
+Requer scripts/baixar_morfologia_hemibrain.py. Grava artigo/figuras/figura2_fases_3d.png e .json (parâmetros e SHA-256).
 
   python scripts/figura_fases_3d.py
 """
@@ -25,15 +25,15 @@ RAIZ = Path(__file__).resolve().parents[1]
 MORF = RAIZ / "data/raw_local/hemibrain_v1.2/morfologia"
 SIN = RAIZ / "data/raw_local/hemibrain_v1.2/sinapses_fb_v1.2.1.parquet"
 FASES = RAIZ / "data/processed/fases_hemibrain/fases_fb.csv"
-SAIDA = RAIZ / "artigo/figuras/figura1_fases_3d.png"
+SAIDA = RAIZ / "artigo/figuras/figura2_fases_3d.png"
 UM = 0.008                                                       # voxel de 8 nm em µm (esqueletos e sinapses)
 P = {"elevacao": -22, "azimute": -80, "dist_ponte_um": 2.0, "margem_um": 4.0, "passo_malha": 6, "saidas_por_hdb": 150, "dpi": 300}   # só estética e recorte
 TINTA, SEC, CINZA, LARANJA = "#191919", "#666666", "#c2c2c2", "#f47230"
 # desvio (lateral, vertical) em µm do rótulo de cada glomérulo no painel a
-DESVIO = {45: (-13, -5), 90: (-14, 0), 135: (-14, 7), 180: (-9, 12), 225: (-1, 15), 270: (6, 15), 315: (9, 13), 0: (11, 8),
-          112.5: (16, -9), 157.5: (-13, 11), 202.5: (-9, 13), 247.5: (-7, 14), 292.5: (9, 14), 337.5: (15, 9), 22.5: (18, 4), 67.5: (17, -7)}
+DESVIO = {45: (-13, -5), 90: (-14, 0), 135: (-14, 7), 180: (-9, 12), 225: (-1, 15), 270: (6, 15), 315: (7, 16), 0: (11, 8),
+          112.5: (16, -9), 157.5: (-11, 8), 202.5: (-9, 13), 247.5: (-7, 14), 292.5: (9, 14), 337.5: (15, 9), 22.5: (18, 4), 67.5: (17, -7)}
 AZUIS = LinearSegmentedColormap.from_list("azuis", ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7, "text.color": TINTA, "axes.labelcolor": SEC,
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8.5, "text.color": TINTA, "axes.labelcolor": SEC,
                      "xtick.color": SEC, "ytick.color": SEC, "axes.edgecolor": CINZA})
 
 
@@ -90,7 +90,7 @@ def cena(ax, malhas, titulo):
     lo, hi = t.min(0), t.max(0)
     ax.set(xlim=(lo[0], hi[0]), ylim=(lo[1], hi[1]), zlim=(lo[2], hi[2]))
     ax.set_box_aspect(hi - lo, zoom=1.3)
-    ax.set_title(titulo, loc="left", fontsize=8, y=0.98)
+    ax.set_title(titulo, loc="left", fontsize=9.3, weight="bold", y=0.98)
 
 
 def linhas(ax, seg, cor, lw=0.3, alpha=0.5):
@@ -103,7 +103,7 @@ def ponto(ax, x, cor, s=16, **k):
 
 def rotulo(ax, x, txt, desvio=(0, 0, 0), **k):
     ax.text(*(girar(x) + desvio), txt, ha="center", va="center", zorder=20,
-            path_effects=[pe.withStroke(linewidth=1.6, foreground="white")], **{"fontsize": 6, **k})
+            path_effects=[pe.withStroke(linewidth=1.6, foreground="white")], **{"fontsize": 8, **k})
 
 
 def main():
@@ -131,15 +131,15 @@ def main():
     e, de = pfn.iloc[ex], dif[ex]
     peso = np.exp(kappa * (np.cos(np.radians(de)) - 1))
 
-    fig = plt.figure(figsize=(6.3, 5.3))
-    A = [fig.add_axes(r, projection="3d") for r in ([0, .47, .5, .5], [.5, .47, .5, .5], [0, -.02, .5, .5])]
-    cena(A[0], malhas, "(a) PFN: fase pela posição na ponte")
+    fig = plt.figure(figsize=(6.3, 5.8))
+    A = [fig.add_axes(r, projection="3d") for r in ([0, .495, .5, .47], [.5, .495, .5, .47], [0, .005, .5, .47])]
+    cena(A[0], malhas, "(a) Fases dos PFN na ponte")
     for r in pfn.itertuples():
         linhas(A[0], esq[r.root_id][1], cor_fase(r.fase), alpha=0.35)
         ponto(A[0], loc[r.root_id], cor_fase(r.fase), 12)
     for f, g in pfn.groupby("fase"):
         rotulo(A[0], np.mean([loc[i] for i in g["root_id"]], 0), f"{f:g}°".replace(".", ","), (DESVIO[f][0], 0, DESVIO[f][1]))
-    cena(A[1], malhas, "(b) hΔB: fase pela posição das saídas")
+    cena(A[1], malhas, "(b) Fases das saídas dos hΔB")
     rng = np.random.default_rng(0)
     for r in hdb.itertuples():
         linhas(A[1], esq[r.root_id][1], CINZA, 0.25, 0.35)
@@ -153,39 +153,46 @@ def main():
     for f in (-180, -135, -90, -45, 0, 45, 90, 135):                   # régua de fase: inverte o mapa medido fase = a*s + c
         cand = [(f + 360 * k - meta["mapa"]["intercepto_graus"]) / meta["mapa"]["inclinacao_graus_por_um"] for k in (-1, 0, 1)]
         q = min(cand, key=abs)
-        rotulo(A[1], [np.interp(q, o["s_fb_pre_um"], pts[:, k]) for k in range(3)], f"{f % 360}°", (-8 * np.sign(q) if abs(q) > 12 else 0, 0, 15))
-    cena(A[2], malhas, "(c) Pesos idealizados de um PFN")
+        rotulo(A[1], [np.interp(q, o["s_fb_pre_um"], pts[:, k]) for k in range(3)], f"{f % 360}°", (-8 * np.sign(q) if abs(q) > 12 else 0, 0, 19 if f == -135 else 14))
+    cena(A[2], malhas, "(c) Pesos de um PFNd direito")
     for k in np.argsort(peso):
         i = hdb["root_id"].iloc[k]
         linhas(A[2], esq[i][1], CINZA, 0.25, 0.25)
         ponto(A[2], loc[i], AZUIS(peso[k]), 14 + 50 * peso[k])
     linhas(A[2], esq[e.root_id][1], LARANJA, 0.6, 0.9)
     ponto(A[2], loc[e.root_id], LARANJA, 30)
-    rotulo(A[2], loc[e.root_id], f"PFN de fase {e.fase:g}°".replace(".", ","), (24, 0, 15), fontsize=7)
-    for ax in A:
-        rotulo(ax, cheias["PB"][0].mean(0), "ponte", (0, 0, 27), color=SEC, fontsize=7)
-        rotulo(ax, cheias["FB"][0].mean(0), "corpo em leque", (42, 0, -50), color=SEC, fontsize=7)
-    for ax in (A[0], A[2]):
-        rotulo(ax, cheias["FB"][0].mean(0), "nódulos", (-32, 0, -50), color=SEC, fontsize=7)
+    def graus(valor):
+        return f"{valor:g}°".replace(".", ",").replace("-", "−")
 
-    b = fig.add_axes([.60, .09, .36, .29])
+    fig.text(.024, .401, f"Fase {graus(e.fase)}\nDeslocamento {graus(e.alvo - e.fase)}",
+             va="top", linespacing=1.35, color="#923a13")
+    A[2].text2D(.045, .39, f"Alvo {graus(e.alvo % 360)}", transform=A[2].transAxes,
+                color="#0e3d7e", weight="bold", ha="left", va="center",
+                path_effects=[pe.withStroke(linewidth=2.5, foreground="white")])
+    for ax in A:
+        rotulo(ax, cheias["PB"][0].mean(0), "ponte", (0, 0, 32), color=SEC, fontsize=8.5)
+        rotulo(ax, cheias["FB"][0].mean(0), "corpo em leque", (47, 0, -50), color=SEC, fontsize=8.5)
+    for ax in (A[0], A[2]):
+        rotulo(ax, cheias["FB"][0].mean(0), "nódulos", (-37, 0, -50), color=SEC, fontsize=8.5)
+
+    b = fig.add_axes([.59, .085, .37, .29])
     x = np.linspace(-180, 180, 721)
     b.plot(x, np.exp(kappa * (np.cos(np.radians(x)) - 1)), color=CINZA, lw=1.5, zorder=1)
     b.scatter(de, peso, s=10 + 40 * peso, c=AZUIS(peso), edgecolor="white", lw=0.5, zorder=3)
-    b.set(xlim=(-185, 185), ylim=(-.05, 1.08), xticks=range(-180, 181, 90), yticks=[0, .5, 1], xlabel="distância angular do hΔB ao alvo do PFN", ylabel="peso relativo")
+    b.set(xlim=(-185, 185), ylim=(-.05, 1.08), xticks=range(-180, 181, 90), yticks=[0, .5, 1], xlabel="Fase do hΔB menos o alvo", ylabel="Peso relativo")
     b.set_xticklabels([f"{t}°".replace("-", "−") for t in range(-180, 181, 90)])
     b.set_yticklabels(["0", "0,5", "1"])
     b.spines[["top", "right"]].set_visible(False)
-    b.set_title("(d) O peso cai com a distância angular", loc="left", fontsize=8)
-    r = fig.add_axes([.455, .50, .09, .107], projection="polar")
+    b.set_title("(d) Peso em função da fase", loc="left", fontsize=9.3, weight="bold", pad=10)
+    r = fig.add_axes([.497, .65, .09, .098], projection="polar")
     t = np.linspace(0, 360, 181)
     r.bar(np.radians(t[:-1] + 1), 1, width=np.radians(2.2), bottom=1.6, color=cor_fase(t[:-1] + 1), lw=0)
     r.set(yticks=[], xticks=np.radians([0, 90, 180, 270]), ylim=(0, 2.6))
-    r.set_xticklabels(["0°", "90°", "180°", "270°"], fontsize=6)
-    r.tick_params(pad=-3)
+    r.set_xticklabels(["0°", "90°", "180°", "270°"], fontsize=8)
+    r.tick_params(pad=-4)
     r.grid(False)
     r.spines["polar"].set_visible(False)
-    r.text(0, 0, "fase", ha="center", va="center", fontsize=7)
+    r.text(0, 0, "fase", ha="center", va="center", fontsize=8.5)
     fig.savefig(SAIDA, dpi=P["dpi"], facecolor="white")
     sha = lambda q: hashlib.sha256(q.read_bytes()).hexdigest()   # noqa: E731
     SAIDA.with_suffix(".json").write_text(json.dumps(

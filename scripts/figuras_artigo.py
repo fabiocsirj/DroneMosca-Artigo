@@ -1,6 +1,6 @@
-"""Figuras 2 e 3 do artigo, desenhadas a partir dos dados arquivados. Não simula nem recalcula decisões.
+"""Redesenha as Figuras 3 a 5 do artigo a partir dos dados arquivados.
 
-  python scripts/figuras_artigo.py
+Executar com python scripts/figuras_artigo.py. Não repete simulações.
 """
 from pathlib import Path
 
@@ -9,105 +9,160 @@ import numpy as np
 import pandas as pd
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.lines import Line2D  # noqa: E402
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 
 RAIZ = Path(__file__).resolve().parents[1]
-AQUI = RAIZ / "artigo/figuras"
-FINAL = RAIZ / "resultados/interface_fiacao/final"
-EXPL = RAIZ / "resultados/interface_fiacao/etapa2_leituras.csv"
-AZUL, LARANJA = "#257de0", "#f47230"                           # controle, conectividade medida
-TINTA, SEC, GRADE, EIXO = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+SAIDA = RAIZ / "artigo/figuras"
+DADOS = RAIZ / "resultados/interface_fiacao"
+FINAL = DADOS / "final"
+AZUL, LARANJA, TINTA = "#266DB5", "#C45818", "#172A3A"
 NOME = {"hemibrain": "Hemibrain", "malecns": "Male CNS"}
-SORTEADAS = {"pesos_embaralhados": "embaralhamento global", "religado_graus": "religação por graus",
-             "embaralhado_blocos": "embaralhamento em blocos", "religado_blocos": "religação em blocos"}
-UNICAS = {"uniforme_global": "uniforme global", "uniforme_blocos": "uniforme por par de tipos"}
-FAM = {**SORTEADAS, **UNICAS}
-DIRECOES = {"frente": "frente", "obliquo": "oblíqua\nà frente", "lateral": "lateral", "obliquo_tras": "oblíqua\npara trás", "tras": "para trás"}
-PCT = "erro (% da distância)"
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "text.color": TINTA, "axes.labelcolor": SEC, "xtick.color": SEC,
-                     "ytick.color": SEC, "axes.edgecolor": EIXO, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
-                     "grid.color": GRADE, "grid.linewidth": 0.8, "axes.axisbelow": True, "axes.titlesize": 10, "axes.titlelocation": "left",
-                     "figure.dpi": 160, "legend.frameon": False})
-L_D = Line2D([], [], color=LARANJA, lw=2, label="conectividade medida (D)")
-L_REDE = Line2D([], [], color=AZUL, marker="o", ls="", ms=5, label="uma rede de controle")
-L_MED = Line2D([], [], color=TINTA, lw=2, label="mediana da família")
+FAMILIAS = {
+    "pesos_embaralhados": "Embaralhamento global",
+    "religado_graus": "Religação por graus",
+    "embaralhado_blocos": "Embaralhamento em blocos",
+    "religado_blocos": "Religação em blocos",
+}
+UNIFORMES = {"uniforme_global": "Uniforme global", "uniforme_blocos": "Uniforme por par de tipos"}
+METRICAS = {"erro_cruzeiro": "Cruzeiro frontal", "erro_geral": "Grade multidirecional"}
+DIRECOES = {"frente": "Frente", "obliquo": "Oblíqua\nà frente", "lateral": "Lateral",
+            "obliquo_tras": "Oblíqua\npara trás", "tras": "Para trás"}
+plt.rcParams.update({
+    "font.family": "DejaVu Sans", "font.size": 9, "text.color": TINTA, "axes.labelcolor": TINTA,
+    "xtick.color": TINTA, "ytick.color": TINTA, "axes.edgecolor": "#A6B4C2",
+    "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
+    "grid.color": "#DDE4EA", "grid.linewidth": .65, "axes.axisbelow": True,
+    "axes.titlesize": 9.5, "axes.titleweight": "bold", "figure.dpi": 350,
+    "legend.frameon": False, "legend.columnspacing": 1.25, "legend.handletextpad": .5,
+})
 
 
-def salvar(f, nome, topo=0.94):
-    f.tight_layout(rect=(0, 0, 1, topo))
-    f.savefig(AQUI / nome)
-    plt.close(f)
+def salvar(fig, nome):
+    fig.savefig(SAIDA / nome, bbox_inches="tight", pad_inches=.04)
+    plt.close(fig)
 
 
-def faixa(ax, v, i):
-    v = np.asarray(v, float)
-    if len(v) == 1:
-        ax.scatter(v, [i], s=34, color=AZUL, lw=0, zorder=2)
-        return
-    j = np.random.default_rng(0).uniform(-0.24, 0.24, len(v))
-    ax.scatter(v, i + j, s=14, color=AZUL, alpha=0.4, lw=0, zorder=2)
-    ax.plot([np.median(v)] * 2, [i - 0.36, i + 0.36], color=TINTA, lw=2, zorder=3)
-
-
-def linhas(ax, nomes):
-    ax.set_yticks(range(len(nomes)), nomes)
-    ax.set_ylim(len(nomes) - 0.4, -0.6)
-    ax.grid(axis="y", visible=False)
-
-
-def regime():
-    d = pd.read_csv(FINAL / "regime.csv.gz")
-    d = d[d["comparacao"] == "B"]                                # "B" aqui é a comparação com recalibração, não o modelo B
-    e = pd.read_csv(EXPL)
-    e = e[(e["leitura"] == "L3") & (e["nivel"] == "B") & (e["tipo"] == "interface_fixa")].set_index("conjunto")
-    f, ax = plt.subplots(2, 2, figsize=(9.5, 6.6), sharey=True, sharex="col")
-    for i, cj in enumerate(NOME):
-        for j, (m, t) in enumerate((("erro_cruzeiro", "voo frontal"), ("erro_geral", "grade multidirecional"))):
-            a, x = ax[i, j], d[d["conjunto"] == cj]
-            for k, fam in enumerate(FAM):
-                faixa(a, x[x["familia"] == fam][m], k)
-            a.scatter([e.loc[cj, m]], [len(FAM)], marker="D", s=36, color=TINTA, zorder=3)
-            a.axvline(float(x[x["familia"] == "medida"][m].iloc[0]), color=LARANJA, lw=2, zorder=1)
-            a.set_xscale("log")
-            q = [2, 5, 10, 20, 50, 100] if j == 0 else [5, 10, 20, 50, 100, 200]
-            a.set_xticks(q, [str(z) for z in q])
-            a.minorticks_off()
-            a.set_title(f"{NOME[cj]} · {t}")
-            linhas(a, [*FAM.values(), "pesos idealizados (B)"])
+@plt.rc_context({
+    "text.color": "#191919", "axes.labelcolor": "#666666", "xtick.color": "#666666", "ytick.color": "#666666",
+    "axes.edgecolor": "#c2c2c2", "grid.color": "#e7e7e7", "grid.linewidth": .8,
+    "axes.titlesize": 10, "axes.titlelocation": "left", "axes.titleweight": "normal",
+    "figure.dpi": 160, "legend.columnspacing": 2, "legend.handletextpad": .8,
+})
+def regime(d):
+    """Preserva a apresentação original da Figura 3 sem alterar os outros gráficos."""
+    azul, laranja, tinta = "#257de0", "#f47230", "#191919"
+    ref = pd.read_csv(DADOS / "etapa2_leituras.csv")
+    b = ref.query("leitura == 'L3' and nivel == 'B' and tipo == 'interface_fixa'").set_index("conjunto")
+    fig, axes = plt.subplots(2, 2, figsize=(9.5, 6.6), sharey=True, sharex="col")
+    modelos = {**FAMILIAS, **UNIFORMES}
+    for i, (cj, nome) in enumerate(NOME.items()):
+        x = d[d.conjunto == cj]
+        for j, (metrica, titulo) in enumerate(METRICAS.items()):
+            ax = axes[i, j]
+            for k, familia in enumerate(modelos):
+                v = x.loc[x.familia == familia, metrica].to_numpy()
+                if familia in UNIFORMES:
+                    ax.scatter(v.item(), k, s=34, color=azul, lw=0, zorder=2)
+                else:
+                    assert len(v) == 200 and np.all(v > 0)
+                    y = k + np.random.default_rng(0).uniform(-.24, .24, len(v))
+                    ax.scatter(v, y, s=14, color=azul, alpha=.4, lw=0, zorder=2)
+                    ax.plot([np.median(v)] * 2, [k - .36, k + .36], color=tinta, lw=2, zorder=3)
+            ax.scatter(b.loc[cj, metrica], len(modelos), marker="D", s=36, color=tinta, zorder=3)
+            ax.axvline(x.loc[x.familia == "medida", metrica].item(), color=laranja, lw=2, zorder=1)
+            ax.set_xscale("log")
+            ticks = [2, 5, 10, 20, 50, 100] if j == 0 else [5, 10, 20, 50, 100, 200]
+            ax.set_xticks(ticks, ticks)
+            ax.minorticks_off()
+            ax.set_yticks(range(7), [v.lower() for v in modelos.values()] + ["pesos idealizados (B)"])
+            ax.set_ylim(6.6, -.6)
+            ax.grid(axis="y", visible=False)
+            rotulo = "voo frontal" if j == 0 else titulo.lower()
+            ax.set_title(f"{nome} · {rotulo}")
             if i:
-                a.set_xlabel(f"{PCT}, escala log")
-    f.legend(handles=[L_D, L_REDE, L_MED, Line2D([], [], color=TINTA, marker="D", ls="", ms=5, label="pesos idealizados (B)")], loc="upper center", ncol=4)
-    salvar(f, "figura2_regime.png", 0.95)
+                ax.set_xlabel("erro (% da distância), escala log")
+    fig.legend(handles=[
+        Line2D([], [], color=laranja, lw=2, label="conectividade medida (D)"),
+        Line2D([], [], color=azul, marker="o", ls="", ms=5, label="uma rede de controle"),
+        Line2D([], [], color=tinta, lw=2, label="mediana da família"),
+        Line2D([], [], color=tinta, marker="D", ls="", ms=5, label="pesos idealizados (B)"),
+    ], loc="upper center", ncol=4)
+    fig.tight_layout(rect=(0, 0, 1, .95))
+    fig.savefig(SAIDA / "figura3_regime.png")
+    plt.close(fig)
 
 
-def direcoes():
-    d = pd.read_csv(FINAL / "regime.csv.gz")
-    d = d[d["comparacao"] == "B"]
-    f, ax = plt.subplots(1, 2, figsize=(9.5, 3.7), sharey=True)
-    for a, cj in zip(ax, NOME):
-        x = d[d["conjunto"] == cj]
+def direcoes(d):
+    fig, axes = plt.subplots(1, 2, figsize=(6.75, 2.95), sharey=True)
+    fig.subplots_adjust(left=.09, right=.99, top=.73, bottom=.14, wspace=.09)
+    for ax, (cj, nome) in zip(axes, NOME.items()):
+        x = d[d.conjunto == cj]
         for i, k in enumerate(DIRECOES):
-            v = x.loc[x["familia"].isin(list(SORTEADAS)), f"erro_{k}"].fillna(100)
-            a.plot([i, i], np.percentile(v, [5, 95]), color=AZUL, lw=6, alpha=0.35, solid_capstyle="butt")
-            a.scatter([i], [v.median()], s=46, color=AZUL, zorder=3)
-            y = float(x.loc[x["familia"] == "medida", f"erro_{k}"].iloc[0])
-            a.scatter([i], [y], s=52, color=LARANJA, zorder=4, clip_on=False)
-            a.annotate(f"{y:.1f}".replace(".", ","), (i, y), xytext=(9, 1 if k == "frente" else -3), textcoords="offset points", color=TINTA, fontsize=8)
-        a.axhline(100, color=SEC, lw=1, ls=(0, (4, 3)), zorder=1)
-        a.set_xticks(range(len(DIRECOES)), list(DIRECOES.values()))
-        a.set_xlim(-0.5, len(DIRECOES) - 0.2)
-        a.set_ylim(0, 300)
-        a.set_title(NOME[cj])
-        a.grid(axis="x", visible=False)
-    ax[0].set_ylabel(PCT)
-    f.legend(handles=[Line2D([], [], color=LARANJA, marker="o", ls="", ms=7, label="conectividade medida (D)"),
-                      Line2D([], [], color=AZUL, marker="o", ls="", ms=6, label="mediana dos 800 controles"),
-                      Line2D([], [], color=AZUL, lw=6, alpha=0.35, label="percentis 5 a 95"),
-                      Line2D([], [], color=SEC, lw=1, ls=(0, (4, 3)), label="saída sempre nula")], loc="upper center", ncol=4)
-    salvar(f, "figura3_direcoes.png", 0.92)
+            v = x.loc[x.familia.isin(FAMILIAS), f"erro_{k}"]
+            assert len(v) == 800 and v.notna().all()
+            ax.vlines(i, *np.percentile(v, [5, 95]), color=AZUL, lw=5, alpha=.3)
+            ax.scatter(i, v.median(), s=22, color=AZUL, zorder=3)
+            y = x.loc[x.familia == "medida", f"erro_{k}"].item()
+            ax.scatter(i, y, s=25, color=LARANJA, zorder=4, clip_on=False)
+            ax.annotate(f"{y:.1f}".replace(".", ","), (i, y), xytext=(5, 4 if k == "frente" else 0),
+                        va="center", textcoords="offset points", fontsize=8.5)
+        ax.axhline(100, color=TINTA, lw=1, ls="--")
+        ax.set_xticks(range(5), list(DIRECOES.values()), fontsize=8.5)
+        ax.set(xlim=(-.45, 4.8), ylim=(0, 300), title=nome)
+        ax.grid(axis="x", visible=False)
+    axes[0].set_ylabel("Erro (% da distância)")
+    fig.legend(handles=[
+        Line2D([], [], color=LARANJA, marker="o", ls="", ms=6, label="Rede D"),
+        Line2D([], [], color=AZUL, marker="o", ls="", ms=5, label="Mediana dos controles"),
+        Line2D([], [], color=AZUL, lw=5, alpha=.3, label="Percentis 5 a 95"),
+        Line2D([], [], color=TINTA, lw=1, ls="--", label="Saída nula"),
+    ], loc="upper center", ncol=4, handlelength=1.5)
+    salvar(fig, "figura4_direcoes.png")
+
+
+def decodificadores():
+    """Cada ganho corresponde a uma família de 200 redes em um conectoma."""
+    t = pd.read_csv(FINAL / "tabela1_decodificadores.csv")
+    leituras = {"L3": ("Leitura anatômica", AZUL, "o"), "linear_otimo": ("Decodificador livre", LARANJA, "D")}
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.85), sharey=True)
+    fig.subplots_adjust(left=.13, right=.985, top=.73, bottom=.2, wspace=.12)
+    for ax, (metrica, titulo) in zip(axes, METRICAS.items()):
+        for i, ruido in enumerate([0, .01, .05]):
+            for j, (dec, (_, cor, marca)) in enumerate(leituras.items()):
+                g = t[(t.metrica == metrica) & (t.ruido_rel == ruido) & (t.decodificador == dec)
+                      & t.familia.isin(FAMILIAS) & t.conjunto.isin(NOME)]
+                assert g.n.eq(200).all() and len(g) == 8 and g.ganho.gt(0).all()
+                v = g.pivot(index="familia", columns="conjunto", values="ganho").values.ravel()
+                y = i + (j - .5) * .35
+                lo, hi = v.min(), v.max()
+                ax.plot([lo, hi], [y, y], color=cor, lw=2, marker=marca, ms=4.5)
+                direita = hi < (30 if metrica == "erro_cruzeiro" else 80)
+                texto = f"{lo:.1f}–{hi:.1f}".replace(".", ",")
+                ax.annotate(texto, (hi if direita else lo, y), xytext=(6 if direita else -6, 0),
+                            textcoords="offset points", va="center", ha="left" if direita else "right",
+                            fontsize=8.5)
+        ax.set_xscale("log")
+        ticks = [0.3, 1, 3, 10, 30, 100, 300] if metrica == "erro_cruzeiro" else [2, 5, 10, 20, 50, 100, 200, 400]
+        ax.set_xticks(ticks, [str(v).replace(".", ",") for v in ticks])
+        ax.set_xlim(ticks[0] / 1.15, ticks[-1] * 1.15)
+        ax.minorticks_off()
+        ax.set_yticks([0, 1, 2], ["0%", "1%", "5%"])
+        ax.set(ylim=(2.5, -.5), title=titulo)
+        ax.grid(axis="y", visible=False)
+        for y in (.5, 1.5):
+            ax.axhline(y, lw=.7, color="#BECBD5")
+    axes[0].set_ylabel("Ruído nas taxas")
+    fig.legend(handles=[Line2D([], [], color=c, marker=m, ms=5, label=l) for l, c, m in leituras.values()],
+               loc="upper center", ncol=2)
+    fig.supxlabel("Ganho de D (p.p.) em escala logarítmica", fontsize=9, y=-.01)
+    salvar(fig, "figura5_decodificadores.png")
 
 
 if __name__ == "__main__":
-    regime()
-    direcoes()
+    dados = pd.read_csv(FINAL / "regime.csv.gz")
+    # B no campo comparacao identifica a recalibração de cada rede.
+    principal = dados.query("comparacao == 'B' and leitura == 'L3'")
+    regime(principal)
+    direcoes(principal)
+    decodificadores()
