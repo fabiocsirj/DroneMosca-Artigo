@@ -1,0 +1,61 @@
+# CALIBRAÇÃO DIRECIONAL — experimento 2.2 do artigo 1 (Agente C2, 30/12/2026; docs/calibracao_direcional_protocolo.md).
+# Pergunta: a vantagem de D sobre os controles na grade multidirecional depende de a calibração original priorizar o cruzeiro frontal?
+# SENSIBILIDADE ADICIONAL e posterior à avaliação confirmatória de 26/12/2026. Não altera protocolo, dados nem decisões dela.
+status: congelado                        # regras escritas antes de calcular qualquer erro com os objetivos 2 e 3
+saida: resultados/calibracao_direcional
+herda:                                   # lidos e conferidos, nunca alterados. O código congelado da etapa 5 é conferido por interface_execucao
+  config/interface_fiacao.yaml: 6e1010f37a72160d59ed3f2ca33ba20c9458abe3bfe9045d33c6b59ac143aa9d
+  config/interface_soma.yaml: f3f8f92d4bac57f027b8d1900fc72abfaf768556e7d13e9530713747c8468505
+  resultados/interface_fiacao/final/regime.csv.gz: ccd080f56bc7533cb51a8b6313511161a4fa8093109a4d4d5c99dd9190409514
+  resultados/interface_fiacao/final/interfaces.json.gz: 37bde9174c8b2f241d800a54941957dbbba3972505be03716350a1266d92ef07
+  resultados/interface_fiacao/final/decisao_estagio1_regime.json: 88ca9c7105094d8eedaa7697390025c440bfebca3c5a80c25b6740b7eb0ad379
+conjuntos: [hemibrain, malecns]          # Hemibrain v1.2 e Male CNS v0.9
+leitura: L3                              # leitura anatômica, 12 parâmetros reais
+
+# O que NÃO muda entre objetivos: fiações e sementes (17101–17300), 80 sementes de calibração (15001–15040 ajustam, 15041–15080 selecionam), 5 amostras
+# por semente, 9 opções de entrada, regra do ponto de operação (não olha erro), leitura e grades de avaliação. Só muda a função de custo.
+velocidade_minima_m_s: 3.0               # v0: denominador = max(|v|, v0). Menor rapidez da grade multidirecional do artigo
+setores: 12                              # setores de 30° centrados em 0°, 30°, ..., 330° da direção de movimento no corpo
+base:                                    # os três objetivos que decidem
+  missao: {custo: missao}                                                       # original: J e seus pesos, com as funções congeladas
+  equilibrado: {custo: quadratico, grupos: setores, repouso: grupo}             # erro quadrático médio [m²/s²], média igual entre 12 direções e o repouso
+  relativo: {custo: norma_relativa, grupos: setores, repouso: grupo}            # média de |e|/max(|v|, v0), com a mesma ponderação por grupo
+sensibilidade:                           # só relato
+  missao_sem_empate: {custo: missao, empate: false}
+  equilibrado_sem_empate: {custo: quadratico, grupos: setores, repouso: grupo, empate: false}
+  equilibrado_sem_repouso: {custo: quadratico, grupos: setores, repouso: fora}
+  equilibrado_8_setores: {custo: quadratico, grupos: setores, repouso: grupo, setores: 8}
+  relativo_sem_empate: {custo: norma_relativa, grupos: setores, repouso: grupo, empate: false}
+  relativo_sem_repouso: {custo: norma_relativa, grupos: setores, repouso: fora}
+  relativo_8_setores: {custo: norma_relativa, grupos: setores, repouso: grupo, setores: 8}
+  relativo_v0_1.5: {custo: norma_relativa, grupos: setores, repouso: grupo, velocidade_minima_m_s: 1.5}
+  relativo_v0_6: {custo: norma_relativa, grupos: setores, repouso: grupo, velocidade_minima_m_s: 6.0}
+  relativo_amostras_iguais: {custo: norma_relativa, grupos: amostras}           # média simples das 200 amostras: 20% cruzeiro frontal e 20% repouso
+empate_m: 1.0                            # tolerância original em J, convertida para a unidade de cada custo pelo tempo total T_f + T_m:
+                                         # 1 m / 226,67 s = 0,00441 m/s (raiz do erro quadrático) e 1 m / (226,67 s × 12 m/s) = 0,0368% (relativo)
+otimizacao:                              # média das normas: convexa, sem solução fechada. Newton no custo suavizado sqrt(|e|² + eps²), eps decrescente
+  eps_m_s: [1.0, 1.0e-1, 1.0e-2, 1.0e-3, 1.0e-4, 1.0e-5, 1.0e-6, 1.0e-7]
+  iteracoes: 100                         # por eps
+  tolerancia_decremento: 1.0e-20
+  rcond: 1.0e-10                         # o mesmo corte de posto do ajuste original
+  lacuna_dual_max: 1.0e-6                # certificado: (primal − dual) / primal. Acima disto, a execução não emite decisão
+  gradiente_ls_max: 1.0e-8               # mínimos quadrados: |Xᵀr| / (|X|·|y|)
+reproducao_rtol: 1.0e-6                  # objetivo missao × arquivo original, rede a rede (a tolerância da conferência original)
+decisao:
+  margem_pp: 1.0
+  alfa: 0.05
+  metricas: [erro_geral, erro_cruzeiro]  # principal: erro_geral (grade multidirecional). erro_cruzeiro: secundária
+  familias: [pesos_embaralhados, religado_graus, embaralhado_blocos, religado_blocos]
+  realizacoes: 200
+  # Dentro de cada objetivo: a regra do estágio 1 original, sem mudança (IC da mediana dos controles − D, posição, Holm entre as 4 famílias por
+  #   conectoma e métrica, conjunção nos dois animais). Sem correção entre objetivos.
+  # vantagem: persiste = superior nas 4 famílias; parcial = em 1 a 3; nao_persiste = em nenhuma
+  # mudança do ganho = ganho no objetivo − ganho no objetivo missao, pareada por rede (as mesmas redes reamostradas nos dois objetivos):
+  #   diminui = IC95% todo abaixo de −1 p.p. · aumenta = todo acima de +1 · equivalente = dentro de ±1 · inconclusiva = o resto. Conjunção: igual nos dois.
+processos: 4
+custo: {familias: [pesos_embaralhados, religado_graus, embaralhado_blocos, religado_blocos], sementes: nulos_custo}     # 17061–17064: só tempo, erros não lidos
+
+historico:
+  - {data: "2026-12-30", mudanca: "protocolo registrado antes de calcular qualquer erro com os objetivos equilibrado e relativo. Já vistos: todos os resultados
+      de docs/interface_fiacao_final.md, inclusive os erros por direção e o ganho menor (27 a 55) com o decodificador livre; e, das amostras de calibração,
+      só a contagem por setor e a distribuição de rapidez, que não dependem de rede."}

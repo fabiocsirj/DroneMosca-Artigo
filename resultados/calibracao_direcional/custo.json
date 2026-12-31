@@ -1,0 +1,43 @@
+{
+ "redes": 32,
+ "processos": 4,
+ "calibrar_cpu_s": {
+  "count": 32.0,
+  "mean": 17.634231582843725,
+  "std": 12.892966290956993,
+  "min": 7.751794662000066,
+  "25%": 8.289627090749889,
+  "50%": 13.366651564499989,
+  "75%": 20.500067525999953,
+  "max": 67.88870587199995
+ },
+ "avaliar_cpu_s": {
+  "count": 32.0,
+  "mean": 5.130407300781229,
+  "std": 2.3576055646217826,
+  "min": 1.81340222599988,
+  "25%": 3.000379312250004,
+  "50%": 4.680510375500035,
+  "75%": 7.287911283249912,
+  "max": 9.928185704000043
+ },
+ "calibrar_cpu_s_por_familia": {
+  "hemibrain|embaralhado_blocos": 12.328841437249991,
+  "hemibrain|pesos_embaralhados": 21.778068372749885,
+  "hemibrain|religado_blocos": 7.915629471499983,
+  "hemibrain|religado_graus": 16.272112014000015,
+  "malecns|embaralhado_blocos": 9.640377281999974,
+  "malecns|pesos_embaralhados": 34.604008292999936,
+  "malecns|religado_blocos": 8.071730919750053,
+  "malecns|religado_graus": 30.463084872499962
+ },
+ "parede_calibrar_s": 161.65675514500003,
+ "parede_avaliar_s": 41.46733547500003,
+ "maior_lacuna_dual": 3.777480577885382e-09,
+ "maior_gradiente_ls": 1.9290774932522477e-14,
+ "estimativa_h": {
+  "calibrar": 1.9667066612532653,
+  "avaliar": 0.5721829253510177
+ },
+ "plataforma": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39"
+}

@@ -34,7 +34,7 @@
 
 \maketitle
 
-As redes A, B e D, a leitura anatômica, o decodificador livre e as métricas seguem as definições do artigo. Os erros são dados em porcentagem da distância percorrida. Os caminhos de arquivos são relativos à versão v1.4 do repositório público DroneMosca-Artigo (\url{https://github.com/fabiocsirj/DroneMosca-Artigo/tree/v1.4}).
+As redes A, B e D, a leitura anatômica, o decodificador livre e as métricas seguem as definições do artigo. Os erros são dados em porcentagem da distância percorrida. Os caminhos de arquivos são relativos à versão v1.5 do repositório público DroneMosca-Artigo (\url{https://github.com/fabiocsirj/DroneMosca-Artigo/tree/v1.5}). As seções S1 a S8 usam os mesmos dados, código e resultados da versão v1.4. As análises complementares das seções~\ref{sup:calibracao} e~\ref{sup:angular} foram registradas e executadas depois da v1.4, e seus arquivos entraram na v1.5. Os commits citados nessas seções são os do registro original, feito em um repositório privado, como descrito em \url{REGISTRO.md}.
 
 \section{Correção documentada}
 \label{sup:correcao}
@@ -65,7 +65,7 @@ em que $d$ é a dimensão de $G$. O último termo estabiliza o sistema em todos 
 \section{Fontes e reprodução das tabelas e figuras}
 \label{sup:fontes}
 
-Para reproduzir as Tabelas~\ref{tab:flywire}, \ref{tab:fases} e~\ref{tab:mapa}, ver as seções~\ref{sup:flywire}, \ref{sup:fases} e~\ref{sup:fase_anatomica}. O roteiro \url{scripts/tabelas_artigo.py} recalcula, a partir dos dados arquivados, as Tabelas 2 a 6 do artigo e a Tabela~\ref{tab:limite}, seguindo os procedimentos da Tabela~\ref{tab:fontes}. As pastas \url{resultados/interface_fiacao/final} (estudo principal) e \url{resultados/generalizacao_soma} (extensão) contêm os registros por rede, as decisões e as tabelas agregadas. Nos arquivos, \texttt{L3} identifica a leitura anatômica, \url{linear_otimo} identifica o decodificador livre e \texttt{medida} identifica a rede D. A opção \texttt{comparacao = B} indica a recalibração individual, sem relação com a rede B.
+Para reproduzir as Tabelas~\ref{tab:flywire}, \ref{tab:fases} e~\ref{tab:mapa}, ver as seções~\ref{sup:flywire}, \ref{sup:fases} e~\ref{sup:fase_anatomica}. O roteiro \url{scripts/tabelas_artigo.py} recalcula, a partir dos dados arquivados, as Tabelas 2 a 8 do artigo e a Tabela~\ref{tab:limite}, seguindo os procedimentos da Tabela~\ref{tab:fontes}. As pastas \url{resultados/interface_fiacao/final} (estudo principal), \url{resultados/generalizacao_soma} (extensão), \url{resultados/calibracao_direcional} (seção~\ref{sup:calibracao}) e \url{resultados/controle_fase} (seção~\ref{sup:angular}) contêm os registros por rede, as decisões e as tabelas agregadas. Nos arquivos, \texttt{L3} identifica a leitura anatômica, \url{linear_otimo} identifica o decodificador livre e \texttt{medida} identifica a rede D. A opção \texttt{comparacao = B} indica a recalibração individual, sem relação com a rede B.
 
 \begin{table}[!ht]
 \centering
@@ -89,11 +89,15 @@ Tabela & Fonte e procedimento \\
 5 e \ref{tab:limite} & No \url{regime.csv.gz} principal, selecionar \texttt{comparacao = B} e \texttt{leitura = L3}. Usar \url{erro_geral}, \url{angulo_geral}, \url{magnitude_geral}, \url{magnitude_frente} e \url{magnitude_tras}. Para as famílias aleatorizadas, calcular as medianas por conjunto e família e obter os extremos separadamente para embaralhamentos e religações. Para o movimento para trás, usar também \url{angulo_tras} e \url{erro_tras}. \\
 \addlinespace
 6 & Na extensão, consultar \url{tabela_M2_M3_intervencoes.csv}. Para o painel B, selecionar \texttt{leitura = L3} e as sementes 19621–19640 em \url{regime.csv.gz}. Parear por conjunto e semente. Do erro de \url{religado_graus}, subtrair o de \url{transplante_PFN_hdb}. Calcular a mediana das diferenças e contar as positivas, separadamente para \url{erro_cruzeiro} e \url{erro_geral}. Repetir com \url{totais_hdb_iguais} para a intervenção alternativa. \\
+\addlinespace
+7 & Em \url{resultados/calibracao_direcional/redes.csv.gz}, selecionar os objetivos \url{missao}, \texttt{equilibrado} e \texttt{relativo}. Por objetivo, conjunto e família, calcular a mediana dos 200 controles menos o erro de D e contar erros menores ou iguais ao de D. A mudança do ganho é o ganho no objetivo novo menos o do objetivo \url{missao}, e a parcela é a razão entre os dois. Os IC95\%, os valores-p de Holm e as classes estão em \url{tabela_contrastes.csv}. \\
+\addlinespace
+8 & Em \url{resultados/controle_fase/redes.csv.gz}, selecionar \texttt{comparacao = B}. Por conjunto e métrica, Q1 e Q2 são as medianas das famílias \texttt{angular} e \url{referencia} menos o erro de D, Q3 é a diferença entre essas medianas e Q4 = Q3/Q2. Os IC95\%, os valores-p de Holm, as classes e as leituras estão em \url{decisao.json}. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Os valores foram arredondados após a agregação. A Figura 1 esquematiza as equações das seções 3.1 a 3.3 do artigo. A Figura 2 usa os esqueletos e as malhas públicos do Hemibrain v1.2, obtidos por \url{scripts/baixar_morfologia_hemibrain.py}, e é gerada por \url{scripts/figura_fases_3d.py}. As Figuras 3 e 4 usam os dados de \url{regime.csv.gz} da análise principal com recalibração individual e leitura anatômica. A Figura 3 inclui também os erros de B da Tabela 3. A Figura 5 usa a coluna \url{ganho} de \url{tabela1_decodificadores.csv} para \texttt{L3} e \url{linear_otimo} nos três níveis de ruído. O roteiro \url{scripts/figuras_artigo.py} desta revisão gera as Figuras 3 a 5 sem repetir simulações nem recalcular decisões. Para conferir o código desde as contagens de sinapses, \url{scripts/verificar_amostra.py} recalibra e avalia D e a primeira rede de cada família nos dois conectomas e compara os erros com os arquivados.
+Os valores foram arredondados após a agregação. A Figura 1 esquematiza as equações das seções 3.1 a 3.3 do artigo. A Figura 2 usa os esqueletos e as malhas públicos do Hemibrain v1.2, obtidos por \url{scripts/baixar_morfologia_hemibrain.py}, e é gerada por \url{scripts/figura_fases_3d.py}. As Figuras 3 e 4 usam os dados de \url{regime.csv.gz} da análise principal com recalibração individual e leitura anatômica. A Figura 3 inclui também os erros de B da Tabela 3. A Figura 5 usa a coluna \url{ganho} de \url{tabela1_decodificadores.csv} para \texttt{L3} e \url{linear_otimo} nos três níveis de ruído. O roteiro \url{scripts/figuras_artigo.py} desta revisão gera as Figuras 3 a 5 sem repetir simulações nem recalcular decisões. Nas Tabelas 3, 7 e 8, o roteiro recalcula os valores pontuais a partir dos erros por rede e os confere com as decisões registradas. Os IC95\%, os valores-p e as classes são lidos dessas decisões, pois dependem de reamostragens já feitas. Para conferir o código desde as contagens de sinapses, \url{scripts/verificar_amostra.py} recalibra e avalia D e a primeira rede de cada família nos dois conectomas e compara os erros com os arquivados.
 
 \section{Regras de classificação dos contrastes}
 \label{sup:regras}
@@ -130,7 +134,7 @@ Se as classes coincidem nos dois conectomas, conservamos essa classe. Se diferem
 
 \subsection{Perturbações das contagens}
 
-Na análise de vantagem, reamostramos independentemente as versões perturbadas e os controles. A superioridade requer simultaneamente limites inferiores acima de 1~p.p. para a diferença de medianas e de 0,95 para a AUC, conforme a seção 3.6 do artigo. Na análise de estabilidade, o ganho de D é a mediana do erro perturbado menos o erro original (seção~\ref{sup:correcao}). Aplicamos as cinco classes da Tabela~\ref{tab:classes} sem teste de posição.
+Na análise de vantagem, reamostramos independentemente as versões perturbadas e os controles. A superioridade requer simultaneamente limites inferiores acima de 1~p.p.\ para a diferença de medianas e de 0,95 para a AUC, conforme a seção 3.6 do artigo. Na análise de estabilidade, o ganho de D é a mediana do erro perturbado menos o erro original (seção~\ref{sup:correcao}). Aplicamos as cinco classes da Tabela~\ref{tab:classes} sem teste de posição.
 
 \section{Limite inferior do erro vetorial imposto pela rapidez}
 \label{sup:limite}
@@ -331,5 +335,279 @@ Maior mudança na fase de um hΔB & 0,9° & 1,2° & 4,6° \\
 O módulo ajustado ficou abaixo de 45° nos três conectomas, com a maior diferença no FlyWire (17°). B representa, portanto, uma geometria regular, e não a melhor descrição da anatomia de cada animal. Em um cálculo descritivo feito nesta revisão, fixamos o módulo em 45° e reajustamos $a$ e $c$. As fases dos hΔB mudaram no máximo 1,2° no Hemibrain e no Male CNS e 4,6° no FlyWire. Não repetimos as simulações com essas fases nem com os pesos de B calculados a partir do deslocamento ajustado.
 
 \textbf{Reprodução da Tabela~\ref{tab:mapa}.} Os parâmetros estão em \url{fases_fb_metadados.json}, nas pastas \url{fases_hemibrain}, \url{fases_malecns} e \url{fases_v783} de \url{data/processed}. As posições e fases por neurônio estão em \url{fases_fb.csv}, nas mesmas pastas. O resíduo e as duas últimas linhas são recalculados a partir desse arquivo com a função \url{ajustar_mapa} de \url{src/camada1/fase_fb.py}, restringindo a busca de $\delta_{\mathrm{anat}}$ a −45° ou +45°, conforme o sinal do ajuste original.
+
+\clearpage
+\section{Objetivos de calibração alternativos}
+\label{sup:calibracao}
+
+Esta análise complementar foi registrada em 30/12/2026, depois da avaliação principal e antes do cálculo de qualquer erro com os objetivos novos. Ela não altera o protocolo, os dados nem as decisões da avaliação principal.
+
+\textbf{Pergunta e desenho.} A calibração original prioriza o cruzeiro em dois passos. No ajuste dos 12 coeficientes, os pesos $T^2/n$ dão a cada amostra frontal cerca de 30,9 vezes o peso de uma manobra, e o grupo frontal recebe 88,5\% do peso total. Na seleção entre as nove opções de entrada, o cruzeiro recebe 73,5\% do peso de $J$. A análise perguntou se a vantagem de D na grade multidirecional depende dessa prioridade. Recalibramos as 1.606 redes da avaliação principal, isto é, D, as 1.600 fiações finais (sementes 17101 a 17300 em cada família) e os quatro controles uniformes, com três objetivos. O objetivo \texttt{missao} reproduz o original. Nos objetivos \texttt{equilibrado} e \texttt{relativo}, o ajuste e a seleção usam o mesmo custo. Mantivemos as redes, as 40 sementes de ajuste (15001 a 15040), as 40 de seleção (15041 a 15080), as cinco amostras por semente, as nove opções de entrada, a regra do ponto de operação, que não usa erros, a leitura anatômica e as duas grades de avaliação.
+
+\textbf{Pesos e custos.} A direção de movimento é o ângulo no corpo, agrupado em 12 setores de 30°, centrados em 0°, 30°, \ldots, 330°. As amostras de cruzeiro entram no setor frontal, junto com as manobras dessa direção. Cada setor tem de 5 a 17 manobras em cada metade das sementes. O repouso, com 40 amostras por metade, forma um grupo próprio, e os 13 grupos recebem o mesmo peso total. Sendo $e$ o erro vetorial da velocidade, o objetivo \texttt{equilibrado} minimiza a média ponderada de $\|e\|^2$, em m$^2$/s$^2$. O \texttt{relativo} minimiza a média ponderada de $\|e\|/\max(\|v\|,v_0)$, com $v_0=3$~m/s, a menor rapidez da grade. Ficam abaixo de $v_0$ 29 ou 30 das 120 manobras em movimento de cada metade, e o repouso conta como $\|e\|/v_0$. Esse problema é convexo e não tem solução fechada. Usamos o método de Newton com suavização decrescente, e a lacuna dual certificou a distância ao ótimo. Mantivemos a regra de desempate da seleção, convertendo a tolerância de 1~m pelo tempo total de $J$, 226,7~s. Ela corresponde a 0,0044~m/s na raiz do erro quadrático médio no \texttt{equilibrado} e a 0,037\% no \texttt{relativo}. A calibração gravou as interfaces antes da avaliação e não teve acesso às grades.
+
+\textbf{Regras de decisão.} Em cada objetivo, aplicamos as classes da Tabela~\ref{tab:classes}, com Holm entre as quatro famílias por animal, métrica e objetivo. A vantagem persiste se D for superior às quatro famílias nos dois animais, é parcial com uma a três famílias e não persiste com nenhuma. A mudança do ganho em relação ao objetivo \texttt{missao} foi estimada com as mesmas redes reamostradas nos dois objetivos. Ela diminui se todo o IC95\% ficar abaixo de $-1$~p.p., aumenta se ficar acima de $+1$~p.p., é equivalente se ficar entre esses limites e é inconclusiva nos demais casos. A classe conjunta exige a mesma classe nos dois animais. A grade multidirecional foi a métrica principal, e o cruzeiro frontal, a secundária. Não houve correção entre objetivos nem entre métricas. Uma rede sem opção utilizável receberia erro 100.
+
+\textbf{Conferências.} Todas as conferências registradas foram aprovadas. As 1.606 redes foram calibradas nos três objetivos e nas dez variantes de sensibilidade, e nenhuma ficou sem opção utilizável. Com o objetivo \texttt{missao}, as fiações, as opções escolhidas, os coeficientes, os custos e os erros reproduziram os originais rede a rede, com diferença relativa de até $10^{-6}$. A maior lacuna dual do \texttt{relativo} foi $4{,}6\times10^{-9}$, e o maior gradiente dos mínimos quadrados, $3{,}8\times10^{-14}$.
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Ganhos de D por família com os objetivos alternativos. {\mdseries Ganho em pontos percentuais, com IC95\%. A coluna $k$ conta, entre 200 controles, os que tiveram erro menor ou igual ao de D. D foi superior em todas as linhas, com $p$ ajustado de 0,020, exceto nas duas linhas com $k=2$, em que foi 0,030. Os valores com o objetivo original estão na Tabela 3 do artigo.}}
+\label{tab:calib_ganhos}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Hemibrain}} & \multicolumn{2}{c@{}}{\textbf{Male CNS}} \\
+\cmidrule(lr){2-3} \cmidrule(l){4-5}
+Família & Ganho [IC95\%] & $k$ & Ganho [IC95\%] & $k$ \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Grade multidirecional, objetivo equilibrado} (D = 16,5\% e 10,3\%)} \\
+\addlinespace[2pt]
+Embaralhamento global & 42,7 [40,4 a 44,7] & 0 & 46,0 [43,6 a 49,1] & 0 \\
+Religação por graus & 71,1 [69,3 a 72,1] & 0 & 76,8 [74,7 a 78,2] & 0 \\
+Embaralhamento em blocos & 33,9 [32,0 a 35,9] & 0 & 39,1 [37,5 a 41,8] & 0 \\
+Religação em blocos & 68,2 [65,4 a 69,6] & 0 & 74,1 [71,5 a 76,6] & 0 \\
+\midrule[0.2pt]
+\multicolumn{5}{@{}l}{\textbf{Grade multidirecional, objetivo relativo} (D = 16,5\% e 9,9\%)} \\
+\addlinespace[2pt]
+Embaralhamento global & 39,2 [37,3 a 41,6] & 0 & 43,3 [42,3 a 45,5] & 0 \\
+Religação por graus & 71,3 [69,9 a 72,9] & 0 & 77,6 [75,6 a 79,1] & 0 \\
+Embaralhamento em blocos & 31,8 [30,4 a 33,7] & 0 & 37,7 [36,1 a 40,1] & 0 \\
+Religação em blocos & 68,8 [65,6 a 70,5] & 0 & 74,9 [73,1 a 77,0] & 0 \\
+\midrule[0.2pt]
+\multicolumn{5}{@{}l}{\textbf{Cruzeiro frontal, objetivo equilibrado} (D = 11,5\% e 8,4\%)} \\
+\addlinespace[2pt]
+Embaralhamento global & 62,4 [59,6 a 64,1] & 0 & 66,2 [63,4 a 68,7] & 0 \\
+Religação por graus & 58,3 [56,5 a 62,5] & 0 & 62,7 [61,2 a 65,4] & 0 \\
+Embaralhamento em blocos & 56,4 [54,2 a 60,4] & 0 & 63,7 [58,7 a 66,4] & 0 \\
+Religação em blocos & 57,5 [54,6 a 59,6] & 0 & 62,1 [58,6 a 64,7] & 0 \\
+\midrule[0.2pt]
+\multicolumn{5}{@{}l}{\textbf{Cruzeiro frontal, objetivo relativo} (D = 16,7\% e 9,7\%)} \\
+\addlinespace[2pt]
+Embaralhamento global & 67,4 [63,0 a 71,3] & 0 & 74,3 [67,3 a 77,3] & 0 \\
+Religação por graus & 58,6 [55,3 a 64,3] & 2 & 67,9 [64,9 a 71,1] & 0 \\
+Embaralhamento em blocos & 57,6 [53,3 a 60,8] & 0 & 66,0 [59,9 a 70,2] & 0 \\
+Religação em blocos & 54,9 [50,3 a 58,4] & 2 & 66,1 [63,4 a 69,4] & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Mudança do ganho na grade multidirecional em relação ao objetivo original. {\mdseries A mudança, em pontos percentuais, e a parcela mantida do ganho original, em porcentagem, foram estimadas com as mesmas redes nos dois objetivos, com IC95\%. A parcela é o ganho com o objetivo alternativo dividido pelo original. A classe foi ``diminui'' em todas as linhas e nos dois animais.}}
+\label{tab:calib_mudanca}
+\footnotesize
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Hemibrain}} & \multicolumn{2}{c@{}}{\textbf{Male CNS}} \\
+\cmidrule(lr){2-3} \cmidrule(l){4-5}
+Família & Mudança (p.p.) & Parcela & Mudança (p.p.) & Parcela \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Objetivo equilibrado}} \\
+\addlinespace[2pt]
+Embaralhamento global & $-75{,}5$ [$-81{,}7$ a $-66{,}3$] & 36\% [34 a 39] & $-77{,}4$ [$-83{,}8$ a $-69{,}6$] & 37\% [35 a 40] \\
+Religação por graus & $-26{,}1$ [$-34{,}0$ a $-19{,}1$] & 73\% [68 a 79] & $-29{,}1$ [$-33{,}6$ a $-23{,}5$] & 73\% [69 a 77] \\
+Embaralhamento em blocos & $-67{,}1$ [$-72{,}7$ a $-62{,}0$] & 34\% [31 a 36] & $-88{,}7$ [$-95{,}8$ a $-81{,}5$] & 31\% [29 a 33] \\
+Religação em blocos & $-26{,}5$ [$-30{,}2$ a $-21{,}4$] & 72\% [69 a 76] & $-31{,}5$ [$-36{,}3$ a $-23{,}7$] & 70\% [67 a 76] \\
+\midrule[0.2pt]
+\multicolumn{5}{@{}l}{\textbf{Objetivo relativo}} \\
+\addlinespace[2pt]
+Embaralhamento global & $-79{,}0$ [$-84{,}8$ a $-69{,}5$] & 33\% [31 a 36] & $-80{,}0$ [$-85{,}9$ a $-71{,}7$] & 35\% [33 a 38] \\
+Religação por graus & $-25{,}9$ [$-33{,}2$ a $-18{,}5$] & 73\% [68 a 79] & $-28{,}3$ [$-32{,}8$ a $-22{,}7$] & 73\% [70 a 77] \\
+Embaralhamento em blocos & $-69{,}2$ [$-74{,}7$ a $-64{,}2$] & 31\% [30 a 33] & $-90{,}0$ [$-97{,}8$ a $-82{,}8$] & 30\% [28 a 31] \\
+Religação em blocos & $-25{,}9$ [$-29{,}8$ a $-20{,}9$] & 73\% [69 a 77] & $-30{,}7$ [$-35{,}2$ a $-23{,}0$] & 71\% [68 a 77] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na grade, as medianas dos controles diminuíram de 30,5 a 93,7~p.p., e o erro de D diminuiu 4,6~p.p.\ no Hemibrain e 3,3 e 3,7~p.p.\ no Male CNS, nos objetivos equilibrado e relativo, respectivamente. A proporção de controles com erro multidirecional acima de 100\% passou de 73\% e 78\% para no máximo 2\% em cada animal. No cruzeiro frontal, a mudança do ganho foi classificada como aumento em todas as combinações, de $+31{,}2$ a $+50{,}7$~p.p. O erro de D aumentou 9,2 e 5,7~p.p.\ no equilibrado e 14,4 e 7,0~p.p.\ no relativo, e as medianas dos controles aumentaram de 40,4 a 59,8~p.p. Com os objetivos alternativos, D teve erro menor que os quatro controles uniformes nas duas grades e nos dois animais.
+
+\textbf{Previsões registradas.} O protocolo previa que o ganho multidirecional diminuiria muito, com os controles voltando para perto ou abaixo de 100\%, que D continuaria superior às quatro famílias na grade e que o erro frontal de D aumentaria. As três previsões se confirmaram. Para a superioridade no cruzeiro frontal, não havia previsão firme, e D foi superior.
+
+\textbf{Sensibilidades, sem decisão.} As variantes foram a seleção sem empate nos três objetivos, a exclusão do repouso e oito setores de 45° nos objetivos novos, e $v_0$ de 1,5 e 6~m/s e a média simples das 200 amostras no \texttt{relativo}. Em todas, D foi superior às quatro famílias nos dois animais, e a classe da mudança nos objetivos novos não se alterou. Sem empate, a mudança no objetivo original foi equivalente a zero ou inconclusiva. A maior diferença veio da média simples das amostras, com erro frontal de D de 5,4\% e 5,6\% e erro multidirecional de 18,3\% e 10,4\%. Em um corte definido depois dos resultados, exigir folga no ponto de operação mudou os ganhos em até 1~p.p.\ nos objetivos novos e em até 5,4~p.p.\ no original.
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Erro de D e controles com erro menor ou igual ao de D por direção de movimento. {\mdseries Análise descritiva, acrescentada depois dos resultados. Os grupos de direção são os da Figura 4 do artigo. Os erros estão em porcentagem da distância, e os pares seguem a ordem Hemibrain e Male CNS. As contagens referem-se aos 800 controles de cada animal.}}
+\label{tab:calib_direcoes}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Erro de D (\%)}} & \multicolumn{3}{c@{}}{\textbf{Controles com erro $\leq$ D}} \\
+\cmidrule(lr){2-4} \cmidrule(l){5-7}
+Direção & Original & Equilibrado & Relativo & Original & Equilibrado & Relativo \\
+\midrule
+Frente & 2,8 e 3,6 & 10,6 e 8,1 & 15,6 e 9,3 & 0 e 0 & 0 e 0 & 3 e 0 \\
+Oblíqua à frente & 14,6 e 11,2 & 12,8 e 10,4 & 14,3 e 10,4 & 0 e 0 & 0 e 0 & 0 e 0 \\
+Lateral & 26,4 e 15,3 & 18,8 e 9,9 & 17,7 e 9,3 & 0 e 0 & 0 e 0 & 0 e 0 \\
+Oblíqua para trás & 27,9 e 16,3 & 19,6 e 10,7 & 17,7 e 9,9 & 0 e 0 & 14 e 0 & 70 e 0 \\
+Para trás & 27,5 e 18,7 & 20,2 e 11,0 & 18,6 e 9,6 & 1 e 1 & 45 e 4 & 223 e 22 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No movimento para trás do Hemibrain, com o objetivo relativo, 147 dos 200 controles com embaralhamento em blocos, com mediana de 14,7\%, e 76 dos 200 com embaralhamento global igualaram ou superaram D, que errou 18,6\%. Nenhuma rede religada o fez. Os controles uniformes global e por par de tipos erraram 6,5\% e 8,3\%. Nessa direção, os erros dos quatro controles uniformes ficaram entre 182\% e 230\% com o objetivo original e entre 6,5\% e 29,0\% com os alternativos.
+
+\textbf{Limitações.} A análise foi registrada depois de conhecidos os resultados da avaliação original. Ela usa apenas a leitura anatômica, que supõe a fase anatômica de cada hΔB, adequada a D e possivelmente inadequada a parte dos controles, de modo que o ganho é do conjunto formado pela fiação e pela leitura. As amostras de calibração são as originais, com apenas 5 a 17 manobras por direção em cada metade. Não refizemos missões, ruído, decodificador livre nem as redes A e B. Os intervalos reamostram controles com D fixo, e o menor $p$ ajustado possível com 200 controles por família é 0,020.
+
+\textbf{Rastreabilidade.} Os arquivos a seguir estão na versão v1.5 do repositório público, idênticos aos do registro original. A Tabela~\ref{tab:sha} lista as somas SHA-256, e \url{REGISTRO.md}, as do protocolo congelado.
+
+\begin{itemize}\raggedright
+  \item \textbf{Registro.} Protocolo (\url{docs/calibracao_direcional_protocolo.md}) e configuração (\url{config/calibracao_direcional.yaml}) registrados no commit f993ddd, com cópia exata em \url{protocolos_congelados/calibracao_direcional_f993ddd}. Interfaces calibradas gravadas no commit 1d255ca, antes da avaliação.
+  \item \textbf{Código e testes.} \url{src/camada2/calibracao_direcional.py} e 32 testes em \url{tests/test_calibracao_direcional.py}, que fazem parte da suíte da v1.5.
+  \item \textbf{Resultados.} Relatório (\url{docs/calibracao_direcional_resultados.md}) e dados (\url{resultados/calibracao_direcional}). A Tabela 7 do artigo e as Tabelas~\ref{tab:calib_ganhos} e~\ref{tab:calib_mudanca} vêm de \url{tabela_contrastes.csv}, e \url{scripts/tabelas_artigo.py} recalcula a Tabela 7 em \url{artigo/tabelas/tabela7_calibracao.csv}. A Tabela~\ref{tab:calib_direcoes} vem de \url{redes.csv.gz} e \url{tabela_direcoes.csv}.
+  \item \textbf{Plataforma.} Ubuntu 24.04, Python 3.12.3, NumPy 2.5.5 e SciPy 1.18.1, com quatro processos de um fio. A calibração levou 2 h 24 min, e a avaliação, 1 h 04 min.
+\end{itemize}
+
+\clearpage
+\section{Controle angular das contagens}
+\label{sup:angular}
+
+Esta análise complementar foi registrada em 31/12/2026, depois da avaliação principal e antes do cálculo de qualquer erro das fiações permutadas. Ela perguntou quanto da vantagem de D se explica pela organização das contagens segundo a diferença de fase.
+
+\textbf{Diferença de fase.} Para a projeção do PFN $j$ para o hΔB $i$, definimos
+\begin{equation*}
+\Delta_{ij}=\operatorname{wrap}_{[-180^\circ,\,180^\circ)}(\phi_i-\phi_j-\delta_j),\qquad \delta_j=\sigma_{\mathrm{lat}}\,\delta^{\mathrm{ref}}_{P(j)},
+\end{equation*}
+em que $\phi$ são as fases anatômicas da seção~\ref{sup:fase_anatomica} e $\delta^{\mathrm{ref}}$ são os ângulos de referência da equação dos pesos de B. Com $\sigma_{\mathrm{lat}}=-1$, $\delta_j$ vale $+45^\circ$ e $-45^\circ$ nos PFNd direito e esquerdo e $-135^\circ$ e $+135^\circ$ nos PFNv. Assim, $\Delta=0$ é o alvo de B. Um teste confirmou que, em cada hΔB e população, o PFN de menor $|\Delta|$ recebe o maior peso em B. Dentro de um par de tipo e lado, $\delta_j$ é constante, e centrar as faixas no alvo de B apenas translada a grade de faixas. O lado é o do PFN de origem, pois os hΔB não têm lado anotado nesses conjuntos. Todas as conexões internas são excitatórias, e a permutação preserva o sinal.
+
+\textbf{Faixas.} As faixas são semiabertas, com a faixa 0 centrada em $c$ e índice $k=\lfloor(\Delta-c+w/2)/w\rfloor \bmod (360/w)$. A faixa que contém $\pm180^\circ$ une as duas extremidades. Arredondamos $\Delta$ a $10^{-9}$ grau antes da atribuição. A menor distância de $\Delta$ a uma fronteira de 30° foi de 0,09° no Hemibrain e 0,46° no Male CNS. A largura principal, $w=30^\circ$ com $c=0$, é o desvio-padrão do núcleo dos pesos de B. Os 19 hΔB ficam espaçados em cerca de 19° de fase, e uma faixa de 30° reúne em média 1,6 hΔB por PFN. A média de um cosseno numa faixa de largura $w$ é $\sin(w/2)/(w/2)$, de modo que, com 30°, o primeiro harmônico do perfil por faixa mantém 98,9\% da amplitude, e o segundo, que descreve a bimodalidade entre axônio e dendrito dos PFNd, 95,5\%. As variantes de sensibilidade usaram $w=15^\circ$, $w=60^\circ$ e $w=30^\circ$ com $c=15^\circ$.
+
+\textbf{Permutação e sementes.} Cada estrato reúne as arestas PFN → hΔB de D com o mesmo par ordenado de tipos, o mesmo lado do PFN e, no controle angular, a mesma faixa. A referência usa apenas o par de tipos e o lado. Um estrato é permutável quando tem pelo menos duas arestas com contagens distintas. Geramos 200 redes por família e animal, com a mesma semente nos dois animais e sementes inéditas: 23001 a 23200 (angular, 30°), 23201 a 23400 (referência), 23401 a 23600 (15°), 23601 a 23800 (60°) e 23801 a 24000 (30° deslocada). Usamos \url{numpy.random.default_rng} e \url{rng.permutation} em cada estrato, na ordem crescente dos rótulos. Nenhuma rede foi descartada, e todas foram calibradas com a interface da análise principal.
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Estratos e preservação do perfil angular. {\mdseries Unitários são estratos com uma só aresta. A fração de arestas alteradas é a esperada numa permutação uniforme, igual à observada em até 0,2 ponto. As amplitudes são o módulo do primeiro (H1) ou do segundo (H2) harmônico das contagens em função de $\Delta$, relativo a D e médio entre os lados. CV é o coeficiente de variação do total recebido dos PFN por hΔB, que vale 0,036 em D no Hemibrain e 0,029 no Male CNS. Medianas por rede.}}
+\label{tab:ang_estratos}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+Conjunto & Família & Estratos & Unitários & \shortstack{Arestas\\permutáveis} & \shortstack{Arestas\\alteradas} & \shortstack{Sinapses\\deslocadas} & \shortstack{H1\\PFNd} & \shortstack{H2\\PFNd} & \shortstack{H1\\PFNv} & CV \\
+\midrule
+Hemibrain & Angular 30° & 31 & 4 & 99,1\% & 91,3\% & 27\% & 0,98 & 0,95 & 0,99 & 0,17 \\
+& Referência & 4 & 0 & 100\% & 97,8\% & 40\% & 0,27 & 0,75 & 0,96 & 0,19 \\
+& 15° & 52 & 3 & 99,3\% & 86,5\% & 24\% & 1,00 & 0,99 & 1,00 & 0,13 \\
+& 60° & 18 & 0 & 100\% & 94,2\% & 31\% & 0,97 & 0,92 & 0,99 & 0,18 \\
+& 30° deslocada & 30 & 4 & 99,1\% & 91,4\% & 28\% & 1,00 & 0,95 & 0,99 & 0,17 \\
+\midrule[0.2pt]
+Male CNS & Angular 30° & 33 & 3 & 99,4\% & 91,6\% & 30\% & 0,99 & 0,96 & 0,99 & 0,22 \\
+& Referência & 4 & 0 & 100\% & 98,1\% & 42\% & 0,26 & 0,73 & 0,94 & 0,24 \\
+& 15° & 60 & 9 & 98,1\% & 86,1\% & 26\% & 1,00 & 0,99 & 1,00 & 0,16 \\
+& 60° & 18 & 0 & 100\% & 94,8\% & 33\% & 0,92 & 0,89 & 0,99 & 0,22 \\
+& 30° deslocada & 32 & 2 & 99,1\% & 91,5\% & 30\% & 0,98 & 0,95 & 0,99 & 0,18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Contrastes e leitura registrada.} Para cada animal e métrica, Q1 compara D com o controle angular e Q2 compara D com a referência, ambos com a estatística e as classes da Tabela~\ref{tab:classes} e com Holm entre Q1 e Q2. Q3 é a diferença entre as medianas da referência e do controle angular, com IC95\% obtido reamostrando as duas famílias de forma independente. Q4 é a fração Q3/Q2, interpretada apenas quando Q2 é superior. Como D é um elemento do grupo de permutações por estrato e os controles são sorteios uniformes desse grupo, o teste de posição é um teste de permutação de Monte Carlo exato, o que não vale para as religações do artigo. Antes dos dados, registramos a leitura conjunta. Com Q2 e Q3 superiores, a organização angular explica a vantagem sobre a referência se Q1 for equivalente e explica parte dela se Q1 for superior. Com Q2 superior, Q3 equivalente e Q1 superior, ela não explica a vantagem. As demais combinações são inconclusivas. A conclusão geral exige a mesma leitura nos dois animais.
+
+\textbf{Conferências.} Todas foram aprovadas: cobertura completa, com D e cada família e semente avaliados exatamente uma vez em cada animal; erros de D iguais aos arquivados com tolerância relativa de $10^{-6}$; métricas finitas; fiações distintas em cada família; e nenhuma igual a D. As 2.002 redes foram calibradas, e nenhuma ficou sem folga no ponto de operação.
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Contrastes registrados do controle angular de 30°. {\mdseries Diferenças em pontos percentuais e frações em porcentagem, com IC95\%. O $p_{\mathrm{Holm}}$ corrige Q1 e Q2 em cada animal e métrica. S indica superior e NI, não inferior. Q3 foi superior nas quatro combinações. A leitura registrada foi ``explica parte'' em todas as combinações, exceto na grade do Hemibrain, em que foi inconclusiva. A leitura geral foi ``explica parte'' no cruzeiro frontal e diferiu entre os animais na grade.}}
+\label{tab:ang_decisoes}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Conectoma & \shortstack{Q1: angular − D\\{[IC95\%]}} & $p_{\mathrm{Holm}}$ & \shortstack{Q2: referência − D\\{[IC95\%]}} & \shortstack{Q3: referência −\\angular [IC95\%]} & \shortstack{Q4: fração\\{[IC95\%]}} \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Cruzeiro frontal}} \\
+\addlinespace[2pt]
+Hemibrain & 3,4 [3,2 a 3,6] S & 0,010 & 24,0 [20,1 a 28,4] S & 20,6 [16,7 a 24,9] & 86\% [83 a 88] \\
+Male CNS & 2,3 [2,1 a 2,5] S & 0,040 & 24,5 [20,7 a 29,9] S & 22,2 [18,5 a 27,7] & 91\% [89 a 92] \\
+\midrule[0.2pt]
+\multicolumn{6}{@{}l}{\textbf{Grade multidirecional}} \\
+\addlinespace[2pt]
+Hemibrain & 2,9 [2,5 a 3,5] NI & 0,214 & 111,7 [99,9 a 121,4] S & 108,7 [96,8 a 118,6] & 97\% [97 a 98] \\
+Male CNS & 9,3 [8,1 a 10,4] S & 0,015 & 125,6 [116,3 a 131,5] S & 116,3 [106,9 a 122,3] & 93\% [92 a 94] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na grade multidirecional do Hemibrain, o IC de Q1 ficou acima da margem, mas 42 das 200 redes angulares (21\%) erraram tanto quanto D ou menos. Como a superioridade exige também o teste de posição, a classe foi ``não inferior''. Ela não indica igualdade, pois a equivalência exigiria o IC entre $-1$ e $+1$~p.p. No cruzeiro frontal, nenhuma rede angular do Hemibrain igualou D, e 7 das 200 do Male CNS (3,5\%) o igualaram ou superaram.
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Sensibilidade à largura e à posição das faixas, sem decisão. {\mdseries Resíduo da família em relação a D, em pontos percentuais, com IC95\%. A coluna ``$\leq$ D'' conta, entre 200 redes, as que tiveram erro menor ou igual ao de D. A fração preservada é a mesma razão de Q4, com IC95\%.}}
+\label{tab:ang_sens}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Hemibrain}} & \multicolumn{3}{c@{}}{\textbf{Male CNS}} \\
+\cmidrule(lr){2-4} \cmidrule(l){5-7}
+Faixa & Resíduo [IC95\%] & $\leq$ D & Fração preservada & Resíduo [IC95\%] & $\leq$ D & Fração preservada \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Cruzeiro frontal}} \\
+\addlinespace[2pt]
+30° (principal) & 3,4 [3,2 a 3,6] & 0 & 86\% [83 a 88] & 2,3 [2,1 a 2,5] & 7 & 91\% [89 a 92] \\
+15° & 0,7 [0,5 a 0,8] & 50 & 97\% [96 a 98] & 0,2 [0,0 a 0,3] & 85 & 99\% [99 a 100] \\
+60° & 1,0 [0,8 a 1,1] & 39 & 96\% [95 a 97] & 3,2 [2,8 a 3,4] & 6 & 87\% [84 a 90] \\
+30° deslocada & $-0{,}0$ [$-0{,}1$ a 0,2] & 100 & 100\% [99 a 101] & 1,2 [1,0 a 1,4] & 30 & 95\% [94 a 96] \\
+\midrule[0.2pt]
+\multicolumn{7}{@{}l}{\textbf{Grade multidirecional}} \\
+\addlinespace[2pt]
+30° (principal) & 2,9 [2,5 a 3,5] & 42 & 97\% [97 a 98] & 9,3 [8,1 a 10,4] & 2 & 93\% [92 a 94] \\
+15° & 4,6 [3,9 a 5,5] & 23 & 96\% [95 a 97] & 6,5 [6,0 a 6,8] & 5 & 95\% [94 a 95] \\
+60° & 3,5 [3,1 a 4,3] & 35 & 97\% [96 a 97] & 8,9 [8,0 a 9,9] & 5 & 93\% [92 a 94] \\
+30° deslocada & 5,7 [5,3 a 6,3] & 7 & 95\% [94 a 95] & 9,7 [8,9 a 10,8] & 0 & 92\% [91 a 93] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No cruzeiro frontal, o resíduo não diminuiu de forma monótona com a largura e dependeu da posição das fronteiras. Com 15°, ficou equivalente a zero nos dois animais e, com 30° deslocada, no Hemibrain. Na grade, persistiu em todas as variantes, com limites inferiores acima de 2~p.p. Com faixas de 15°, o Male CNS tem 9 estratos unitários, e 41 dos 60 estratos têm menos de 10 arestas, o que limita o quanto o arranjo interno pode variar.
+
+\textbf{Totais por neurônio e calibração.} As permutações preservam o conjunto de contagens de cada estrato, mas não os totais por hΔB nem por PFN. Os denominadores $N_i$ continuam os de D, como em todas as famílias do artigo. Em uma análise exploratória feita depois dos dados, a correlação de Spearman entre o erro e o CV do total por hΔB dentro de cada família ficou entre $-0{,}10$ e $+0{,}16$, o que não separa o efeito do arranjo dentro das faixas do efeito desses totais. A fração tônica escolhida ficou no limite superior da grade de opções, 1, em todas as redes angulares do Hemibrain e em 51\% das do Male CNS, ante 0,75 em D. A grade de opções é a da análise principal e não foi ampliada, e parte do resíduo pode refletir esse limite.
+
+\textbf{Contexto descritivo.} As medianas da referência, de 26,3\% e 27,2\% no cruzeiro frontal e de 132,8\% e 139,1\% na grade, ficaram na mesma faixa das famílias da Tabela 3 do artigo. As plataformas diferem, e essa comparação não é um teste.
+
+\textbf{Limitações.} As conclusões valem para as faixas testadas, sem estimativa contínua, por exemplo com permutação ponderada pela distância de fase. As fases dos PFN são as dos glomérulos, em passos de 45° por lado. Holm corrige apenas Q1 e Q2, e a sensibilidade não tem correção. A grade é estacionária, com sensores ideais, sem missões, ruído ou decodificador livre. A permutação não demonstra que a mosca use esse mecanismo nem identifica a causa do resíduo, e uma diferença não significativa não prova ausência de informação.
+
+\textbf{Rastreabilidade.} Os arquivos a seguir estão na versão v1.5 do repositório público, idênticos aos do registro original. A Tabela~\ref{tab:sha} lista as somas SHA-256, e \url{REGISTRO.md}, as do protocolo congelado.
+
+\begin{itemize}\raggedright
+  \item \textbf{Registro.} Protocolo (\url{docs/controle_fase_protocolo.md}), configuração (\url{config/controle_fase.yaml}), código (\url{src/camada2/controle_fase.py}) e testes registrados no commit 2a1300d, com cópia exata do protocolo e da configuração em \url{protocolos_congelados/controle_fase_2a1300d}. Piloto de custo, sem erros gravados, no commit 06dea1f. Ambos antecedem o lote. A versão em \url{docs/} acrescenta ao protocolo só o custo medido no piloto.
+  \item \textbf{Execução e resultados.} Relatório (\url{docs/controle_fase_resultados.md}) e dados (\url{resultados/controle_fase}) gravados no commit 147ef94. A Tabela 8 do artigo e as Tabelas~\ref{tab:ang_estratos} a~\ref{tab:ang_sens} vêm de \url{decisao.json} e \url{tabelas.md}, e \url{scripts/tabelas_artigo.py} recalcula a Tabela 8 em \url{artigo/tabelas/tabela8_controle_angular.csv}. O relatório afirma que, na grade, os limites inferiores ficaram acima de 2,5~p.p. em todas as variantes. O limite inferior principal do Hemibrain é 2,47~p.p., e o texto desta seção usa o valor correto.
+  \item \textbf{Testes.} \url{tests/test_controle_fase.py} tem 38 testes, que fazem parte da suíte da v1.5.
+  \item \textbf{Plataforma.} Contêiner Linux de nuvem com quatro CPUs, Python 3.13.18, NumPy 2.5.3 e SciPy 1.18.1, com um fio por processo. As 2.002 redes levaram 28 min.
+\end{itemize}
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Somas SHA-256 dos arquivos das análises complementares. {\mdseries Caminhos relativos à versão v1.5 do repositório público. Os arquivos são idênticos aos do registro original.}}
+\label{tab:sha}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Arquivo & SHA-256 \\
+\midrule
+\url{config/calibracao_direcional.yaml} & {\tiny\texttt{0163ed91518206d5453d798cd8f50bc159a86a88e2b4406d0ae6066964bc903d}} \\
+\multicolumn{2}{@{}l}{\url{resultados/calibracao_direcional/}} \\
+\quad\url{decisao.json} & {\tiny\texttt{56b1feb3e7338ba2474c53928bf62ed82255925632ca6eefaeaa2fb0c480b77c}} \\
+\quad\url{redes.csv.gz} & {\tiny\texttt{364166c58cec650ce3f6618e00421d790df41cfbf9b3f6813df95c4942d4c719}} \\
+\quad\url{interfaces.json.gz} & {\tiny\texttt{152cba11ffe0aaa767387138640fae09b2725b27a42947976e4d6fd93eef20bf}} \\
+\midrule
+\url{config/controle_fase.yaml} & {\tiny\texttt{b801936a0acda471cebd9f48cc9c942a6cb1e85f8ddcf56ce43dde632094bd46}} \\
+\multicolumn{2}{@{}l}{\url{resultados/controle_fase/}} \\
+\quad\url{decisao.json} & {\tiny\texttt{c3e7cbb217a64d82c5b1c2ee54290998f1649003f0758115a4fe675bb9ba3006}} \\
+\quad\url{redes.csv.gz} & {\tiny\texttt{cfa957d158cc2b844e48724fcbf303bbce86adc3584edd9352cc4bbb061bce2b}} \\
+\quad\url{estratos.csv} & {\tiny\texttt{382f75d273d754bbabca8113021ba5454e62659d93fa573d27646c44842fff24}} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}

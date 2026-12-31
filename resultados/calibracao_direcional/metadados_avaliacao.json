@@ -1,0 +1,242 @@
+{
+ "gerado_em": "2026-12-31T04:34:24.839043+00:00",
+ "duracao_s": 3829.394784,
+ "commit_git": "1d255ca986871ce4dba118bd04da813154d3746a",
+ "plataforma": {
+  "sistema": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "omp": "1"
+ },
+ "config": {
+  "status": "congelado",
+  "saida": "resultados/erro_distancia/retorno_reto",
+  "conjuntos": [
+   "hemibrain",
+   "malecns"
+  ],
+  "versoes": {
+   "hemibrain": "exportação compacta v1.2; posições de sinapses do neuPrint hemibrain:v1.2.1 (cx_hemibrain_lim5)",
+   "malecns": "FlyEM male CNS v0.9, minconf 0,5 (cx_malecns_lim5), a mesma da H2. Na v1.0 o subcircuito tem as mesmas arestas e contagens; denominadores até 0,6% menores em 11 de 171 neurônios e fases do hΔB até 1,4° diferentes (docs/malecns_v1_t2.md)"
+  },
+  "niveis": [
+   "A",
+   "B",
+   "D"
+  ],
+  "missao": {
+   "velocidade_plena_m_s": 15.0,
+   "distancia_decisao_m": 2000,
+   "limite_m_por_100m": 5.0,
+   "folga_energia": 1.3,
+   "folgas_relato": [
+    1.0,
+    1.1
+   ],
+   "pairar_s": 60.0,
+   "passo_guiagem_s": 0.5,
+   "chegada_m": 10.0,
+   "acomodacao_s": 5.0
+  },
+  "interface": {
+   "folga": 0.8,
+   "tolerancia": 0.02,
+   "iteracoes": 12,
+   "escala_sonda": 0.001,
+   "passo_rumo_graus": 15,
+   "theta_graus": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+   ],
+   "duracao_s": 3.0,
+   "grade_fracao_tonica": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "fracao_tonica": 0.5
+  },
+  "sensores": {
+   "passo_s": 0.1,
+   "comum": {
+    "rumo_inicial_graus": 1.0,
+    "escala_altura": 0.02,
+    "fluxo_sigma_d_m": 0.1,
+    "fluxo_piso_m_s": 0.05
+   },
+   "giro_mems": {
+    "passeio_graus_raiz_s": 0.0028,
+    "vies_graus_s": 0.01
+   },
+   "giro_beenav": {
+    "passeio_graus_raiz_s": 0.63,
+    "vies_graus_s": 0.0
+   },
+   "referencia": {
+    "rmse_graus": 2.77,
+    "fracao_persistente": 0.5,
+    "periodo_s": 1.0
+   },
+   "falhas": {
+    "fluxo_perdido": 0.1,
+    "bloco_s": 2.0,
+    "fluxo_espurio": 0.02,
+    "referencia_disponivel": 0.6,
+    "bloco_referencia_s": 20.0,
+    "referencia_invertida": 0.05
+   }
+  },
+  "condicoes": {
+   "C0": {
+    "descricao": "sensores ideais"
+   },
+   "C1": {
+    "descricao": "base da H3, giroscópio MEMS calibrado na ida",
+    "giro": "giro_mems"
+   },
+   "C2": {
+    "descricao": "base da H3, deriva de direção do Bee-Nav",
+    "giro": "giro_beenav"
+   },
+   "C3": {
+    "descricao": "C2 + referência absoluta passiva (variante)",
+    "giro": "giro_beenav",
+    "referencia": true
+   },
+   "C4": {
+    "descricao": "C3 + falhas de fluxo e de referência",
+    "giro": "giro_beenav",
+    "referencia": true,
+    "falhas": true
+   }
+  },
+  "ekf": {
+   "porta_qui2_1gl": 6.63,
+   "porta_qui2_2gl": 9.21,
+   "grade_processo_m_s_raiz_s": [
+    0.1,
+    0.3,
+    1.0,
+    3.0
+   ]
+  },
+  "portao": {
+   "igualdade_convencional_c0": 1e-06,
+   "dt_metade_max_m_por_100m": 0.1,
+   "dt_metade_distancia_m": 500,
+   "guiagem_dif_max_m": 5.0,
+   "guiagem_tabela_graus": 1.0,
+   "controle_negativo_fracao_max": 0.05
+  },
+  "decisao": {
+   "E1_viabilidade": {
+    "condicao": "C0",
+    "fracao_min": 0.9,
+    "confianca": 0.95
+   },
+   "margem_m_por_100m": 1.0,
+   "bootstrap": 10000,
+   "semente_bootstrap": 12199
+  },
+  "sementes": {
+   "calibracao": {
+    "inicio": 12101,
+    "n": 20
+   },
+   "portao": {
+    "inicio": 12121,
+    "n": 20
+   },
+   "secundaria_h2": {
+    "inicio": 12141,
+    "n": 20
+   },
+   "final": {
+    "inicio": 12201,
+    "n": 200
+   }
+  },
+  "historico": [
+   {
+    "data": "2026-12-24",
+    "mudanca": "execução 1 do portão (commit 509a6da; só A, B e controles, sementes de calibração e portão) FALHOU em guiagem_reconstruida: a entrada em R deduzida do voo aberto diferia da malha fechada em até 11 m em A (limite 5 m), porque o viés depende do rumo. A dedução foi trocada por malha fechada cinemática com o próprio circuito; o limite de 5 m foi mantido e agora compara circuito dinâmico × tabela estática. Dois defeitos do EKF corrigidos: estado inicial = velocidade conhecida até a falha (antes, a primeira amostra, que podia ser espúria) e comando de velocidade do piloto automático na predição (antes, rejeitava a parada real). Nenhum critério de decisão mudou."
+   },
+   {
+    "data": "2026-12-24",
+    "mudanca": "execução 2 do portão (commit 98bc4ee; mesmas sementes, sem D) FALHOU só em guiagem_dinamica_igual_estatica (até 8,2 m em A). Causa medida: a tabela estática de referência tinha rumos a cada 5°; com 1° a diferença máxima em A cai para 1,2 m (refinar o passo de guiagem e o raio de chegada não muda nada). Tabela passa a 1°; limite de 5 m mantido. Só muda a conferência, não a guiagem nem os modelos."
+   },
+   {
+    "data": "2026-12-24",
+    "mudanca": "execução 3 do portão (commit d08d16a) PASSOU, com voos idênticos aos da execução 2. A conferência com passo de integração pela metade era vazia (feita em regime, onde o ponto fixo não depende do passo) e passou para C4, com ruído e falhas; limite mantido. Execução 4 refeita com essa conferência."
+   },
+   {
+    "data": "2026-12-24",
+    "mudanca": "ANTES de congelar, na conferência das métricas SECUNDÁRIAS pedida no canal (PR #72; sem D, sem sementes finais), dois defeitos corrigidos. (1) Entrada com reserva: a menor distância incluía o passo de 0,5 s que terminava depois do limite de energia (2 km, folga 1,3: 217 s em vez de 216,667 s); agora entrada e distância final valem até o instante exato. (2) Permanência: só a posição final após 60 s era conferida; agora o percurso inteiro, a cada 1 s. Casos analíticos em tests/test_retorno_reto.py. E1 a E4 usam só o erro do vetor e não mudam. Portão repetido com as mesmas sementes (execução 5)."
+   },
+   {
+    "data": "2026-12-24",
+    "mudanca": "execução 5 do portão (commit 1c8bece) PASSOU: erro do vetor idêntico ao da execução 4; nenhuma entrada, parada ou permanência mudou nos 20 voos; distâncias no limite de energia mudam até 3,8 m. CONGELADO: tônica 0,5; viés de 0,01 °/s e escala de 2% como hipóteses de simulação (validação com logs do M30 em etapa separada; E2 depende delas); regras e margens de E1 a E4 mantidas."
+   }
+  ]
+ },
+ "sha256": "364166c58cec650ce3f6618e00421d790df41cfbf9b3f6813df95c4942d4c719",
+ "impressao": {
+  "config": "0163ed91518206d5453d798cd8f50bc159a86a88e2b4406d0ae6066964bc903d",
+  "modulo": "0c1c926f24317dd48d86193e9f64bf33bb7529721b7b30a4a864a697427d1f16",
+  "original": {
+   "config": "6e1010f37a72160d59ed3f2ca33ba20c9458abe3bfe9045d33c6b59ac143aa9d",
+   "codigo": {
+    "config/etapa3.yaml": "620d21349d445a5aed53cd4ea018fafdd32e94190d69ef3844563b0fc6fe449e",
+    "config/h2.yaml": "80a698e7a2c594155cfe0ed76059f9db7561dacd708cef37830a5f6e9d035a47",
+    "config/hemibrain.yaml": "1e58920dd9aa0df444c2917ec05047ae46d7bdd0a16e98860ac13d7b3101688b",
+    "config/malecns.yaml": "f90cf50f7a16de4e1fd07065b29b2d165ff75d19afc51fc1184731ac6318369a",
+    "config/simulador.yaml": "cf88b85d1bac86b6fc62816edf9a1265f73b18f664a5ec9a088b548675976f62",
+    "data/processed/cx_hemibrain_lim5/arestas.csv": "45299d4038003c73f69256c7f406f763a3fb9ce2ade0ec181603d2b3362d22c4",
+    "data/processed/cx_hemibrain_lim5/compartimentos_pfn.json": "9096eea9cd2beb1607304898bd033c87f106f051a75011bbed9e79362c12f431",
+    "data/processed/cx_hemibrain_lim5/neuronios.csv": "208529ec43dba686de500d4e031472907376a58289b622cc25f968bd321e24f0",
+    "data/processed/cx_malecns_lim5/arestas.csv": "bff8c1b15fef651d92dfd1816f1bddbd0010a9fcdfdcf0b3dc5ef044c50bc74c",
+    "data/processed/cx_malecns_lim5/compartimentos_pfn.json": "c936f2de4d3dd0cc9e6a53dcd56b3764d4322b6f4d2433f6ca990174aea319b6",
+    "data/processed/cx_malecns_lim5/neuronios.csv": "b0bb874d0f72a3e09e6c48e43895f8ee5fa462c0c75a59dc106c985270e66383",
+    "data/processed/fases_hemibrain/fases_fb.csv": "ac3dae5ea17dfb1095d81ce314b4ba7394020aad43bc7bb6bf88efb3921db002",
+    "data/processed/fases_malecns/fases_fb.csv": "f41f112521662250553c290740d8d12bf4f617c7fb8a9b081b9c7e5cbdeab4f6",
+    "resultados/interface_fiacao/etapa3_interfaces.json": "0d74b430ab8441ecbd48756a77fc5a895cb466da899d3f91219a18b9d1e7af9a",
+    "src/camada1/modelos_nulos.py": "0c04347bd4bd010be497f7872e9bf726286d524dcbc1343bd4ba6a21c98dd112",
+    "src/camada2/calibracao.py": "fdeead131413997fe32085d31a67530fcdf77298e08ed40c3c7300f94a608d47",
+    "src/camada2/circuito.py": "a88c6829490233afae818d090d2ed6f24682ef844add4eda2921ac2b0f779f28",
+    "src/camada2/compartimentos.py": "dc4d0fb05dc9f0315691954e3b6dff0b701c4899d9649b125d5e7829734423c9",
+    "src/camada2/controle_positivo.py": "494ab1e0e9e05e00fc9dc93df96fe6f8d9c23153a8b99e4eebfa87d94966106e",
+    "src/camada2/erro_distancia_diagnostico.py": "3078a9a08c03b9650a72de607732334e6d3ba4b5be36c20ff0adca0b3d54f327",
+    "src/camada2/etapa2_bussola.py": "e652ccc045385ae5734760c2148f944bf85467d5c7146c23d3968264bab3cb29",
+    "src/camada2/etapa3_deslocamento.py": "d7f8f7703a3b797d3a4dbabfe3577cd2e1b744069f4e5b68a67d66a31f6beebc",
+    "src/camada2/etapa3_dinamico.py": "2bc5036dc1b1f310764e27cfab38e393ade4d754dff07f3cf996000d10ca7333",
+    "src/camada2/etapa3_entradas.py": "0d87160eaa63b78cec4a009620da5ff8d63e6f3ee153659f68957b4ef297c9a5",
+    "src/camada2/filtragem_equivalente.py": "f25e26dcf6b45f6a583189da1704dbb9b43f60c3a6d94cadc4be0eca2675030c",
+    "src/camada2/h2_substrato.py": "59dbb0cb3d3402dd434f9086e2e7d055ad49af7bd8c903e1cfbe822d606176f8",
+    "src/camada2/interface_avaliacao.py": "055aeb6b10ffdf464b62516d556e093e5366f8123a3928a24fe8b2aa7c1ee14b",
+    "src/camada2/interface_comparacao.py": "99deebdc6bee20bd93d2dc7193ef58a01b256ebca0b0d19cda2abe02ba40c98d",
+    "src/camada2/interface_decodificador.py": "d2bd89f4d1970deb7a4402dfdf2e959fb1713e65686f41337a3a2f50b1d17245",
+    "src/camada2/interface_ensaios.py": "3a437432c6c5464c1f792d2d8f75eb0a7a9ffeaf0a1f7a11589a22bc1c503ceb",
+    "src/camada2/interface_execucao.py": "8f01d186221687e51f7993530fba93f8eff1b97ba0aca7be567ef810029b5b55",
+    "src/camada2/interface_leitura.py": "504e7947e0357cf4b7d8e36e4bf5dab59e587cb1195a26670471c0673e72154e",
+    "src/camada2/interface_missao.py": "342501e2614d1d22221b5440f5a8fc2647e435ddaba7e3e7628ec43c6cc882b9",
+    "src/camada2/interface_nulos.py": "2794e425fc93508c6ecc63921b3e761e6885c7df3b409c56e4d19c32e125790a",
+    "src/camada2/interface_pareada.py": "bfff6ae7a903be60bf83701dca5080018052c63d5ccde7dcea08f23c2c457b8c",
+    "src/camada2/interface_prospectiva.py": "6e0a202502fb0589d394a35a06373014451e0d46cd400edc130e5e31478d1803",
+    "src/camada2/interface_soma.py": "261f12fec02d9f6cce12ddf863400c393e658e02811cbcd8bf5f14b3c903b80e",
+    "src/camada2/modelo_taxa.py": "11baaa8181bc1eba02233bb1c2eb298f84d74267f78919d925a4c33fddef8940",
+    "src/camada2/p3_seguir_pista.py": "b06cf0b415bfaed79f27bad5dd6582b055e636c97147c5ef630e12299e07b192",
+    "src/camada2/protocolos.py": "fddd0e27f4f96847531e9b10248b9b05ec3e1ca10e59a73bc8a244862eae1314",
+    "src/camada2/retorno_reto.py": "f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36"
+   }
+  }
+ }
+}

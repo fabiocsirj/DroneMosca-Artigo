@@ -1,0 +1,1201 @@
+{
+ "conferencias": {
+  "cobertura_completa": true,
+  "D_reproduz_publicado": true,
+  "metricas_finitas": true,
+  "fiacoes_distintas_por_familia": true,
+  "nenhuma_igual_a_D": true
+ },
+ "decisoes": {
+  "principal": {
+   "erro_cruzeiro": {
+    "por_conjunto": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 2.30909317,
+       "mediana": 5.674591960000001,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 3.3654987900000006,
+       "ic95": [
+        3.19132144,
+        3.5761643599999995
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.30909317,
+       "mediana": 26.28857885,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 23.97948568,
+       "ic95": [
+        20.11332333,
+        28.35141063
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 20.61398689,
+       "ic95_delta": [
+        16.702561857750002,
+        24.869099130000002
+       ],
+       "fracao": 0.8596509185012678,
+       "ic95_fracao": [
+        0.8312063392300922,
+        0.880229307737139
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.8596509185012678,
+       "ic95": [
+        0.8312063392300922,
+        0.880229307737139
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 2.72257821,
+       "mediana": 5.013057105,
+       "n": 200,
+       "nulos_ate_D": 7,
+       "fracao": 0.035,
+       "ic95_fracao": [
+        0.014185525898419246,
+        0.0707809983509772
+       ],
+       "p": 0.03980099502487562,
+       "ganho": 2.2904788949999997,
+       "ic95": [
+        2.087772163,
+        2.54032224
+       ],
+       "p_holm": 0.03980099502487562,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.72257821,
+       "mediana": 27.180941,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 24.458362790000002,
+       "ic95": [
+        20.73119069,
+        29.87772938374996
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 22.167883895000003,
+       "ic95_delta": [
+        18.451700220249997,
+        27.681846244874997
+       ],
+       "fracao": 0.9063519126498328,
+       "ic95_fracao": [
+        0.8854878359676738,
+        0.924224966334682
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9063519126498328,
+       "ic95": [
+        0.8854878359676738,
+        0.924224966334682
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    },
+    "leitura_geral": "explica_parte",
+    "classes_gerais": {
+     "Q1_D_contra_angular": "superior",
+     "Q2_D_contra_referencia": "superior",
+     "Q3_referencia_menos_angular": "superior"
+    }
+   },
+   "erro_geral": {
+    "por_conjunto": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 21.0983828,
+       "mediana": 24.0345073,
+       "n": 200,
+       "nulos_ate_D": 42,
+       "fracao": 0.21,
+       "ic95_fracao": [
+        0.15573975672412832,
+        0.27306870461379884
+       ],
+       "p": 0.21393034825870647,
+       "ganho": 2.936124500000002,
+       "ic95": [
+        2.472224350000001,
+        3.487519899999999
+       ],
+       "p_holm": 0.21393034825870647,
+       "classe": "nao_inferior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 21.0983828,
+       "mediana": 132.77149400000002,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 111.67311120000002,
+       "ic95": [
+        99.90106401250002,
+        121.4120212
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 108.73698670000002,
+       "ic95_delta": [
+        96.76322148499999,
+        118.55887680000001
+       ],
+       "fracao": 0.9737078651391597,
+       "ic95_fracao": [
+        0.9679649314689962,
+        0.9779720137539879
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9737078651391597,
+       "ic95": [
+        0.9679649314689962,
+        0.9779720137539879
+       ],
+       "interpretavel": true
+      },
+      "leitura": "inconclusiva"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 13.557871,
+       "mediana": 22.8585311,
+       "n": 200,
+       "nulos_ate_D": 2,
+       "fracao": 0.01,
+       "ic95_fracao": [
+        0.0012133490137360304,
+        0.035654668397239776
+       ],
+       "p": 0.014925373134328358,
+       "ganho": 9.3006601,
+       "ic95": [
+        8.093965249999998,
+        10.3583738
+       ],
+       "p_holm": 0.014925373134328358,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 13.557871,
+       "mediana": 139.13807050000003,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 125.58019950000002,
+       "ic95": [
+        116.28443199999998,
+        131.4560675
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 116.27953940000003,
+       "ic95_delta": [
+        106.93794064999999,
+        122.34996903624999
+       ],
+       "fracao": 0.9259384828417956,
+       "ic95_fracao": [
+        0.9159210922999573,
+        0.9354153010572663
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9259384828417956,
+       "ic95": [
+        0.9159210922999573,
+        0.9354153010572663
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    },
+    "leitura_geral": "difere_entre_conjuntos",
+    "classes_gerais": {
+     "Q1_D_contra_angular": "nao_inferior",
+     "Q2_D_contra_referencia": "superior",
+     "Q3_referencia_menos_angular": "superior"
+    }
+   }
+  },
+  "sensibilidade": {
+   "erro_cruzeiro": {
+    "w15": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 2.30909317,
+       "mediana": 3.0029612649999997,
+       "n": 200,
+       "nulos_ate_D": 50,
+       "fracao": 0.25,
+       "ic95_fracao": [
+        0.19160716962258742,
+        0.3159628333298691
+       ],
+       "p": 0.2537313432835821,
+       "ganho": 0.6938680949999996,
+       "ic95": [
+        0.5354341799999998,
+        0.83798306
+       ],
+       "p_holm": 0.2537313432835821,
+       "classe": "equivalente"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.30909317,
+       "mediana": 26.28857885,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 23.97948568,
+       "ic95": [
+        20.11332333,
+        28.35141063
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 23.285617585,
+       "ic95_delta": [
+        19.38043574,
+        27.575372238499998
+       ],
+       "fracao": 0.9710640960252656,
+       "ic95_fracao": [
+        0.9624860384177482,
+        0.978492549617569
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9710640960252656,
+       "ic95": [
+        0.9624860384177482,
+        0.978492549617569
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_toda"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 2.72257821,
+       "mediana": 2.893955195,
+       "n": 200,
+       "nulos_ate_D": 85,
+       "fracao": 0.425,
+       "ic95_fracao": [
+        0.35556117725870545,
+        0.49669586816519024
+       ],
+       "p": 0.42786069651741293,
+       "ganho": 0.1713769850000002,
+       "ic95": [
+        0.013120509999999808,
+        0.31451987999999975
+       ],
+       "p_holm": 0.42786069651741293,
+       "classe": "equivalente"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.72257821,
+       "mediana": 27.180941,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 24.458362790000002,
+       "ic95": [
+        20.73119069,
+        29.87772938374996
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 24.286985805,
+       "ic95_delta": [
+        20.641489996875,
+        29.810592900499998
+       ],
+       "fracao": 0.9929931129703387,
+       "ic95_fracao": [
+        0.9867781242236443,
+        0.9994408322328959
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9929931129703387,
+       "ic95": [
+        0.9867781242236443,
+        0.9994408322328959
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_toda"
+     }
+    },
+    "w60": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 2.30909317,
+       "mediana": 3.35316145,
+       "n": 200,
+       "nulos_ate_D": 39,
+       "fracao": 0.195,
+       "ic95_fracao": [
+        0.14249187477905892,
+        0.2567856875265592
+       ],
+       "p": 0.19900497512437812,
+       "ganho": 1.0440682799999998,
+       "ic95": [
+        0.7992173199999999,
+        1.1442129599999997
+       ],
+       "p_holm": 0.19900497512437812,
+       "classe": "nao_inferior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.30909317,
+       "mediana": 26.28857885,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 23.97948568,
+       "ic95": [
+        20.11332333,
+        28.35141063
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 22.9354174,
+       "ic95_delta": [
+        19.090378180000002,
+        27.2670311025
+       ],
+       "fracao": 0.9564599385519431,
+       "ic95_fracao": [
+        0.9472211377532858,
+        0.9678632767887805
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9564599385519431,
+       "ic95": [
+        0.9472211377532858,
+        0.9678632767887805
+       ],
+       "interpretavel": true
+      },
+      "leitura": "inconclusiva"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 2.72257821,
+       "mediana": 5.874637205,
+       "n": 200,
+       "nulos_ate_D": 6,
+       "fracao": 0.03,
+       "ic95_fracao": [
+        0.011087455672254772,
+        0.064150626705027
+       ],
+       "p": 0.03482587064676617,
+       "ganho": 3.152058995,
+       "ic95": [
+        2.750870055,
+        3.38048008
+       ],
+       "p_holm": 0.03482587064676617,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.72257821,
+       "mediana": 27.180941,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 24.458362790000002,
+       "ic95": [
+        20.73119069,
+        29.87772938374996
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 21.306303795,
+       "ic95_delta": [
+        17.606872719375,
+        26.89100101874999
+       ],
+       "fracao": 0.8711255114635578,
+       "ic95_fracao": [
+        0.8426634840587646,
+        0.89870695206741
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.8711255114635578,
+       "ic95": [
+        0.8426634840587646,
+        0.89870695206741
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    },
+    "w30_deslocada": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 2.30909317,
+       "mediana": 2.308671975,
+       "n": 200,
+       "nulos_ate_D": 100,
+       "fracao": 0.5,
+       "ic95_fracao": [
+        0.4286584309068322,
+        0.5713415690931678
+       ],
+       "p": 0.5024875621890548,
+       "ganho": -0.0004211949999999298,
+       "ic95": [
+        -0.13101525000000036,
+        0.16986789499999988
+       ],
+       "p_holm": 0.5024875621890548,
+       "classe": "equivalente"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.30909317,
+       "mediana": 26.28857885,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 23.97948568,
+       "ic95": [
+        20.11332333,
+        28.35141063
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 23.979906875,
+       "ic95_delta": [
+        20.106299566,
+        28.2985968825
+       ],
+       "fracao": 1.0000175648054184,
+       "ic95_fracao": [
+        0.9936115565075138,
+        1.0054313406297222
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 1.0000175648054184,
+       "ic95": [
+        0.9936115565075138,
+        1.0054313406297222
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_toda"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 2.72257821,
+       "mediana": 3.90615551,
+       "n": 200,
+       "nulos_ate_D": 30,
+       "fracao": 0.15,
+       "ic95_fracao": [
+        0.10354952352186265,
+        0.20715870366855071
+       ],
+       "p": 0.15422885572139303,
+       "ganho": 1.1835773,
+       "ic95": [
+        1.0461423500000002,
+        1.3937353200000002
+       ],
+       "p_holm": 0.15422885572139303,
+       "classe": "nao_inferior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.72257821,
+       "mediana": 27.180941,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 24.458362790000002,
+       "ic95": [
+        20.73119069,
+        29.87772938374996
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 23.27478549,
+       "ic95_delta": [
+        19.592469639,
+        28.77144126124999
+       ],
+       "fracao": 0.9516084821309496,
+       "ic95_fracao": [
+        0.9369678799371345,
+        0.9614990156318821
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9516084821309496,
+       "ic95": [
+        0.9369678799371345,
+        0.9614990156318821
+       ],
+       "interpretavel": true
+      },
+      "leitura": "inconclusiva"
+     }
+    }
+   },
+   "erro_geral": {
+    "w15": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 21.0983828,
+       "mediana": 25.65136785,
+       "n": 200,
+       "nulos_ate_D": 23,
+       "fracao": 0.115,
+       "ic95_fracao": [
+        0.07431337369229707,
+        0.16754694448225396
+       ],
+       "p": 0.11940298507462686,
+       "ganho": 4.55298505,
+       "ic95": [
+        3.9066039000000004,
+        5.548610157499999
+       ],
+       "p_holm": 0.11940298507462686,
+       "classe": "nao_inferior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 21.0983828,
+       "mediana": 132.77149400000002,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 111.67311120000002,
+       "ic95": [
+        99.90106401250002,
+        121.4120212
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 107.12012615000002,
+       "ic95_delta": [
+        95.10128659125,
+        116.9740866025
+       ],
+       "fracao": 0.9592293525175826,
+       "ic95_fracao": [
+        0.9486522225483666,
+        0.965587222711319
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9592293525175826,
+       "ic95": [
+        0.9486522225483666,
+        0.965587222711319
+       ],
+       "interpretavel": true
+      },
+      "leitura": "inconclusiva"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 13.557871,
+       "mediana": 20.08710585,
+       "n": 200,
+       "nulos_ate_D": 5,
+       "fracao": 0.025,
+       "ic95_fracao": [
+        0.008166166190842513,
+        0.05737435112684586
+       ],
+       "p": 0.029850746268656716,
+       "ganho": 6.52923485,
+       "ic95": [
+        6.0009092299999995,
+        6.809431999999999
+       ],
+       "p_holm": 0.029850746268656716,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 13.557871,
+       "mediana": 139.13807050000003,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 125.58019950000002,
+       "ic95": [
+        116.28443199999998,
+        131.4560675
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 119.05096465000003,
+       "ic95_delta": [
+        109.596311,
+        124.96145272374999
+       ],
+       "fracao": 0.9480074496139019,
+       "ic95_fracao": [
+        0.943041143360316,
+        0.953261694647781
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9480074496139019,
+       "ic95": [
+        0.943041143360316,
+        0.953261694647781
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    },
+    "w60": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 21.0983828,
+       "mediana": 24.634114099999998,
+       "n": 200,
+       "nulos_ate_D": 35,
+       "fracao": 0.175,
+       "ic95_fracao": [
+        0.12502441077371187,
+        0.23488397063020916
+       ],
+       "p": 0.1791044776119403,
+       "ganho": 3.5357312999999984,
+       "ic95": [
+        3.128661949999998,
+        4.254967199999999
+       ],
+       "p_holm": 0.1791044776119403,
+       "classe": "nao_inferior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 21.0983828,
+       "mediana": 132.77149400000002,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 111.67311120000002,
+       "ic95": [
+        99.90106401250002,
+        121.4120212
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 108.13737990000001,
+       "ic95_delta": [
+        96.11556797249999,
+        117.97263441
+       ],
+       "fracao": 0.9683385618793433,
+       "ic95_fracao": [
+        0.960411287155695,
+        0.9725920456425563
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9683385618793433,
+       "ic95": [
+        0.960411287155695,
+        0.9725920456425563
+       ],
+       "interpretavel": true
+      },
+      "leitura": "inconclusiva"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 13.557871,
+       "mediana": 22.42777095,
+       "n": 200,
+       "nulos_ate_D": 5,
+       "fracao": 0.025,
+       "ic95_fracao": [
+        0.008166166190842513,
+        0.05737435112684586
+       ],
+       "p": 0.029850746268656716,
+       "ganho": 8.869899949999999,
+       "ic95": [
+        8.025142,
+        9.897405699999998
+       ],
+       "p_holm": 0.029850746268656716,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 13.557871,
+       "mediana": 139.13807050000003,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 125.58019950000002,
+       "ic95": [
+        116.28443199999998,
+        131.4560675
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 116.71029955000003,
+       "ic95_delta": [
+        107.2561071175,
+        122.56048417499998
+       ],
+       "fracao": 0.9293686426258625,
+       "ic95_fracao": [
+        0.9193813528854508,
+        0.9365970534572435
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9293686426258625,
+       "ic95": [
+        0.9193813528854508,
+        0.9365970534572435
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    },
+    "w30_deslocada": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 21.0983828,
+       "mediana": 26.75674775,
+       "n": 200,
+       "nulos_ate_D": 7,
+       "fracao": 0.035,
+       "ic95_fracao": [
+        0.014185525898419246,
+        0.0707809983509772
+       ],
+       "p": 0.03980099502487562,
+       "ganho": 5.658364949999999,
+       "ic95": [
+        5.334604800000001,
+        6.2667864999999985
+       ],
+       "p_holm": 0.03980099502487562,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 21.0983828,
+       "mediana": 132.77149400000002,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 111.67311120000002,
+       "ic95": [
+        99.90106401250002,
+        121.4120212
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 106.01474625000002,
+       "ic95_delta": [
+        93.9748734,
+        115.76007091374998
+       ],
+       "fracao": 0.9493309992960955,
+       "ic95_fracao": [
+        0.9410309701759317,
+        0.954141399214485
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9493309992960955,
+       "ic95": [
+        0.9410309701759317,
+        0.954141399214485
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 13.557871,
+       "mediana": 23.2083425,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 9.6504715,
+       "ic95": [
+        8.850737699999998,
+        10.771046349999997
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 13.557871,
+       "mediana": 139.13807050000003,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 125.58019950000002,
+       "ic95": [
+        116.28443199999998,
+        131.4560675
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 115.92972800000003,
+       "ic95_delta": [
+        106.4064997675,
+        121.75860276499998
+       ],
+       "fracao": 0.9231529210940616,
+       "ic95_fracao": [
+        0.9117230725212375,
+        0.9309059963768814
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9231529210940616,
+       "ic95": [
+        0.9117230725212375,
+        0.9309059963768814
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    }
+   }
+  }
+ },
+ "estratos": {
+  "hemibrain|angular": {
+   "estratos": 31,
+   "arestas": 446,
+   "unitarios": 4,
+   "arestas_em_unitarios": 4,
+   "estratos_2_a_4": 4,
+   "estratos_5_a_9": 4,
+   "estratos_10_ou_mais": 19,
+   "estratos_so_empates": 0,
+   "fracao_arestas_permutaveis": 0.9910313901345291,
+   "fracao_sinapses_permutaveis": 0.9965465141377078,
+   "fracao_alterada_esperada": 0.9126504360846754,
+   "mediana_arestas": 13.0,
+   "log10_arranjos_total": 386.99651457613055
+  },
+  "hemibrain|referencia": {
+   "estratos": 4,
+   "arestas": 446,
+   "unitarios": 0,
+   "arestas_em_unitarios": 0,
+   "estratos_2_a_4": 0,
+   "estratos_5_a_9": 0,
+   "estratos_10_ou_mais": 4,
+   "estratos_so_empates": 0,
+   "fracao_arestas_permutaveis": 1.0,
+   "fracao_sinapses_permutaveis": 1.0,
+   "fracao_alterada_esperada": 0.9776924773927661,
+   "mediana_arestas": 111.0,
+   "log10_arranjos_total": 666.4211604439389
+  },
+  "hemibrain|w15": {
+   "estratos": 52,
+   "arestas": 446,
+   "unitarios": 3,
+   "arestas_em_unitarios": 3,
+   "estratos_2_a_4": 13,
+   "estratos_5_a_9": 16,
+   "estratos_10_ou_mais": 20,
+   "estratos_so_empates": 0,
+   "fracao_arestas_permutaveis": 0.9932735426008968,
+   "fracao_sinapses_permutaveis": 0.998974746384632,
+   "fracao_alterada_esperada": 0.8647390149514295,
+   "mediana_arestas": 7.0,
+   "log10_arranjos_total": 290.9738185643322
+  },
+  "hemibrain|w60": {
+   "estratos": 18,
+   "arestas": 446,
+   "unitarios": 0,
+   "arestas_em_unitarios": 0,
+   "estratos_2_a_4": 0,
+   "estratos_5_a_9": 6,
+   "estratos_10_ou_mais": 12,
+   "estratos_so_empates": 0,
+   "fracao_arestas_permutaveis": 1.0,
+   "fracao_sinapses_permutaveis": 1.0,
+   "fracao_alterada_esperada": 0.9421097398142234,
+   "mediana_arestas": 19.5,
+   "log10_arranjos_total": 464.77276243007907
+  },
+  "hemibrain|w30_deslocada": {
+   "estratos": 30,
+   "arestas": 446,
+   "unitarios": 4,
+   "arestas_em_unitarios": 4,
+   "estratos_2_a_4": 0,
+   "estratos_5_a_9": 8,
+   "estratos_10_ou_mais": 18,
+   "estratos_so_empates": 0,
+   "fracao_arestas_permutaveis": 0.9910313901345291,
+   "fracao_sinapses_permutaveis": 0.9985430606518455,
+   "fracao_alterada_esperada": 0.9139301956955896,
+   "mediana_arestas": 15.0,
+   "log10_arranjos_total": 380.3495906055211
+  },
+  "malecns|angular": {
+   "estratos": 33,
+   "arestas": 468,
+   "unitarios": 3,
+   "arestas_em_unitarios": 3,
+   "estratos_2_a_4": 4,
+   "estratos_5_a_9": 7,
+   "estratos_10_ou_mais": 19,
+   "estratos_so_empates": 0,
+   "fracao_arestas_permutaveis": 0.9935897435897436,
+   "fracao_sinapses_permutaveis": 0.9988482106129165,
+   "fracao_alterada_esperada": 0.915721037749449,
+   "mediana_arestas": 12.0,
+   "log10_arranjos_total": 408.60499686699677
+  },
+  "malecns|referencia": {
+   "estratos": 4,
+   "arestas": 468,
+   "unitarios": 0,
+   "arestas_em_unitarios": 0,
+   "estratos_2_a_4": 0,
+   "estratos_5_a_9": 0,
+   "estratos_10_ou_mais": 4,
+   "estratos_so_empates": 0,
+   "fracao_arestas_permutaveis": 1.0,
+   "fracao_sinapses_permutaveis": 1.0,
+   "fracao_alterada_esperada": 0.9805275567810893,
+   "mediana_arestas": 118.0,
+   "log10_arranjos_total": 716.0705256016776
+  },
+  "malecns|w15": {
+   "estratos": 60,
+   "arestas": 468,
+   "unitarios": 9,
+   "arestas_em_unitarios": 9,
+   "estratos_2_a_4": 10,
+   "estratos_5_a_9": 22,
+   "estratos_10_ou_mais": 19,
+   "estratos_so_empates": 0,
+   "fracao_arestas_permutaveis": 0.9807692307692307,
+   "fracao_sinapses_permutaveis": 0.9972439325380502,
+   "fracao_alterada_esperada": 0.8610726283520401,
+   "mediana_arestas": 7.0,
+   "log10_arranjos_total": 302.64300915108805
+  },
+  "malecns|w60": {
+   "estratos": 18,
+   "arestas": 468,
+   "unitarios": 0,
+   "arestas_em_unitarios": 0,
+   "estratos_2_a_4": 1,
+   "estratos_5_a_9": 2,
+   "estratos_10_ou_mais": 15,
+   "estratos_so_empates": 0,
+   "fracao_arestas_permutaveis": 1.0,
+   "fracao_sinapses_permutaveis": 1.0,
+   "fracao_alterada_esperada": 0.9476418615004961,
+   "mediana_arestas": 20.5,
+   "log10_arranjos_total": 495.88903610989956
+  },
+  "malecns|w30_deslocada": {
+   "estratos": 32,
+   "arestas": 468,
+   "unitarios": 2,
+   "arestas_em_unitarios": 2,
+   "estratos_2_a_4": 5,
+   "estratos_5_a_9": 3,
+   "estratos_10_ou_mais": 22,
+   "estratos_so_empates": 1,
+   "fracao_arestas_permutaveis": 0.9914529914529915,
+   "fracao_sinapses_permutaveis": 0.9986013986013986,
+   "fracao_alterada_esperada": 0.9151204075288479,
+   "mediana_arestas": 15.0,
+   "log10_arranjos_total": 401.46837887599384
+  }
+ },
+ "metadados": {
+  "config_sha256": "b801936a0acda471cebd9f48cc9c942a6cb1e85f8ddcf56ce43dde632094bd46",
+  "modulo_sha256": "59518a53b3c211bc250695e7e381788bcbe9dcb21ed0cc870b26f387001b1080",
+  "redes_sha256": "cfa957d158cc2b844e48724fcbf303bbce86adc3584edd9352cc4bbb061bce2b",
+  "commit": "06dea1ffe68a65efe8897a0f7aa47f7a6b23c653"
+ }
+}
