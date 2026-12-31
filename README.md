@@ -97,6 +97,8 @@ As licenças do autor não alteram os direitos sobre o material de terceiros. Is
 
 ## Versões
 
+- **v1.4:** o suplemento define a fase anatômica e apresenta os parâmetros do seu ajuste nos três conectomas (S8, Tabela S6). Dados,
+  código e resultados são os mesmos da v1.3.
 - **v1.3:** acompanha a revisão do artigo, com a nova numeração de figuras e tabelas e a Figura 5. Dados e resultados são os mesmos da v1.0.
 - **v1.2:** novo título do artigo. O suplemento inclui a validação no FlyWire (S6) e as leituras com fases derivadas de cada rede (S7), e este
   README detalha as licenças das fontes. Dados, código e resultados são os mesmos da v1.0.

@@ -34,7 +34,7 @@
 
 \maketitle
 
-As redes A, B e D, a leitura anatômica, o decodificador livre e as métricas seguem as definições do artigo. Os erros são dados em porcentagem da distância percorrida. Os caminhos de arquivos são relativos à versão v1.3 do repositório público DroneMosca-Artigo (\url{https://github.com/fabiocsirj/DroneMosca-Artigo/tree/v1.3}).
+As redes A, B e D, a leitura anatômica, o decodificador livre e as métricas seguem as definições do artigo. Os erros são dados em porcentagem da distância percorrida. Os caminhos de arquivos são relativos à versão v1.4 do repositório público DroneMosca-Artigo (\url{https://github.com/fabiocsirj/DroneMosca-Artigo/tree/v1.4}).
 
 \section{Correção documentada}
 \label{sup:correcao}
@@ -65,7 +65,7 @@ em que $d$ é a dimensão de $G$. O último termo estabiliza o sistema em todos 
 \section{Fontes e reprodução das tabelas e figuras}
 \label{sup:fontes}
 
-Para reproduzir as Tabelas~\ref{tab:flywire} e~\ref{tab:fases}, ver as seções~\ref{sup:flywire} e~\ref{sup:fases}. O roteiro \url{scripts/tabelas_artigo.py} recalcula, a partir dos dados arquivados, as Tabelas 2 a 6 do artigo e a Tabela~\ref{tab:limite}, seguindo os procedimentos da Tabela~\ref{tab:fontes}. As pastas \url{resultados/interface_fiacao/final} (estudo principal) e \url{resultados/generalizacao_soma} (extensão) contêm os registros por rede, as decisões e as tabelas agregadas. Nos arquivos, \texttt{L3} identifica a leitura anatômica, \url{linear_otimo} identifica o decodificador livre e \texttt{medida} identifica a rede D. A opção \texttt{comparacao = B} indica a recalibração individual, sem relação com a rede B.
+Para reproduzir as Tabelas~\ref{tab:flywire}, \ref{tab:fases} e~\ref{tab:mapa}, ver as seções~\ref{sup:flywire}, \ref{sup:fases} e~\ref{sup:fase_anatomica}. O roteiro \url{scripts/tabelas_artigo.py} recalcula, a partir dos dados arquivados, as Tabelas 2 a 6 do artigo e a Tabela~\ref{tab:limite}, seguindo os procedimentos da Tabela~\ref{tab:fontes}. As pastas \url{resultados/interface_fiacao/final} (estudo principal) e \url{resultados/generalizacao_soma} (extensão) contêm os registros por rede, as decisões e as tabelas agregadas. Nos arquivos, \texttt{L3} identifica a leitura anatômica, \url{linear_otimo} identifica o decodificador livre e \texttt{medida} identifica a rede D. A opção \texttt{comparacao = B} indica a recalibração individual, sem relação com a rede B.
 
 \begin{table}[!ht]
 \centering
@@ -218,7 +218,7 @@ Aplicamos o ajuste de Holm por grade (seção~\ref{sup:regras}). Nas religaçõe
 \section{Leituras com fases derivadas de cada rede}
 \label{sup:fases}
 
-A leitura anatômica usa, em todas as redes, as fases dos hΔB medidas pela posição das sinapses. Nos controles, essas fases podem não corresponder às conexões reorganizadas. A extensão repetiu a comparação com duas fases derivadas de cada rede.
+A leitura anatômica usa, em todas as redes, as fases dos hΔB inferidas da posição das sinapses (seção~\ref{sup:fase_anatomica}). Nos controles, essas fases podem não corresponder às conexões reorganizadas. A extensão repetiu a comparação com duas fases derivadas de cada rede.
 
 A \textbf{fase das conexões} do neurônio $i$ é $\arg\sum_j W_{ij}\exp[\mathrm{i}(\phi_j+\pi\,\mathbf{1}_{j\in\mathrm{PFNv}})]$, em que $W_{ij}$ são os pesos PFN → hΔB normalizados. Ela mantém os 12 parâmetros da leitura anatômica. A \textbf{fase da atividade} é a do primeiro harmônico das taxas de cada hΔB nas amostras de cruzeiro da calibração e acrescenta um parâmetro por hΔB. Cada leitura escolheu sua própria configuração de entrada. As regras de classificação são as da seção~\ref{sup:regras}, sem correção entre leituras.
 
@@ -267,5 +267,69 @@ Com a fase das conexões, D foi superior às quatro famílias na grade multidire
 Com a fase da atividade, D manteve a superioridade na grade do Hemibrain e do Male CNS. No FlyWire, foi não inferior às quatro famílias na grade e inferior a todas no cruzeiro frontal. Portanto, no FlyWire, D só teve superioridade frontal sobre alguma família com a fase anatômica.
 
 \textbf{Reprodução da Tabela~\ref{tab:fases}.} Em \url{resultados/generalizacao_soma/regime.csv.gz}, selecionar as leituras \texttt{LW} (fase das conexões) e \texttt{LF} (fase da atividade), com \texttt{celula = propria}. Os controles têm sementes 19001 a 19100 no Hemibrain e no Male CNS e 19001 a 19200 no FlyWire. As classes estão nos blocos \texttt{L} e \url{L_relato_flywire} de \url{decisao_regime.json}.
+
+\section{Definição e ajuste da fase anatômica}
+\label{sup:fase_anatomica}
+
+A fase anatômica é a direção que atribuímos a um neurônio pela posição de suas sinapses ou de seus ramos. Ela não foi medida em registros de atividade. Sua interpretação como direção pressupõe a organização funcional descrita por Lyu et al.\ (2022) e Lu et al.\ (2022). O procedimento tem quatro etapas e não usa as conexões PFN → hΔB, pois isso faria a leitura depender dos pesos em teste.
+
+\textbf{Fase dos PFN na ponte.} No Hemibrain e no Male CNS, a fase vem do glomérulo da ponte indicado no nome de cada neurônio. Numeramos as posições da esquerda para a direita, de L9 a L1 e de R1 a R9. Para o glomérulo de número $g$, a posição é $k=10-g$ à esquerda e $k=9+g$ à direita, e a fase é
+
+\begin{equation*}
+\phi=\left(45^\circ k-22{,}5^\circ\,\mathbf{1}_{\text{direita}}\right)\bmod 360^\circ .
+\end{equation*}
+Glomérulos vizinhos do mesmo lado diferem, portanto, em 45°, e os dois lados ficam intercalados em 22,5°, conforme a indexação dos EPG em Lyu et al.\ (2022). Todos os PFN do mesmo glomérulo recebem a mesma fase. No FlyWire, medimos a posição mediana dos ramos de cada neurônio em um arco ajustado à ponte. Em cada lado, um mapa linear ajustado aos EPG relaciona essa posição ao ângulo que eles ocupam no corpo elipsoide ($R=0{,}980$ à esquerda e 0,923 à direita). Aplicamos esse mapa aos PFN. A origem dos ângulos difere entre os dois procedimentos, e por isso os interceptos do FlyWire não são comparáveis aos demais.
+
+\textbf{Eixo do corpo em leque.} Para cada PFN com pelo menos 20 sinapses de saída no corpo em leque, calculamos a mediana das coordenadas dessas sinapses. O eixo é a primeira componente principal das medianas de todos os PFN usados. No FlyWire, incluímos também outros subtipos de PFN nesta etapa. Nos três conectomas, o eixo é quase paralelo à direção lateral do volume. A coordenada $s$ de um neurônio, em micrômetros, é a mediana das projeções de suas sinapses de saída nesse eixo.
+
+\textbf{Ajuste do mapa angular.} Com os PFNd e os PFNv em conjunto, ajustamos
+
+\begin{equation*}
+\phi_j \approx a\,s_j+c-\ell_j\,\delta_{\mathrm{anat}},
+\end{equation*}
+em que $\phi_j$ é a fase na ponte e $\ell_j$ vale $+1$ para os PFN do lado direito da ponte e $-1$ para os do esquerdo. A inclinação $a$ converte posição em ângulo, e $\delta_{\mathrm{anat}}$ descreve o desvio, em sentidos opostos, das projeções dos dois lados. Percorremos uma grade com $a$ entre −20 e 20~°/µm, em passos de 0,01, e $\delta_{\mathrm{anat}}$ entre −90° e 90°, em passos de 0,5°. Escolhemos o par que maximiza a resultante circular
+
+\begin{equation*}
+R=\left|\frac{1}{n}\sum_{j=1}^{n}\exp\left[\mathrm{i}\left(\phi_j-a\,s_j+\ell_j\,\delta_{\mathrm{anat}}\right)\right]\right| .
+\end{equation*}
+$R$ vale 1 quando todos os resíduos são iguais, e $c$ é sua média circular. A Tabela~\ref{tab:mapa} apresenta os parâmetros.
+
+\textbf{Fase dos hΔB.} Aplicamos o mesmo mapa às saídas de cada hΔB, sem o termo lateral, e obtemos $\phi_i=(a\,s_i+c)\bmod 360^\circ$. Todos os hΔB tinham pelo menos 399 sinapses de saída no corpo em leque. Essas fases são usadas na leitura anatômica e no cálculo dos pesos de B.
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Parâmetros do mapa entre a ponte protocerebral e o corpo em leque. {\mdseries O resíduo é a diferença absoluta entre a fase do PFN na ponte e a prevista pelo mapa. Nas linhas por tipo, repetimos o ajuste completo apenas com PFNd ou PFNv. O deslocamento lateral é $\delta_{\mathrm{anat}}$. As duas últimas linhas mostram o efeito de fixar seu módulo em 45°.}}
+\label{tab:mapa}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& Hemibrain & Male CNS & FlyWire \\
+\midrule
+PFN usados no ajuste & 60 & 60 & 60 \\
+Inclinação $a$ (°/µm) & −3,73 & −4,40 & −3,65 \\
+Intercepto $c$ & −123,7° & −123,6° & 112,6° \\
+Deslocamento lateral ajustado & −37,5° & −38,5° & +28,0° \\
+Resultante circular $R$ & 0,979 & 0,973 & 0,948 \\
+Resíduo absoluto mediano & 8,1° & 9,4° & 12,5° \\
+\midrule
+Deslocamento lateral, só PFNd & −35,0° & −35,5° & +25,5° \\
+Deslocamento lateral, só PFNv & −43,5° & −45,0° & +33,0° \\
+Diferença entre saídas e entradas dos hΔB & 179,5° & 177,9° & 179,4° \\
+\midrule
+$R$ com deslocamento lateral de 45° & 0,971 & 0,967 & 0,908 \\
+Maior mudança na fase de um hΔB & 0,9° & 1,2° & 4,6° \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Verificações.} Aplicamos os mesmos critérios aos três conectomas: $R\geq 0{,}8$, módulo de $\delta_{\mathrm{anat}}$ a no máximo 20° de 45° e diferença média entre saídas e entradas dos hΔB a no máximo 45° de 180°. Todos foram atendidos. Para a terceira verificação, separamos as entradas de cada hΔB em dois grupos ao longo do eixo e usamos o mais distante das saídas. Essa escolha favorece diferenças grandes, de modo que a verificação é menos exigente que as outras duas. No FlyWire, um dos 61 PFN ficou fora do ajuste por ter menos de 20 sinapses de saída no corpo em leque. Ele permanece no circuito simulado.
+
+\textbf{Deslocamento ajustado e deslocamentos idealizados.} Os dois têm funções distintas. O deslocamento $\delta_{\mathrm{anat}}$ é estimado das posições e é comum aos PFNd e aos PFNv. Ele separa o desvio lateral das projeções da relação entre posição e ângulo. Seu sinal define $\sigma_{\mathrm{lat}}$. Seu módulo só influi nas simulações de forma indireta, por ser ajustado junto com $a$ e $c$. Os deslocamentos $\delta_j$ da equação dos pesos de B são fixados em módulo em 45° para os PFNd e 135° para os PFNv, de acordo com os eixos de movimento descritos por Lyu et al.\ (2022). Os PFNv diferem dos PFNd em 180° porque fazem sinapse em regiões opostas dos hΔB, o que o mapa das saídas dos PFN não representa. Os mesmos ângulos de referência, sem o sinal lateral, definem as entradas de movimento de todas as redes. Os pesos de D vêm das contagens e não usam nenhum dos dois deslocamentos.
+
+O módulo ajustado ficou abaixo de 45° nos três conectomas, com a maior diferença no FlyWire (17°). B representa, portanto, uma geometria regular, e não a melhor descrição da anatomia de cada animal. Em um cálculo descritivo feito nesta revisão, fixamos o módulo em 45° e reajustamos $a$ e $c$. As fases dos hΔB mudaram no máximo 1,2° no Hemibrain e no Male CNS e 4,6° no FlyWire. Não repetimos as simulações com essas fases nem com os pesos de B calculados a partir do deslocamento ajustado.
+
+\textbf{Reprodução da Tabela~\ref{tab:mapa}.} Os parâmetros estão em \url{fases_fb_metadados.json}, nas pastas \url{fases_hemibrain}, \url{fases_malecns} e \url{fases_v783} de \url{data/processed}. As posições e fases por neurônio estão em \url{fases_fb.csv}, nas mesmas pastas. O resíduo e as duas últimas linhas são recalculados a partir desse arquivo com a função \url{ajustar_mapa} de \url{src/camada1/fase_fb.py}, restringindo a busca de $\delta_{\mathrm{anat}}$ a −45° ou +45°, conforme o sinal do ajuste original.
 
 \end{document}
