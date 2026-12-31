@@ -1,4 +1,4 @@
-# A fiação sináptica da *Drosophila* como atalho para estimar o vetor de velocidade sem treinar os pesos
+# O conectoma de *Drosophila* como atalho para estimar a velocidade
 
 Código, dados processados, protocolos e resultados do artigo de Fábio H. P. Guimarães (PPGI/UFRJ), com o
 [material suplementar](artigo/suplemento.pdf).
@@ -49,6 +49,7 @@ A avaliação completa do estudo principal levou 4 h 23 min no estágio de regim
 | `uniforme_global`, `uniforme_blocos` | Controles uniformes |
 | `erro_cruzeiro`, `erro_geral` | Erro em voo frontal e na grade multidirecional, em % da distância (m por 100 m) |
 | Leitura `L3`, decodificador `linear_otimo` | Leitura anatômica e decodificador livre |
+| Leituras `LW` e `LF` | Leituras com a fase das conexões e com a fase da atividade (seção S7 do suplemento) |
 | `comparacao = B` | Recalibração individual de cada rede, **sem relação com a rede B** |
 | `P1`, `P2` | Análises de vantagem e de estabilidade sob perturbação das contagens |
 
@@ -96,6 +97,7 @@ As licenças do autor não alteram os direitos sobre o material de terceiros. Is
 
 ## Versões
 
-- **Depois da v1.1:** só este README mudou, com o detalhamento das licenças das fontes.
+- **v1.2:** novo título do artigo. O suplemento inclui a validação no FlyWire (S6) e as leituras com fases derivadas de cada rede (S7), e este
+  README detalha as licenças das fontes. Dados, código e resultados são os mesmos da v1.0.
 - **v1.1:** acrescenta as licenças. Dados, código e resultados são os mesmos da v1.0.
 - **v1.0:** primeira publicação.

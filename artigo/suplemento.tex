@@ -21,7 +21,7 @@
 \renewcommand{\thetable}{S\arabic{table}}
 
 \title{Material suplementar\\[6pt]
-  {\normalsize A fiação sináptica da \emph{Drosophila} como atalho para estimar o vetor de velocidade sem treinar os pesos}}
+  {\normalsize O conectoma de \emph{Drosophila} como atalho para estimar a velocidade}}
 
 \author{Fábio H. P. Guimarães}
 
@@ -34,7 +34,7 @@
 
 \maketitle
 
-As redes A, B e D, a leitura anatômica, o decodificador livre e as métricas seguem as definições do artigo. Os erros são dados em porcentagem da distância percorrida. Os caminhos de arquivos são relativos à versão v1.1 do repositório público DroneMosca-Artigo (\url{https://github.com/fabiocsirj/DroneMosca-Artigo/tree/v1.1}).
+As redes A, B e D, a leitura anatômica, o decodificador livre e as métricas seguem as definições do artigo. Os erros são dados em porcentagem da distância percorrida. Os caminhos de arquivos são relativos à versão v1.2 do repositório público DroneMosca-Artigo (\url{https://github.com/fabiocsirj/DroneMosca-Artigo/tree/v1.2}).
 
 \section{Correção documentada}
 \label{sup:correcao}
@@ -50,7 +50,7 @@ A primeira implementação da estatística de estabilidade (seção 4.5 do artig
 u_{ij}=S_i\,\frac{w^{(0)}_{ij}}{\sum_k w^{(0)}_{ik}}.
 \end{equation*}
 
-Na segunda etapa, seja $P(j)$ a população de origem de $j$, definida por tipo e lado. Calculamos $U_p=\sum_i\sum_{j\in p}u_{ij}$ e $U=\sum_p U_p$. O peso final é $w^{B}_{ij}=u_{ij}U/(4U_{P(j)})$. As quatro populações contribuem com o mesmo total global. Como $w^{(0)}$ é sempre positivo, B conecta todos os 1.140 pares de PFN e hΔB, frente aos 446 pares de D no Hemibrain e 468 no Male CNS. A variação relativa do total de cada hΔB frente a D, antes da calibração, foi de −6,86\% a +5,51\% no Hemibrain e de −6,87\% a +5,63\% no Male CNS. As conexões hΔB → hΔB permaneceram idênticas às de D.
+Na segunda etapa, seja $P(j)$ a população de origem de $j$, definida por tipo e lado. Calculamos $U_p=\sum_i\sum_{j\in p}u_{ij}$ e $U=\sum_p U_p$. O peso final é $w^{B}_{ij}=u_{ij}U/(4U_{P(j)})$. As quatro populações contribuem com o mesmo total global. Como $w^{(0)}$ é sempre positivo, B conecta todos os 1.140 pares de PFN e hΔB em cada conjunto da análise principal, frente aos 446 pares de D no Hemibrain e 468 no Male CNS. A variação relativa do total de cada hΔB frente a D, antes da calibração, foi de −6,86\% a +5,51\% no Hemibrain e de −6,87\% a +5,63\% no Male CNS. As conexões hΔB → hΔB permaneceram idênticas às de D.
 
 \textbf{Ajuste do decodificador livre.} Cada coluna de $F$ reúne as taxas dos hΔB em uma amostra de ajuste e uma constante igual a 1. Cada coluna de $Y$ contém as duas componentes da velocidade verdadeira da mesma amostra. A matriz diagonal $W$ contém os pesos das amostras descritos na seção 3.3 do artigo. Para desvio-padrão $\sigma$, usamos $\Sigma=\operatorname{diag}(\sigma^2,\ldots,\sigma^2,0)$, com variância nula para a constante. Calculamos
 
@@ -65,7 +65,7 @@ em que $d$ é a dimensão de $G$. O último termo estabiliza o sistema em todos 
 \section{Fontes e reprodução das tabelas e figuras}
 \label{sup:fontes}
 
-O roteiro \url{scripts/tabelas_artigo.py} recalcula, a partir dos dados arquivados, as tabelas do artigo e a Tabela~\ref{tab:limite}, seguindo os procedimentos da Tabela~\ref{tab:fontes}. As pastas \url{resultados/interface_fiacao/final} (estudo principal) e \url{resultados/generalizacao_soma} (extensão) contêm os registros por rede, as decisões e as tabelas agregadas. Nos arquivos, \texttt{L3} identifica a leitura anatômica, \url{linear_otimo} identifica o decodificador livre e \texttt{medida} identifica a rede D. A opção \texttt{comparacao = B} indica a recalibração individual, sem relação com a rede B.
+Para reproduzir as Tabelas~\ref{tab:flywire} e~\ref{tab:fases}, ver as seções~\ref{sup:flywire} e~\ref{sup:fases}. O roteiro \url{scripts/tabelas_artigo.py} recalcula, a partir dos dados arquivados, as tabelas do artigo e a Tabela~\ref{tab:limite}, seguindo os procedimentos da Tabela~\ref{tab:fontes}. As pastas \url{resultados/interface_fiacao/final} (estudo principal) e \url{resultados/generalizacao_soma} (extensão) contêm os registros por rede, as decisões e as tabelas agregadas. Nos arquivos, \texttt{L3} identifica a leitura anatômica, \url{linear_otimo} identifica o decodificador livre e \texttt{medida} identifica a rede D. A opção \texttt{comparacao = B} indica a recalibração individual, sem relação com a rede B.
 
 \begin{table}[!ht]
 \centering
@@ -124,7 +124,7 @@ Inconclusiva & Demais casos \\
 
 Se as classes coincidem nos dois conectomas, conservamos essa classe. Se diferem, concluímos não inferioridade conjunta quando ambas pertencem ao grupo formado por superior, equivalente e não inferior. Todas as demais discordâncias resultam em decisão inconclusiva.
 
-\textbf{Multiplicidade.} Aplicamos Holm aos quatro testes de posição de cada combinação de conectoma e métrica. Os IC95\% são individuais. Como os 16 valores brutos foram iguais a $1/201$, o ajuste registrado resultou em $p=0{,}020$. Em cálculos de sensibilidade, reunir as duas métricas de cada animal em um ajuste de oito testes daria 0,040. Reunir os 16 testes daria 0,080, o menor valor ajustado possível nesse agrupamento com 200 redes por família. Esses cálculos não alteram as decisões registradas nem estabelecem a validade exata do teste para as religações (seção 3.5 do artigo).
+\textbf{Multiplicidade.} Aplicamos Holm aos quatro testes de posição de cada combinação de conectoma e métrica. Os IC95\% são individuais. Na análise principal, como os 16 valores brutos foram iguais a $1/201$, o ajuste registrado resultou em $p=0{,}020$. Em cálculos de sensibilidade, reunir as duas métricas de cada animal em um ajuste de oito testes daria 0,040. Reunir os 16 testes daria 0,080, o menor valor ajustado possível nesse agrupamento com 200 redes por família. Esses cálculos não alteram as decisões registradas nem estabelecem a validade exata do teste para as religações (seção 3.5 do artigo).
 
 \subsection{Perturbações das contagens}
 
@@ -166,5 +166,104 @@ Male CNS & Uniforme por par de tipos & 3,09483 & 209,48 & 219,33 \\
 \end{table}
 
 No controle uniforme global do Hemibrain, a razão média de 3,12813 impõe um limite de 212,81\% para o erro médio observado de 214,38\%. A diferença entre esses valores não mede isoladamente o erro de direção. As desigualdades não decompõem o erro em parcelas aditivas nem identificam a origem da discrepância de rapidez. A análise por direção é descritiva e foi selecionada após a inspeção dos resultados. A decisão multidirecional usa os 1.152 pontos da grade completa.
+
+\clearpage
+\section{Validação adicional no FlyWire}
+\label{sup:flywire}
+
+O protocolo da extensão avaliou a grade multidirecional separadamente. A generalização plena exigia superioridade frente às quatro famílias no cruzeiro frontal e critérios adicionais nas missões. O resultado frontal satisfez apenas parte dessa exigência, e a conclusão registrada foi de generalização parcial. Relatamos aqui apenas os resultados em regime estacionário.
+
+\textbf{Circuito e controles.} Usamos a reconstrução FAFB v783 do FlyWire, com anotações v3.2.0 e detecção de sinapses pelo método de Buhmann et al.\ (2021). O circuito contém 40 PFNd, 21 PFNv e 18 hΔB. Com o limiar de cinco sinapses por par, D tem 780 arestas internas, das quais 413 são projeções PFN → hΔB. Em B, os 61 PFN projetam-se para todos os 18 hΔB. Adotamos $\sigma_{\mathrm{lat}}=+1$ para os deslocamentos de fase e para o cálculo da velocidade de referência.
+
+\textbf{Defeito de reconstrução.} As anotações v3.2.0 marcam o neurônio LNO2 direito como \url{outlier_seg}, isto é, com problemas de segmentação. O LNO2 fornece 3.434 sinapses aos PFNd de um lado da ponte e 548 aos do outro, o que corresponde a 41,8\% e 9,6\% das sinapses recebidas. No Hemibrain, as proporções são 17,0\% e 18,9\%. O LNO2 não faz parte do circuito simulado, mas suas sinapses entram nos totais $N_i$ dos PFNd. D e os controles usam os mesmos totais. Não repetimos esta avaliação com o defeito corrigido.
+
+Recalibramos cada rede com a leitura anatômica e mantivemos os 800 controles na análise. Destes, 251 ficaram fora da tolerância do ponto de operação e 30 apresentaram saturação. As categorias podem se sobrepor.
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Erros e ganhos no FlyWire com leitura anatômica. {\mdseries Cada linha reúne 200 controles. A mediana é o erro dos controles em porcentagem da distância. O ganho é a mediana menos o erro de D, em pontos percentuais, com IC95\% individual. A coluna $k$ conta os controles com erro menor ou igual ao de D.}}
+\label{tab:flywire}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrll@{}}
+\toprule
+Família & Mediana & Ganho [IC95\%] & $k$ & $p_{\mathrm{Holm}}$ & Classe de D \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Cruzeiro frontal a 12 m/s} (D = 15,34\%)} \\
+\addlinespace[2pt]
+Embaralhamento global & 31,14 & 15,80 [14,09 a 18,30] & 1 & 0,030 & Superior \\
+Religação por graus & 21,42 & 6,09 [5,03 a 6,73] & 34 & 0,174 & Não inferior \\
+Embaralhamento em blocos & 30,26 & 14,93 [13,57 a 17,10] & 0 & 0,020 & Superior \\
+Religação em blocos & 28,51 & 13,17 [10,75 a 14,11] & 13 & 0,139 & Não inferior \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Grade multidirecional} (D = 42,01\%)} \\
+\addlinespace[2pt]
+Embaralhamento global & 149,63 & 107,62 [103,04 a 111,27] & 0 & 0,020 & Superior \\
+Religação por graus & 135,42 & 93,41 [86,89 a 99,18] & 0 & 0,020 & Superior \\
+Embaralhamento em blocos & 145,46 & 103,45 [99,35 a 107,83] & 0 & 0,020 & Superior \\
+Religação em blocos & 139,97 & 97,96 [92,98 a 100,41] & 0 & 0,020 & Superior \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Aplicamos o ajuste de Holm por grade (seção~\ref{sup:regras}). Nas religações, $p$ indica a posição de D entre os controles (seção 3.5 do artigo). No cruzeiro frontal, os ganhos de D sobre as duas famílias de religação satisfizeram o critério do IC95\%, mas os valores de $p$ ajustados excederam 0,05.
+
+\textbf{Comparações descritivas.} No cruzeiro frontal e na grade multidirecional, respectivamente, os erros de B foram 11,11\% e 47,59\%. A apresentou aproximadamente 0,005\% em ambas as grades. Os erros foram 25,67\% e 159,86\% com a uniformização global e 26,78\% e 151,93\% com a uniformização por par de tipos.
+
+\textbf{Reprodução da Tabela~\ref{tab:flywire}.} Em \url{resultados/generalizacao_soma/regime.csv.gz}, selecionar \texttt{flywire} e a leitura \texttt{L3}. Comparar a linha \texttt{medida} aos controles de cada família com sementes 19001 a 19200, usando \url{erro_cruzeiro} e \url{erro_geral}. Consultar o bloco G de \url{decisao_regime.json} para os contrastes sem arredondamento e \url{tabela_G_modelos_regime.csv} para as demais redes.
+
+\section{Leituras com fases derivadas de cada rede}
+\label{sup:fases}
+
+A leitura anatômica usa, em todas as redes, as fases dos hΔB medidas pela posição das sinapses. Nos controles, essas fases podem não corresponder às conexões reorganizadas. A extensão repetiu a comparação com duas fases derivadas de cada rede.
+
+A \textbf{fase das conexões} do neurônio $i$ é $\arg\sum_j W_{ij}\exp[\mathrm{i}(\phi_j+\pi\,\mathbf{1}_{j\in\mathrm{PFNv}})]$, em que $W_{ij}$ são os pesos PFN → hΔB normalizados. Ela mantém os 12 parâmetros da leitura anatômica. A \textbf{fase da atividade} é a do primeiro harmônico das taxas de cada hΔB nas amostras de cruzeiro da calibração e acrescenta um parâmetro por hΔB. Cada leitura escolheu sua própria configuração de entrada. As regras de classificação são as da seção~\ref{sup:regras}, sem correção entre leituras.
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Resultados com fases derivadas de cada rede. {\mdseries Os erros estão em porcentagem da distância. As medianas mostram os extremos entre as quatro famílias. A coluna $k$ conta os controles com erro menor ou igual ao de D, entre 100 por família no Hemibrain e no Male CNS e 200 no FlyWire. Famílias: EG e EB, embaralhamento global e em blocos; RG e RB, religação por graus e em blocos. Classes de D: S, superior; NI, não inferior; E, equivalente; I, inferior; Inc, inconclusiva.}}
+\label{tab:fases}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{\hspace{14pt}}llll@{}}
+\toprule
+& & & \multicolumn{4}{c}{\textbf{$k$}} & \multicolumn{4}{c@{}}{\textbf{Classe de D}} \\
+\cmidrule(lr){4-7} \cmidrule(l){8-11}
+Conectoma & D & Medianas & EG & RG & EB & RB & EG & RG & EB & RB \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{Fase das conexões, cruzeiro frontal}} \\
+\addlinespace[2pt]
+Hemibrain & 3,0 & 4,1 a 8,2 & 6 & 10 & 2 & 17 & NI & NI & NI & NI \\
+Male CNS & 2,2 & 4,7 a 8,3 & 0 & 1 & 0 & 5 & S & S & S & NI \\
+FlyWire & 15,7 & 12,7 a 21,7 & 22 & 151 & 13 & 128 & NI & I & NI & Inc \\
+\midrule[0.2pt]
+\multicolumn{11}{@{}l}{\textbf{Fase das conexões, grade multidirecional}} \\
+\addlinespace[2pt]
+Hemibrain & 20,8 & 64,1 a 80,7 & 0 & 0 & 0 & 0 & S & S & S & S \\
+Male CNS & 11,9 & 56,4 a 78,6 & 0 & 0 & 0 & 0 & S & S & S & S \\
+FlyWire & 57,6 & 80,8 a 93,8 & 1 & 0 & 3 & 0 & S & S & S & S \\
+\midrule[0.2pt]
+\multicolumn{11}{@{}l}{\textbf{Fase da atividade, cruzeiro frontal}} \\
+\addlinespace[2pt]
+Hemibrain & 4,2 & 4,0 a 10,2 & 5 & 51 & 0 & 54 & NI & E & S & E \\
+Male CNS & 6,8 & 4,7 a 8,4 & 37 & 86 & 24 & 89 & NI & I & NI & I \\
+FlyWire & 19,3 & 11,6 a 14,4 & 173 & 148 & 195 & 189 & I & I & I & I \\
+\midrule[0.2pt]
+\multicolumn{11}{@{}l}{\textbf{Fase da atividade, grade multidirecional}} \\
+\addlinespace[2pt]
+Hemibrain & 29,1 & 85,5 a 89,7 & 0 & 0 & 0 & 0 & S & S & S & S \\
+Male CNS & 31,0 & 79,0 a 90,8 & 0 & 0 & 0 & 0 & S & S & S & S \\
+FlyWire & 87,6 & 90,4 a 105,6 & 29 & 13 & 79 & 17 & NI & NI & NI & NI \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Com a fase das conexões, D foi superior às quatro famílias na grade multidirecional dos três conectomas. No cruzeiro frontal do Hemibrain e do Male CNS, a conclusão conjunta foi de não inferioridade frente às quatro famílias. No FlyWire, D foi inferior à religação por graus, e o contraste com a religação em blocos foi inconclusivo.
+
+Com a fase da atividade, D manteve a superioridade na grade do Hemibrain e do Male CNS. No FlyWire, foi não inferior às quatro famílias na grade e inferior a todas no cruzeiro frontal. Portanto, no FlyWire, D só teve superioridade frontal sobre alguma família com a fase anatômica.
+
+\textbf{Reprodução da Tabela~\ref{tab:fases}.} Em \url{resultados/generalizacao_soma/regime.csv.gz}, selecionar as leituras \texttt{LW} (fase das conexões) e \texttt{LF} (fase da atividade), com \texttt{celula = propria}. Os controles têm sementes 19001 a 19100 no Hemibrain e no Male CNS e 19001 a 19200 no FlyWire. As classes estão nos blocos \texttt{L} e \url{L_relato_flywire} de \url{decisao_regime.json}.
 
 \end{document}
