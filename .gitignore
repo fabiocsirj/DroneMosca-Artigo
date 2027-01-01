@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 # Esqueletos e malhas do Hemibrain (44 MB): baixados por scripts/baixar_morfologia_hemibrain.py
 data/raw_local/hemibrain_v1.2/morfologia/
+# Lotes intermediários da recalibração com a grade ampliada
+resultados/limite_tonica/lotes/

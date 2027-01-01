@@ -1,0 +1,7327 @@
+{
+ "conferencias": {
+  "cobertura_completa": true,
+  "erros_finitos": true,
+  "fiacoes_distintas": true,
+  "pareadas": true,
+  "mesma_opcao_do_publicado": true,
+  "publicado_reproduzido": true,
+  "excecao_unica": true
+ },
+ "grade_suficiente": true,
+ "mudaram": {
+  "principal|missao|erro_geral": {},
+  "principal|missao|erro_cruzeiro": {},
+  "principal|equilibrado|erro_geral": {},
+  "principal|equilibrado|erro_cruzeiro": {},
+  "principal|relativo|erro_geral": {},
+  "principal|relativo|erro_cruzeiro": {},
+  "flywire|missao|erro_geral": {},
+  "flywire|missao|erro_cruzeiro": {},
+  "angular|missao|erro_geral": {},
+  "angular|missao|erro_cruzeiro": {}
+ },
+ "decisoes": {
+  "principal|missao|erro_geral": {
+   "tetos": {
+    "1.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 21.0983828,
+        "mediana_nulos": 139.30971549999998,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 118.21133269999999,
+        "ic95": [
+         108.49266020000002,
+         124.3700402
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 21.0983828,
+        "mediana_nulos": 118.301545,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 97.20316220000001,
+        "ic95": [
+         89.82217220000001,
+         105.2543392
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 21.0983828,
+        "mediana_nulos": 122.172087,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 101.07370420000001,
+        "ic95": [
+         95.9374007,
+         106.95569320000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 21.0983828,
+        "mediana_nulos": 115.77887050000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 94.68048770000001,
+        "ic95": [
+         89.0108422,
+         98.2196512
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 13.557871,
+        "mediana_nulos": 136.90889399999998,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 123.35102299999997,
+        "ic95": [
+         114.556705,
+         129.9614245
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 13.557871,
+        "mediana_nulos": 119.4359445,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 105.8780735,
+        "ic95": [
+         99.9765485,
+         110.014079
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 13.557871,
+        "mediana_nulos": 141.2900845,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 127.7322135,
+        "ic95": [
+         119.70262599999998,
+         136.372809
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 13.557871,
+        "mediana_nulos": 119.122908,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 105.56503699999999,
+        "ic95": [
+         97.839036,
+         109.457399
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "1.5": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 21.0983828,
+        "mediana_nulos": 136.747641,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 115.64925819999999,
+        "ic95": [
+         108.2651577,
+         123.55427169999999
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 21.0983828,
+        "mediana_nulos": 116.701168,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 95.6027852,
+        "ic95": [
+         89.0498002,
+         99.7735347
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 21.0983828,
+        "mediana_nulos": 122.172087,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 101.07370420000001,
+        "ic95": [
+         95.9374007,
+         106.95569320000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 21.0983828,
+        "mediana_nulos": 115.732293,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 94.6339102,
+        "ic95": [
+         88.5283617,
+         98.2196512
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 13.557871,
+        "mediana_nulos": 135.5049135,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 121.94704249999998,
+        "ic95": [
+         114.42358499999999,
+         130.0856925
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 13.557871,
+        "mediana_nulos": 119.0659235,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 105.50805249999999,
+        "ic95": [
+         98.6556555,
+         108.220171
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 13.557871,
+        "mediana_nulos": 141.2900845,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 127.7322135,
+        "ic95": [
+         119.70262599999998,
+         136.372809
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 13.557871,
+        "mediana_nulos": 119.122908,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 105.56503699999999,
+        "ic95": [
+         97.839036,
+         109.457399
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "3.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 21.0983828,
+        "mediana_nulos": 135.71846549999998,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 114.62008269999998,
+        "ic95": [
+         107.4806312,
+         124.21642870000002
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 21.0983828,
+        "mediana_nulos": 115.491759,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 94.3933762,
+        "ic95": [
+         89.1122502,
+         98.41792606249994
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 21.0983828,
+        "mediana_nulos": 122.172087,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 101.07370420000001,
+        "ic95": [
+         95.9374007,
+         106.95569320000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 21.0983828,
+        "mediana_nulos": 115.732293,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 94.6339102,
+        "ic95": [
+         88.7990267,
+         97.9034692
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 13.557871,
+        "mediana_nulos": 136.6398035,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 123.0819325,
+        "ic95": [
+         113.3326402375,
+         130.0856925
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 13.557871,
+        "mediana_nulos": 119.2847825,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 105.7269115,
+        "ic95": [
+         99.291209,
+         109.788969
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 13.557871,
+        "mediana_nulos": 141.2900845,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 127.7322135,
+        "ic95": [
+         119.70262599999998,
+         136.372809
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 13.557871,
+        "mediana_nulos": 117.77051349999999,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 104.21264249999999,
+        "ic95": [
+         97.5881795,
+         109.457399
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "6.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 21.0983828,
+        "mediana_nulos": 135.72729099999998,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 114.62890819999998,
+        "ic95": [
+         108.68603320000003,
+         124.52364170000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 21.0983828,
+        "mediana_nulos": 115.920774,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 94.8223912,
+        "ic95": [
+         89.1602202,
+         98.57190070000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 21.0983828,
+        "mediana_nulos": 121.961945,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 100.8635622,
+        "ic95": [
+         95.6218977,
+         106.95569320000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 21.0983828,
+        "mediana_nulos": 115.732293,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 94.6339102,
+        "ic95": [
+         88.7990267,
+         97.9034692
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 13.557871,
+        "mediana_nulos": 136.6398035,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 123.0819325,
+        "ic95": [
+         113.3326402375,
+         130.0856925
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 13.557871,
+        "mediana_nulos": 119.2847825,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 105.7269115,
+        "ic95": [
+         100.038908775,
+         110.715958
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 13.557871,
+        "mediana_nulos": 141.2900845,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 127.7322135,
+        "ic95": [
+         119.70262599999998,
+         136.372809
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 13.557871,
+        "mediana_nulos": 117.77051349999999,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 104.21264249999999,
+        "ic95": [
+         97.5881795,
+         109.457399
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    }
+   },
+   "mudanca": {
+    "hemibrain": {
+     "pesos_embaralhados": {
+      "mudanca": -3.582424500000002,
+      "ic95": [
+       -5.305018362499992,
+       1.6886194375000159
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -3.582424500000002,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9696947456882871,
+      "ic95_fracao": [
+       0.9556424173303202,
+       1.0147154148157613
+      ]
+     },
+     "religado_graus": {
+      "mudanca": -2.38077100000001,
+      "ic95": [
+       -7.208420412499994,
+       0.7368047249999966
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -2.38077100000001,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9755072680135501,
+      "ic95_fracao": [
+       0.9303165873868551,
+       1.0080573216655617
+      ]
+     },
+     "embaralhado_blocos": {
+      "mudanca": -0.21014200000000471,
+      "ic95": [
+       -2.5974350000000044,
+       0.0
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.21014200000000471,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9979209033480737,
+      "ic95_fracao": [
+       0.9749114834104493,
+       1.0
+      ]
+     },
+     "religado_blocos": {
+      "mudanca": -0.04657750000001215,
+      "ic95": [
+       -1.6863444499999996,
+       0.5126104374999995
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.04657750000001215,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9995080559771978,
+      "ic95_fracao": [
+       0.982201180708816,
+       1.0056209599001433
+      ]
+     }
+    },
+    "malecns": {
+     "pesos_embaralhados": {
+      "mudanca": -0.2690904999999759,
+      "ic95": [
+       -3.646687887500009,
+       2.3340744999999856
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.2690904999999759,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9978184980273737,
+      "ic95_fracao": [
+       0.9699957210066,
+       1.018990794375362
+      ]
+     },
+     "religado_graus": {
+      "mudanca": -0.15116199999999935,
+      "ic95": [
+       -2.215357987499986,
+       1.6194145000000049
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.15116199999999935,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9985723011856652,
+      "ic95_fracao": [
+       0.9793705429224561,
+       1.0157171214828227
+      ]
+     },
+     "embaralhado_blocos": {
+      "mudanca": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.0,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 1.0,
+      "ic95_fracao": [
+       1.0,
+       1.0
+      ]
+     },
+     "religado_blocos": {
+      "mudanca": -1.3523945000000026,
+      "ic95": [
+       -2.3424794500000043,
+       0.0
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -1.3523945000000026,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9871889923175985,
+      "ic95_fracao": [
+       0.9777921379313463,
+       1.0
+      ]
+     }
+    }
+   },
+   "mudaram": {}
+  },
+  "principal|missao|erro_cruzeiro": {
+   "tetos": {
+    "1.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 2.30909317,
+        "mediana_nulos": 24.30231555,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 21.99322238,
+        "ic95": [
+         18.41568833,
+         29.49082648
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 2.30909317,
+        "mediana_nulos": 18.5328349,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 16.22374173,
+        "ic95": [
+         13.980586329999998,
+         17.76022703
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 2.30909317,
+        "mediana_nulos": 27.5298381,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 25.22074493,
+        "ic95": [
+         20.57513683,
+         32.56744923
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 2.30909317,
+        "mediana_nulos": 19.39819325,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 17.089100079999998,
+        "ic95": [
+         14.945582429999998,
+         20.81334993
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 2.72257821,
+        "mediana_nulos": 26.32756045,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 23.60498224,
+        "ic95": [
+         19.508324289999997,
+         26.24303424
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 2.72257821,
+        "mediana_nulos": 21.69100675,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 18.968428539999998,
+        "ic95": [
+         16.04446779,
+         21.13879309
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 2.72257821,
+        "mediana_nulos": 26.15988935,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 23.43731114,
+        "ic95": [
+         21.2046524025,
+         28.68086769
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 2.72257821,
+        "mediana_nulos": 21.1916495,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 18.469071290000002,
+        "ic95": [
+         14.51380449,
+         22.33005619
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "1.5": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 2.30909317,
+        "mediana_nulos": 24.11697015,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 21.80787698,
+        "ic95": [
+         18.37587203,
+         28.86945953
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 2.30909317,
+        "mediana_nulos": 17.6824914,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 15.37339823,
+        "ic95": [
+         12.91464668,
+         17.80590363
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 2.30909317,
+        "mediana_nulos": 27.5298381,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 25.22074493,
+        "ic95": [
+         20.57513683,
+         32.56744923
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 2.30909317,
+        "mediana_nulos": 19.25538705,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 16.94629388,
+        "ic95": [
+         14.945582429999998,
+         20.81334993
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 2.72257821,
+        "mediana_nulos": 26.1575361,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 23.43495789,
+        "ic95": [
+         19.13951394,
+         26.24303424
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 2.72257821,
+        "mediana_nulos": 21.3212439,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 18.598665689999997,
+        "ic95": [
+         15.647001390000002,
+         20.773898289999998
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 2.72257821,
+        "mediana_nulos": 26.15988935,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 23.43731114,
+        "ic95": [
+         21.2046524025,
+         28.68086769
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 2.72257821,
+        "mediana_nulos": 21.1916495,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 18.469071290000002,
+        "ic95": [
+         14.51380449,
+         22.33005619
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "3.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 2.30909317,
+        "mediana_nulos": 24.0608676,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 21.75177443,
+        "ic95": [
+         18.19406023,
+         27.63283753
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 2.30909317,
+        "mediana_nulos": 16.99501755,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 14.68592438,
+        "ic95": [
+         12.25274898,
+         17.584279179999996
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 2.30909317,
+        "mediana_nulos": 27.5298381,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 25.22074493,
+        "ic95": [
+         20.57513683,
+         32.56744923
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 2.30909317,
+        "mediana_nulos": 19.2014269,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 16.89233373,
+        "ic95": [
+         14.945582429999998,
+         20.81334993
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 2.72257821,
+        "mediana_nulos": 25.5217868,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 22.79920859,
+        "ic95": [
+         19.13951394,
+         26.266044790000002
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 2.72257821,
+        "mediana_nulos": 21.005148300000002,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 18.28257009,
+        "ic95": [
+         14.920637846249997,
+         20.439673389999996
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 2.72257821,
+        "mediana_nulos": 26.15988935,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 23.43731114,
+        "ic95": [
+         21.2046524025,
+         28.68086769
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 2.72257821,
+        "mediana_nulos": 21.1916495,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 18.469071290000002,
+        "ic95": [
+         14.51380449,
+         22.33005619
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "6.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 2.30909317,
+        "mediana_nulos": 24.0608676,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 21.75177443,
+        "ic95": [
+         18.19406023,
+         27.40695563
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 2.30909317,
+        "mediana_nulos": 16.99501755,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 14.68592438,
+        "ic95": [
+         11.921334029999999,
+         17.584279179999996
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 2.30909317,
+        "mediana_nulos": 27.5298381,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 25.22074493,
+        "ic95": [
+         20.57513683,
+         32.56744923
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 2.30909317,
+        "mediana_nulos": 19.2014269,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 16.89233373,
+        "ic95": [
+         14.945582429999998,
+         20.76402173
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 2.72257821,
+        "mediana_nulos": 25.5217868,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 22.79920859,
+        "ic95": [
+         19.13951394,
+         26.266044790000002
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 2.72257821,
+        "mediana_nulos": 20.878248999999997,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 18.155670789999995,
+        "ic95": [
+         14.920637846249997,
+         20.493644789999998
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 2.72257821,
+        "mediana_nulos": 26.15988935,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 23.43731114,
+        "ic95": [
+         21.2046524025,
+         28.68086769
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 2.72257821,
+        "mediana_nulos": 21.1916495,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 18.469071290000002,
+        "ic95": [
+         14.51380449,
+         22.33005619
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    }
+   },
+   "mudanca": {
+    "hemibrain": {
+     "pesos_embaralhados": {
+      "mudanca": -0.24144794999999775,
+      "ic95": [
+       -3.8387314000000003,
+       0.0
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.24144794999999775,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9890217110604236,
+      "ic95_fracao": [
+       0.8626447904254226,
+       1.0
+      ]
+     },
+     "religado_graus": {
+      "mudanca": -1.537817350000001,
+      "ic95": [
+       -2.882530550000002,
+       -0.03026150000000338
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -1.537817350000001,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9052119187057596,
+      "ic95_fracao": [
+       0.8107513273057577,
+       0.9981414286778427
+      ]
+     },
+     "embaralhado_blocos": {
+      "mudanca": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.0,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 1.0,
+      "ic95_fracao": [
+       1.0,
+       1.0
+      ]
+     },
+     "religado_blocos": {
+      "mudanca": -0.1967663499999972,
+      "ic95": [
+       -0.4827398500000015,
+       0.0
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": -0.1967663499999972,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9884858565355188,
+      "ic95_fracao": [
+       0.9708487099389908,
+       1.0
+      ]
+     }
+    },
+    "malecns": {
+     "pesos_embaralhados": {
+      "mudanca": -0.805773649999999,
+      "ic95": [
+       -1.190059650000002,
+       0.21879804999999664
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.805773649999999,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9658642551895434,
+      "ic95_fracao": [
+       0.9497016581670715,
+       1.0103169850032194
+      ]
+     },
+     "religado_graus": {
+      "mudanca": -0.8127577500000029,
+      "ic95": [
+       -2.138801645000001,
+       -0.011014799999998104
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.8127577500000029,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9571520778178284,
+      "ic95_fracao": [
+       0.8786837761757332,
+       0.9994230278483258
+      ]
+     },
+     "embaralhado_blocos": {
+      "mudanca": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.0,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 1.0,
+      "ic95_fracao": [
+       1.0,
+       1.0
+      ]
+     },
+     "religado_blocos": {
+      "mudanca": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.0,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 1.0,
+      "ic95_fracao": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "mudaram": {}
+  },
+  "principal|equilibrado|erro_geral": {
+   "tetos": {
+    "1.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 16.5033592,
+        "mediana_nulos": 59.22472515,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 42.72136595,
+        "ic95": [
+         40.38392435,
+         44.67694085
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 16.5033592,
+        "mediana_nulos": 87.56275919999999,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 71.05939999999998,
+        "ic95": [
+         69.25746255000001,
+         72.08129505
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 16.5033592,
+        "mediana_nulos": 50.442969149999996,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 33.93960995,
+        "ic95": [
+         31.963469550000006,
+         35.8579282
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 16.5033592,
+        "mediana_nulos": 84.6559872,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 68.15262799999999,
+        "ic95": [
+         65.44000299999999,
+         69.63942555
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 10.2801704,
+        "mediana_nulos": 56.2623903,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 45.982219900000004,
+        "ic95": [
+         43.63937695,
+         49.1218545
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 10.2801704,
+        "mediana_nulos": 87.08793295000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 76.80776255,
+        "ic95": [
+         74.7444777,
+         78.20852385
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 10.2801704,
+        "mediana_nulos": 49.34771765,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 39.067547250000004,
+        "ic95": [
+         37.50104449999999,
+         41.776393345
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 10.2801704,
+        "mediana_nulos": 84.3517259,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 74.0715555,
+        "ic95": [
+         71.46694649999999,
+         76.5949075
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "1.5": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 15.660145,
+        "mediana_nulos": 59.17062315,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 43.51047815,
+        "ic95": [
+         41.1236669,
+         45.4492741
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 15.660145,
+        "mediana_nulos": 87.61066045000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 71.95051545000001,
+        "ic95": [
+         70.2037967,
+         73.1478889
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 15.660145,
+        "mediana_nulos": 50.424859600000005,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 34.764714600000005,
+        "ic95": [
+         32.806683750000005,
+         36.7011424
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 15.660145,
+        "mediana_nulos": 84.4211478,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 68.7610028,
+        "ic95": [
+         66.2832172,
+         70.48263975
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 9.96997051,
+        "mediana_nulos": 56.135978550000004,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 46.16600804000001,
+        "ic95": [
+         43.949576840000006,
+         49.48946979
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 9.96997051,
+        "mediana_nulos": 87.08793295000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 77.11796244000001,
+        "ic95": [
+         75.05467759000001,
+         78.51872374000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 9.96997051,
+        "mediana_nulos": 49.34771765,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 39.37774714,
+        "ic95": [
+         37.81124439,
+         42.08659323500001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 9.96997051,
+        "mediana_nulos": 84.3517259,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 74.38175539000001,
+        "ic95": [
+         71.77714639,
+         76.77298484
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "3.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 15.4841547,
+        "mediana_nulos": 59.17062315,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 43.68646845,
+        "ic95": [
+         41.299657200000006,
+         45.5931872
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 15.4841547,
+        "mediana_nulos": 87.61066045000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 72.12650575,
+        "ic95": [
+         70.51047824999999,
+         73.3238792
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 15.4841547,
+        "mediana_nulos": 50.424859600000005,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 34.94070490000001,
+        "ic95": [
+         32.956916,
+         36.877132700000004
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 15.4841547,
+        "mediana_nulos": 84.4211478,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 68.9369931,
+        "ic95": [
+         66.45920749999999,
+         70.5723508
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 9.96997051,
+        "mediana_nulos": 56.179897,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 46.20992649,
+        "ic95": [
+         43.949576840000006,
+         49.48946979
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 9.96997051,
+        "mediana_nulos": 87.2384624,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 77.26849189,
+        "ic95": [
+         75.20983089,
+         78.62866979
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 9.96997051,
+        "mediana_nulos": 49.34771765,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 39.37774714,
+        "ic95": [
+         37.81124439,
+         42.08659323500001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 9.96997051,
+        "mediana_nulos": 84.3517259,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 74.38175539000001,
+        "ic95": [
+         71.71452974,
+         76.76438724
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "6.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 15.4841547,
+        "mediana_nulos": 59.17062315,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 43.68646845,
+        "ic95": [
+         41.299657200000006,
+         45.5931872
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 15.4841547,
+        "mediana_nulos": 87.67694575,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 72.19279105,
+        "ic95": [
+         70.51047824999999,
+         73.3238792
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 15.4841547,
+        "mediana_nulos": 50.424859600000005,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 34.94070490000001,
+        "ic95": [
+         32.956916,
+         36.877132700000004
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 15.4841547,
+        "mediana_nulos": 84.4211478,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 68.9369931,
+        "ic95": [
+         66.45920749999999,
+         70.55602055
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 9.96997051,
+        "mediana_nulos": 56.329899850000004,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 46.35992934000001,
+        "ic95": [
+         43.949576840000006,
+         49.48946979
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 9.96997051,
+        "mediana_nulos": 87.2384624,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 77.26849189,
+        "ic95": [
+         75.32290249,
+         78.70247684
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 9.96997051,
+        "mediana_nulos": 49.34771765,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 39.37774714,
+        "ic95": [
+         37.81124439,
+         42.08659323500001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 9.96997051,
+        "mediana_nulos": 84.3517259,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 74.38175539000001,
+        "ic95": [
+         71.68008198999999,
+         76.75500944000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    }
+   },
+   "mudanca": {
+    "hemibrain": {
+     "pesos_embaralhados": {
+      "mudanca": 0.9651025000000004,
+      "ic95": [
+       0.3377776500000067,
+       1.0510742499999992
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.054102000000000317,
+      "mudanca_D": -1.019204499999999,
+      "fracao_mantida": 1.0225906283317237,
+      "ic95_fracao": [
+       1.0080756652011191,
+       1.0259703933925604
+      ]
+     },
+     "religado_graus": {
+      "mudanca": 1.1333910500000144,
+      "ic95": [
+       1.0142999000000117,
+       1.6918059000000198
+      ],
+      "classe": "aumenta",
+      "mudanca_mediana_controles": 0.11418655000001365,
+      "mudanca_D": -1.019204499999999,
+      "fracao_mantida": 1.0159499102159604,
+      "ic95_fracao": [
+       1.014137425152915,
+       1.0241965859768318
+      ]
+     },
+     "embaralhado_blocos": {
+      "mudanca": 1.0010949500000095,
+      "ic95": [
+       0.4120066000000051,
+       1.0192045000000007
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.01810954999999126,
+      "mudanca_D": -1.019204499999999,
+      "fracao_mantida": 1.0294963599014493,
+      "ic95_fracao": [
+       1.0119106423573456,
+       1.0322005907227891
+      ]
+     },
+     "religado_blocos": {
+      "mudanca": 0.7843651000000023,
+      "ic95": [
+       0.4295676000000128,
+       1.0192045000000007
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.23483939999999848,
+      "mudanca_D": -1.019204499999999,
+      "fracao_mantida": 1.0115089487084783,
+      "ic95_fracao": [
+       1.0063231535561303,
+       1.0155074957463228
+      ]
+     }
+    },
+    "malecns": {
+     "pesos_embaralhados": {
+      "mudanca": 0.37770944000000384,
+      "ic95": [
+       0.1840748574999969,
+       0.6184054900000007
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.06750955000000403,
+      "mudanca_D": -0.3101998899999998,
+      "fracao_mantida": 1.008214249786579,
+      "ic95_fracao": [
+       1.0038428949887483,
+       1.0134703720243743
+      ]
+     },
+     "religado_graus": {
+      "mudanca": 0.4607293400000003,
+      "ic95": [
+       0.3101998900000069,
+       0.8972894900000057
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.1505294499999934,
+      "mudanca_D": -0.3101998899999998,
+      "fracao_mantida": 1.0059984736529732,
+      "ic95_fracao": [
+       1.0039905067893835,
+       1.0117744148866494
+      ]
+     },
+     "embaralhado_blocos": {
+      "mudanca": 0.3101998899999927,
+      "ic95": [
+       0.3101998899999927,
+       0.5701616400000091
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.0,
+      "mudanca_D": -0.3101998899999998,
+      "fracao_mantida": 1.0079400912479857,
+      "ic95_fracao": [
+       1.0074354325100818,
+       1.0150026059440518
+      ]
+     },
+     "religado_blocos": {
+      "mudanca": 0.3101998900000069,
+      "ic95": [
+       -0.3432237287500044,
+       0.3110333399999945
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.0,
+      "mudanca_D": -0.3101998899999998,
+      "fracao_mantida": 1.0041878409047318,
+      "ic95_fracao": [
+       0.9955145638044421,
+       1.0043620421741568
+      ]
+     }
+    }
+   },
+   "mudaram": {}
+  },
+  "principal|equilibrado|erro_cruzeiro": {
+   "tetos": {
+    "1.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 11.4905977,
+        "mediana_nulos": 73.9393627,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 62.448765,
+        "ic95": [
+         59.55812889999999,
+         64.11016545000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 11.4905977,
+        "mediana_nulos": 69.7908496,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 58.3002519,
+        "ic95": [
+         56.499978649999996,
+         62.497446700000005
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 11.4905977,
+        "mediana_nulos": 67.93338225,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 56.44278454999999,
+        "ic95": [
+         54.245765,
+         60.36930915
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 11.4905977,
+        "mediana_nulos": 68.97544644999999,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 57.48484874999999,
+        "ic95": [
+         54.606726849999994,
+         59.61355905
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 8.40996705,
+        "mediana_nulos": 74.5801219,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 66.17015484999999,
+        "ic95": [
+         63.43871765000001,
+         68.65467185
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 8.40996705,
+        "mediana_nulos": 71.15383130000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 62.74386425000001,
+        "ic95": [
+         61.180707950000006,
+         65.40920745499999
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 8.40996705,
+        "mediana_nulos": 72.11902225,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 63.7090552,
+        "ic95": [
+         58.74266975,
+         66.36342174999999
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 8.40996705,
+        "mediana_nulos": 70.47804615000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 62.06807910000001,
+        "ic95": [
+         58.59911795,
+         64.65398954999999
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "1.5": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 10.5829228,
+        "mediana_nulos": 73.9393627,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 63.356439900000005,
+        "ic95": [
+         60.465803799999996,
+         65.19538184749999
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 10.5829228,
+        "mediana_nulos": 69.7354328,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 59.15251,
+        "ic95": [
+         57.31200185000001,
+         62.41298455000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 10.5829228,
+        "mediana_nulos": 68.02908445,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 57.44616165,
+        "ic95": [
+         55.178722799999996,
+         61.27698405
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 10.5829228,
+        "mediana_nulos": 68.97544644999999,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 58.392523649999994,
+        "ic95": [
+         55.51440175,
+         60.52123395
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 8.63419687,
+        "mediana_nulos": 74.5801219,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 65.94592503,
+        "ic95": [
+         62.97341451500001,
+         68.76566913
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 8.63419687,
+        "mediana_nulos": 71.15383130000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 62.51963443000001,
+        "ic95": [
+         60.67468143000001,
+         64.55428313
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 8.63419687,
+        "mediana_nulos": 72.11902225,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 63.484825380000004,
+        "ic95": [
+         58.51843993,
+         66.36501133
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 8.63419687,
+        "mediana_nulos": 70.47804615000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 61.843849280000015,
+        "ic95": [
+         58.466972479999995,
+         64.42975973
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "3.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 9.87715425,
+        "mediana_nulos": 73.8167551,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 63.93960084999999,
+        "ic95": [
+         61.17157234999999,
+         65.69227599999999
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 9.87715425,
+        "mediana_nulos": 69.31694705,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 59.43979279999999,
+        "ic95": [
+         57.47061705625,
+         62.79702705
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 9.87715425,
+        "mediana_nulos": 68.02908445,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 58.151930199999995,
+        "ic95": [
+         56.1633933125,
+         61.9827526
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 9.87715425,
+        "mediana_nulos": 69.308948,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 59.43179375,
+        "ic95": [
+         56.22017029999999,
+         61.21713805
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 8.63419687,
+        "mediana_nulos": 74.5801219,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 65.94592503,
+        "ic95": [
+         62.67097781125,
+         68.58290363
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 8.63419687,
+        "mediana_nulos": 71.0421962,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 62.40799933000001,
+        "ic95": [
+         60.62861113000001,
+         64.21139623
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 8.63419687,
+        "mediana_nulos": 72.11902225,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 63.484825380000004,
+        "ic95": [
+         58.51843993,
+         66.36501133
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 8.63419687,
+        "mediana_nulos": 70.47804615000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 61.843849280000015,
+        "ic95": [
+         58.522121080000005,
+         64.44210868
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "6.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 9.87715425,
+        "mediana_nulos": 73.8167551,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 63.93960084999999,
+        "ic95": [
+         61.17157234999999,
+         65.69227599999999
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 9.87715425,
+        "mediana_nulos": 69.31694705,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 59.43979279999999,
+        "ic95": [
+         57.47061705625,
+         62.79702705
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 9.87715425,
+        "mediana_nulos": 68.02908445,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 58.151930199999995,
+        "ic95": [
+         56.1633933125,
+         61.9827526
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 9.87715425,
+        "mediana_nulos": 69.20160645,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 59.324452199999996,
+        "ic95": [
+         56.244826049999986,
+         61.2333565
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 8.63419687,
+        "mediana_nulos": 74.66777095,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 66.03357408000001,
+        "ic95": [
+         62.67097781125,
+         68.41778043000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 8.63419687,
+        "mediana_nulos": 71.0421962,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 62.40799933000001,
+        "ic95": [
+         60.62861113000001,
+         64.21139623
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 8.63419687,
+        "mediana_nulos": 72.11902225,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 63.484825380000004,
+        "ic95": [
+         58.51843993,
+         66.36501133
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 8.63419687,
+        "mediana_nulos": 70.5521929,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 61.91799603,
+        "ic95": [
+         58.62574913,
+         64.36073803000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    }
+   },
+   "mudanca": {
+    "hemibrain": {
+     "pesos_embaralhados": {
+      "mudanca": 1.4908358499999892,
+      "ic95": [
+       0.8122332999999813,
+       1.9193888499999971
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.12260760000000914,
+      "mudanca_D": -1.6134434500000001,
+      "fracao_mantida": 1.0238729436843146,
+      "ic95_fracao": [
+       1.01305946346192,
+       1.0321685839502361
+      ]
+     },
+     "religado_graus": {
+      "mudanca": 1.139540899999993,
+      "ic95": [
+       -1.0476095499999964,
+       1.6134434499999983
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.47390255000000536,
+      "mudanca_D": -1.6134434500000001,
+      "fracao_mantida": 1.0195460716354126,
+      "ic95_fracao": [
+       0.9829441131654286,
+       1.0281628538397145
+      ]
+     },
+     "embaralhado_blocos": {
+      "mudanca": 1.7091456500000035,
+      "ic95": [
+       1.4375243499999826,
+       2.377558200000003
+      ],
+      "classe": "aumenta",
+      "mudanca_mediana_controles": 0.09570220000000518,
+      "mudanca_D": -1.6134434500000001,
+      "fracao_mantida": 1.030281029960277,
+      "ic95_fracao": [
+       1.0244568466577977,
+       1.0434308132520798
+      ]
+     },
+     "religado_blocos": {
+      "mudanca": 1.8396034500000056,
+      "ic95": [
+       1.334134928750003,
+       2.426442499999986
+      ],
+      "classe": "aumenta",
+      "mudanca_mediana_controles": 0.22616000000000724,
+      "mudanca_D": -1.6134434500000001,
+      "fracao_mantida": 1.0320015358829662,
+      "ic95_fracao": [
+       1.0228188028935674,
+       1.0424663459157175
+      ]
+     }
+    },
+    "malecns": {
+     "pesos_embaralhados": {
+      "mudanca": -0.1365807699999806,
+      "ic95": [
+       -0.958015483749981,
+       0.602498230000009
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.08764905000001022,
+      "mudanca_D": 0.2242298199999997,
+      "fracao_mantida": 0.9979359158171899,
+      "ic95_fracao": [
+       0.9856392216459294,
+       1.0091141384029265
+      ]
+     },
+     "religado_graus": {
+      "mudanca": -0.3358649199999988,
+      "ic95": [
+       -1.356313079999989,
+       -0.22422981999999791
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.11163510000000088,
+      "mudanca_D": 0.2242298199999997,
+      "fracao_mantida": 0.9946470475796365,
+      "ic95_fracao": [
+       0.9790557906302527,
+       0.9964408083634344
+      ]
+     },
+     "embaralhado_blocos": {
+      "mudanca": -0.22422981999999791,
+      "ic95": [
+       -0.2533188700000082,
+       0.13987307999999882
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.0,
+      "mudanca_D": 0.2242298199999997,
+      "fracao_mantida": 0.9964804089576265,
+      "ic95_fracao": [
+       0.9958790966729434,
+       1.0021083734622063
+      ]
+     },
+     "religado_blocos": {
+      "mudanca": -0.15008307000001508,
+      "ic95": [
+       -0.4718480199999888,
+       0.7861715124999947
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.07414674999998283,
+      "mudanca_D": 0.2242298199999997,
+      "fracao_mantida": 0.9975819604509073,
+      "ic95_fracao": [
+       0.9923797579400938,
+       1.0129786868829322
+      ]
+     }
+    }
+   },
+   "mudaram": {}
+  },
+  "principal|relativo|erro_geral": {
+   "tetos": {
+    "1.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 16.4898339,
+        "mediana_nulos": 55.733138749999995,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 39.243304849999994,
+        "ic95": [
+         37.26377955,
+         41.5902299
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 16.4898339,
+        "mediana_nulos": 87.76681805,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 71.27698415,
+        "ic95": [
+         69.8866491,
+         72.86897621999998
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 16.4898339,
+        "mediana_nulos": 48.314493549999995,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 31.824659649999994,
+        "ic95": [
+         30.356281199999998,
+         33.7032259
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 16.4898339,
+        "mediana_nulos": 85.28702835,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 68.79719445,
+        "ic95": [
+         65.59758389999999,
+         70.53093675
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 9.89172536,
+        "mediana_nulos": 53.1992546,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 43.30752924,
+        "ic95": [
+         42.288669289999994,
+         45.519298889999995
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 9.89172536,
+        "mediana_nulos": 87.45741105,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 77.56568569000001,
+        "ic95": [
+         75.56363749,
+         79.10879744
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 9.89172536,
+        "mediana_nulos": 47.592710249999996,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 37.700984889999994,
+        "ic95": [
+         36.101948889999996,
+         40.07138004
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 9.89172536,
+        "mediana_nulos": 84.7861623,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 74.89443694,
+        "ic95": [
+         73.09450224000001,
+         77.03880984
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "1.5": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 15.3895371,
+        "mediana_nulos": 55.6612439,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 40.271706800000004,
+        "ic95": [
+         38.389592050000005,
+         42.6276749
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 15.3895371,
+        "mediana_nulos": 87.82148085,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 72.43194375,
+        "ic95": [
+         70.9350348,
+         73.96927301999999
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 15.3895371,
+        "mediana_nulos": 48.314493549999995,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 32.924956449999996,
+        "ic95": [
+         31.456578,
+         34.8035227
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 15.3895371,
+        "mediana_nulos": 85.28702835,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 69.89749125,
+        "ic95": [
+         66.67140690000001,
+         71.4335282
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 9.89172536,
+        "mediana_nulos": 53.1769786,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 43.285253239999996,
+        "ic95": [
+         42.04485924,
+         45.519298889999995
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 9.89172536,
+        "mediana_nulos": 87.39416220000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 77.50243684000002,
+        "ic95": [
+         75.56363749,
+         79.10879744
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 9.89172536,
+        "mediana_nulos": 47.592710249999996,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 37.700984889999994,
+        "ic95": [
+         36.101948889999996,
+         40.06978944
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 9.89172536,
+        "mediana_nulos": 84.77118064999999,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 74.87945529,
+        "ic95": [
+         72.84421114000001,
+         76.93807834
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "3.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 15.0309748,
+        "mediana_nulos": 55.55676905,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 40.525794250000004,
+        "ic95": [
+         38.74815435000001,
+         42.986237200000005
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 15.0309748,
+        "mediana_nulos": 88.0847334,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 73.05375860000001,
+        "ic95": [
+         71.2935971,
+         74.32783531999999
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 15.0309748,
+        "mediana_nulos": 48.314493549999995,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 33.28351875,
+        "ic95": [
+         31.8151403,
+         35.162085000000005
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 15.0309748,
+        "mediana_nulos": 85.28702835,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 70.25605355,
+        "ic95": [
+         67.17867960000001,
+         71.5465960675
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 9.89172536,
+        "mediana_nulos": 53.1769786,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 43.285253239999996,
+        "ic95": [
+         42.159976289999996,
+         45.519298889999995
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 9.89172536,
+        "mediana_nulos": 87.58880765,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 77.69708229000001,
+        "ic95": [
+         75.56363749,
+         79.10879744
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 9.89172536,
+        "mediana_nulos": 47.592710249999996,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 37.700984889999994,
+        "ic95": [
+         36.101948889999996,
+         40.06978944
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 9.89172536,
+        "mediana_nulos": 84.58782475,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 74.69609939,
+        "ic95": [
+         72.70226909,
+         76.93807834
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "6.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 15.0309748,
+        "mediana_nulos": 55.55676905,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 40.525794250000004,
+        "ic95": [
+         38.74815435000001,
+         42.986237200000005
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 15.0309748,
+        "mediana_nulos": 88.19164135,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 73.16066655,
+        "ic95": [
+         71.2935971,
+         74.46900860000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 15.0309748,
+        "mediana_nulos": 48.314493549999995,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 33.28351875,
+        "ic95": [
+         31.8151403,
+         35.162085000000005
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 15.0309748,
+        "mediana_nulos": 85.2627686,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 70.2317938,
+        "ic95": [
+         67.17867960000001,
+         71.50619947625
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 9.89172536,
+        "mediana_nulos": 53.28677115,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 43.39504579,
+        "ic95": [
+         42.159976289999996,
+         45.519298889999995
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 9.89172536,
+        "mediana_nulos": 87.58880765,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 77.69708229000001,
+        "ic95": [
+         75.56363749,
+         79.26199364
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 9.89172536,
+        "mediana_nulos": 47.592710249999996,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 37.700984889999994,
+        "ic95": [
+         36.101948889999996,
+         40.06978944
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 9.89172536,
+        "mediana_nulos": 84.58782475,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 74.69609939,
+        "ic95": [
+         72.70226909,
+         76.93807834
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    }
+   },
+   "mudanca": {
+    "hemibrain": {
+     "pesos_embaralhados": {
+      "mudanca": 1.28248940000001,
+      "ic95": [
+       1.028460850000009,
+       1.4834259499999973
+      ],
+      "classe": "aumenta",
+      "mudanca_mediana_controles": -0.17636969999999508,
+      "mudanca_D": -1.4588591000000015,
+      "fracao_mantida": 1.0326804637097227,
+      "ic95_fracao": [
+       1.026354231011594,
+       1.0388075155961227
+      ]
+     },
+     "religado_graus": {
+      "mudanca": 1.8836823999999979,
+      "ic95": [
+       1.3381865000000062,
+       2.161096106249993
+      ],
+      "classe": "aumenta",
+      "mudanca_mediana_controles": 0.4248232999999999,
+      "mudanca_D": -1.4588591000000015,
+      "fracao_mantida": 1.0264276389140687,
+      "ic95_fracao": [
+       1.0185164403792735,
+       1.0302729429106268
+      ]
+     },
+     "embaralhado_blocos": {
+      "mudanca": 1.458859100000005,
+      "ic95": [
+       1.3548101000000017,
+       1.4749668437499994
+      ],
+      "classe": "aumenta",
+      "mudanca_mediana_controles": 0.0,
+      "mudanca_D": -1.4588591000000015,
+      "fracao_mantida": 1.0458405248019678,
+      "ic95_fracao": [
+       1.0406371536649188,
+       1.0480898167197215
+      ]
+     },
+     "religado_blocos": {
+      "mudanca": 1.4345993499999992,
+      "ic95": [
+       1.0051387000000176,
+       1.7315834999999993
+      ],
+      "classe": "aumenta",
+      "mudanca_mediana_controles": -0.024259749999998803,
+      "mudanca_D": -1.4588591000000015,
+      "fracao_mantida": 1.020852585072239,
+      "ic95_fracao": [
+       1.0143908762176854,
+       1.0251413014793844
+      ]
+     }
+    },
+    "malecns": {
+     "pesos_embaralhados": {
+      "mudanca": 0.08751654999999658,
+      "ic95": [
+       -0.09741964999999908,
+       0.35475495000000024
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.08751654999999658,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 1.0020208160459814,
+      "ic95_fracao": [
+       0.9977885335767617,
+       1.00819402964357
+      ]
+     },
+     "religado_graus": {
+      "mudanca": 0.1313966000000022,
+      "ic95": [
+       0.0,
+       0.5733456074999976
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.1313966000000022,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 1.0016940042343614,
+      "ic95_fracao": [
+       1.0,
+       1.0074540279113662
+      ]
+     },
+     "embaralhado_blocos": {
+      "mudanca": 0.0,
+      "ic95": [
+       0.0,
+       0.0
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.0,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 1.0,
+      "ic95_fracao": [
+       1.0,
+       1.0
+      ]
+     },
+     "religado_blocos": {
+      "mudanca": -0.19833755000000508,
+      "ic95": [
+       -0.9465030949999989,
+       0.0244246999999973
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": -0.19833755000000508,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9973517719325549,
+      "ic95_fracao": [
+       0.9874850917744048,
+       1.0003301639826812
+      ]
+     }
+    }
+   },
+   "mudaram": {}
+  },
+  "principal|relativo|erro_cruzeiro": {
+   "tetos": {
+    "1.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 16.7449077,
+        "mediana_nulos": 84.11897175,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 67.37406405,
+        "ic95": [
+         62.9658371,
+         71.3410266
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 16.7449077,
+        "mediana_nulos": 75.33292370000001,
+        "n": 200,
+        "nulos_ate_D": 2,
+        "fracao": 0.01,
+        "ic95_fracao": [
+         0.0012133490137360304,
+         0.035654668397239776
+        ],
+        "p": 0.014925373134328358,
+        "ganho": 58.58801600000001,
+        "ic95": [
+         55.314476299999995,
+         64.2606783
+        ],
+        "p_holm": 0.029850746268656716,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 16.7449077,
+        "mediana_nulos": 74.32185485,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 57.576947149999995,
+        "ic95": [
+         53.28098,
+         60.81930785
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 16.7449077,
+        "mediana_nulos": 71.67600395,
+        "n": 200,
+        "nulos_ate_D": 2,
+        "fracao": 0.01,
+        "ic95_fracao": [
+         0.0012133490137360304,
+         0.035654668397239776
+        ],
+        "p": 0.014925373134328358,
+        "ganho": 54.931096249999996,
+        "ic95": [
+         50.34520549999999,
+         58.4361339
+        ],
+        "p_holm": 0.029850746268656716,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 9.73132801,
+        "mediana_nulos": 84.0117122,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 74.28038419,
+        "ic95": [
+         67.32699659000001,
+         77.31716879000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 9.73132801,
+        "mediana_nulos": 77.61384645,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 67.88251844,
+        "ic95": [
+         64.91496344000001,
+         71.10303409000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 9.73132801,
+        "mediana_nulos": 75.70624169999999,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 65.97491369,
+        "ic95": [
+         59.93360049,
+         70.22764824000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 9.73132801,
+        "mediana_nulos": 75.858231,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 66.12690299,
+        "ic95": [
+         63.42685874,
+         69.3991793525
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "1.5": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 15.6263515,
+        "mediana_nulos": 83.78770945,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 68.16135795,
+        "ic95": [
+         63.8969919,
+         72.03340080000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 15.6263515,
+        "mediana_nulos": 75.2103261,
+        "n": 200,
+        "nulos_ate_D": 2,
+        "fracao": 0.01,
+        "ic95_fracao": [
+         0.0012133490137360304,
+         0.035654668397239776
+        ],
+        "p": 0.014925373134328358,
+        "ganho": 59.583974600000005,
+        "ic95": [
+         56.433032499999996,
+         65.0755202
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 15.6263515,
+        "mediana_nulos": 74.5157363,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 58.8893848,
+        "ic95": [
+         54.3995362,
+         62.00301705124997
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 15.6263515,
+        "mediana_nulos": 71.67600395,
+        "n": 200,
+        "nulos_ate_D": 1,
+        "fracao": 0.005,
+        "ic95_fracao": [
+         0.00012658102786701825,
+         0.02754189845720562
+        ],
+        "p": 0.009950248756218905,
+        "ganho": 56.049652449999996,
+        "ic95": [
+         51.374892149999994,
+         59.59942855
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 9.73132801,
+        "mediana_nulos": 83.56087045000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 73.82954244000001,
+        "ic95": [
+         67.32699659000001,
+         77.49442614
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 9.73132801,
+        "mediana_nulos": 77.61384645,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 67.88251844,
+        "ic95": [
+         64.73712729,
+         71.10303409000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 9.73132801,
+        "mediana_nulos": 75.70624169999999,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 65.97491369,
+        "ic95": [
+         59.93360049,
+         70.22764824000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 9.73132801,
+        "mediana_nulos": 75.88848415000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 66.15715614000001,
+        "ic95": [
+         63.33203684,
+         69.91008979
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "3.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 15.7817581,
+        "mediana_nulos": 83.78770945,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 68.00595134999999,
+        "ic95": [
+         63.56805689750001,
+         72.06887755
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 15.7817581,
+        "mediana_nulos": 74.98030835,
+        "n": 200,
+        "nulos_ate_D": 2,
+        "fracao": 0.01,
+        "ic95_fracao": [
+         0.0012133490137360304,
+         0.035654668397239776
+        ],
+        "p": 0.014925373134328358,
+        "ganho": 59.198550250000004,
+        "ic95": [
+         56.2776259,
+         64.1262769
+        ],
+        "p_holm": 0.029850746268656716,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 15.7817581,
+        "mediana_nulos": 74.5157363,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 58.7339782,
+        "ic95": [
+         54.2441296,
+         61.96413913374999
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 15.7817581,
+        "mediana_nulos": 71.67600395,
+        "n": 200,
+        "nulos_ate_D": 2,
+        "fracao": 0.01,
+        "ic95_fracao": [
+         0.0012133490137360304,
+         0.035654668397239776
+        ],
+        "p": 0.014925373134328358,
+        "ganho": 55.89424585,
+        "ic95": [
+         51.5681887,
+         59.44402195
+        ],
+        "p_holm": 0.029850746268656716,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 9.73132801,
+        "mediana_nulos": 83.56087045000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 73.82954244000001,
+        "ic95": [
+         67.32699659000001,
+         77.30103584
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 9.73132801,
+        "mediana_nulos": 77.4714601,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 67.74013209,
+        "ic95": [
+         64.73712729,
+         70.89481519
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 9.73132801,
+        "mediana_nulos": 75.70624169999999,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 65.97491369,
+        "ic95": [
+         59.93360049,
+         70.22764824000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 9.73132801,
+        "mediana_nulos": 75.91008885,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 66.17876084,
+        "ic95": [
+         63.35284374,
+         70.12043449000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    },
+    "6.0": {
+     "por_conjunto": {
+      "hemibrain": {
+       "pesos_embaralhados": {
+        "D": 15.7817581,
+        "mediana_nulos": 83.78770945,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 68.00595134999999,
+        "ic95": [
+         63.56805689750001,
+         72.06887755
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 15.7817581,
+        "mediana_nulos": 75.14814275,
+        "n": 200,
+        "nulos_ate_D": 2,
+        "fracao": 0.01,
+        "ic95_fracao": [
+         0.0012133490137360304,
+         0.035654668397239776
+        ],
+        "p": 0.014925373134328358,
+        "ganho": 59.36638465000001,
+        "ic95": [
+         56.0961136,
+         63.75779430000001
+        ],
+        "p_holm": 0.029850746268656716,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 15.7817581,
+        "mediana_nulos": 74.5157363,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 58.7339782,
+        "ic95": [
+         54.2441296,
+         61.96413913374999
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 15.7817581,
+        "mediana_nulos": 71.67600395,
+        "n": 200,
+        "nulos_ate_D": 2,
+        "fracao": 0.01,
+        "ic95_fracao": [
+         0.0012133490137360304,
+         0.035654668397239776
+        ],
+        "p": 0.014925373134328358,
+        "ganho": 55.89424585,
+        "ic95": [
+         51.52733065,
+         59.44402195
+        ],
+        "p_holm": 0.029850746268656716,
+        "classe": "superior"
+       }
+      },
+      "malecns": {
+       "pesos_embaralhados": {
+        "D": 9.73132801,
+        "mediana_nulos": 83.56087045000001,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 73.82954244000001,
+        "ic95": [
+         67.32699659000001,
+         77.30103584
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_graus": {
+        "D": 9.73132801,
+        "mediana_nulos": 77.4714601,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 67.74013209,
+        "ic95": [
+         64.87010534000001,
+         70.89481519
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "embaralhado_blocos": {
+        "D": 9.73132801,
+        "mediana_nulos": 75.70624169999999,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 65.97491369,
+        "ic95": [
+         59.93360049,
+         70.22764824000001
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       },
+       "religado_blocos": {
+        "D": 9.73132801,
+        "mediana_nulos": 75.87975235,
+        "n": 200,
+        "nulos_ate_D": 0,
+        "fracao": 0.0,
+        "ic95_fracao": [
+         0.0,
+         0.01827534035513624
+        ],
+        "p": 0.004975124378109453,
+        "ganho": 66.14842434,
+        "ic95": [
+         63.75022953999999,
+         70.32987369
+        ],
+        "p_holm": 0.01990049751243781,
+        "classe": "superior"
+       }
+      }
+     },
+     "decisao": {
+      "pesos_embaralhados": "superior",
+      "religado_graus": "superior",
+      "embaralhado_blocos": "superior",
+      "religado_blocos": "superior"
+     }
+    }
+   },
+   "mudanca": {
+    "hemibrain": {
+     "pesos_embaralhados": {
+      "mudanca": 0.6318872999999883,
+      "ic95": [
+       -0.4008223000000015,
+       1.1925629499999957
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.3312623000000059,
+      "mudanca_D": -0.9631495999999995,
+      "fracao_mantida": 1.00937879151139,
+      "ic95_fracao": [
+       0.9940771158979231,
+       1.0171969353239183
+      ]
+     },
+     "religado_graus": {
+      "mudanca": 0.7783686499999973,
+      "ic95": [
+       -0.7264258499999912,
+       1.4931210000000092
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.18478095000000394,
+      "mudanca_D": -0.9631495999999995,
+      "fracao_mantida": 1.0132854584118363,
+      "ic95_fracao": [
+       0.9881185913835822,
+       1.0259021826598937
+      ]
+     },
+     "embaralhado_blocos": {
+      "mudanca": 1.1570310500000076,
+      "ic95": [
+       0.2899370000000019,
+       1.422456899999979
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": 0.19388145000000634,
+      "mudanca_D": -0.9631495999999995,
+      "fracao_mantida": 1.0200953872560437,
+      "ic95_fracao": [
+       1.0050918385025838,
+       1.0246737730668094
+      ]
+     },
+     "religado_blocos": {
+      "mudanca": 0.9631496000000013,
+      "ic95": [
+       0.08949658375000917,
+       1.8538472287499885
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": 0.0,
+      "mudanca_D": -0.9631495999999995,
+      "fracao_mantida": 1.0175337771453996,
+      "ic95_fracao": [
+       1.001726402544782,
+       1.0355308358698698
+      ]
+     }
+    },
+    "malecns": {
+     "pesos_embaralhados": {
+      "mudanca": -0.45084174999999505,
+      "ic95": [
+       -0.915450506249997,
+       0.1956835999999953
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": -0.45084174999999505,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9939305409508007,
+      "ic95_fracao": [
+       0.9877745608777989,
+       1.0025806475933015
+      ]
+     },
+     "religado_graus": {
+      "mudanca": -0.14238634999999533,
+      "ic95": [
+       -1.8253947637500059,
+       0.6403831499999914
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": -0.14238634999999533,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 0.9979024592299732,
+      "ic95_fracao": [
+       0.9730358035341131,
+       1.0095253374235666
+      ]
+     },
+     "embaralhado_blocos": {
+      "mudanca": 0.0,
+      "ic95": [
+       0.0,
+       0.06366285000001426
+      ],
+      "classe": "equivalente",
+      "mudanca_mediana_controles": 0.0,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 1.0,
+      "ic95_fracao": [
+       1.0,
+       1.001033629779463
+      ]
+     },
+     "religado_blocos": {
+      "mudanca": 0.02152135000000044,
+      "ic95": [
+       -0.6314224162499886,
+       1.6862196499999982
+      ],
+      "classe": "inconclusiva",
+      "mudanca_mediana_controles": 0.02152135000000044,
+      "mudanca_D": 0.0,
+      "fracao_mantida": 1.0003254552841112,
+      "ic95_fracao": [
+       0.990471087155883,
+       1.0249136658100169
+      ]
+     }
+    }
+   },
+   "mudaram": {}
+  },
+  "flywire|missao|erro_geral": {
+   "classes_teto_1": {
+    "flywire|pesos_embaralhados": "superior",
+    "flywire|religado_graus": "superior",
+    "flywire|embaralhado_blocos": "superior",
+    "flywire|religado_blocos": "superior",
+    "conjunta|pesos_embaralhados": "superior",
+    "conjunta|religado_graus": "superior",
+    "conjunta|embaralhado_blocos": "superior",
+    "conjunta|religado_blocos": "superior"
+   },
+   "classes_teto_6": {
+    "flywire|pesos_embaralhados": "superior",
+    "flywire|religado_graus": "superior",
+    "flywire|embaralhado_blocos": "superior",
+    "flywire|religado_blocos": "superior",
+    "conjunta|pesos_embaralhados": "superior",
+    "conjunta|religado_graus": "superior",
+    "conjunta|embaralhado_blocos": "superior",
+    "conjunta|religado_blocos": "superior"
+   },
+   "mudaram": {},
+   "cenarios": {
+    "melhor": {
+     "tetos": {
+      "1.0": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 42.01156,
+          "mediana_nulos": 149.62930849999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 107.61774849999998,
+          "ic95": [
+           103.04380999999998,
+           111.26584299999999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 42.01156,
+          "mediana_nulos": 135.4201825,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 93.4086225,
+          "ic95": [
+           86.89314149999998,
+           99.18456799999998
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "embaralhado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 145.46171650000002,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 103.45015650000002,
+          "ic95": [
+           99.35312150000001,
+           107.831165
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 139.9747135,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 97.9631535,
+          "ic95": [
+           92.98301699999999,
+           100.41382628749999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "superior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "superior"
+       }
+      },
+      "1.5": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 42.01156,
+          "mediana_nulos": 149.62930849999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 107.61774849999998,
+          "ic95": [
+           103.04380999999998,
+           111.26584299999999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 42.01156,
+          "mediana_nulos": 135.4201825,
+          "n": 200,
+          "nulos_ate_D": 1,
+          "fracao": 0.005,
+          "p": 0.009950248756218905,
+          "ganho": 93.4086225,
+          "ic95": [
+           86.89314149999998,
+           99.18456799999998
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "embaralhado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 145.46171650000002,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 103.45015650000002,
+          "ic95": [
+           99.35312150000001,
+           107.831165
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 139.9747135,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 97.9631535,
+          "ic95": [
+           92.98301699999999,
+           100.41382628749999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "superior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "superior"
+       }
+      },
+      "3.0": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 42.01156,
+          "mediana_nulos": 149.62930849999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 107.61774849999998,
+          "ic95": [
+           103.04380999999998,
+           111.26584299999999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 42.01156,
+          "mediana_nulos": 134.8028415,
+          "n": 200,
+          "nulos_ate_D": 1,
+          "fracao": 0.005,
+          "p": 0.009950248756218905,
+          "ganho": 92.7912815,
+          "ic95": [
+           86.36051549999999,
+           99.18456799999998
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "embaralhado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 145.46171650000002,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 103.45015650000002,
+          "ic95": [
+           99.35312150000001,
+           107.831165
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 139.9747135,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 97.9631535,
+          "ic95": [
+           93.15630099999998,
+           100.41382628749999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "superior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "superior"
+       }
+      },
+      "6.0": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 42.01156,
+          "mediana_nulos": 149.62930849999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 107.61774849999998,
+          "ic95": [
+           103.04380999999998,
+           111.26584299999999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 42.01156,
+          "mediana_nulos": 134.8028415,
+          "n": 200,
+          "nulos_ate_D": 1,
+          "fracao": 0.005,
+          "p": 0.009950248756218905,
+          "ganho": 92.7912815,
+          "ic95": [
+           86.36051549999999,
+           99.18456799999998
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "embaralhado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 145.46171650000002,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 103.45015650000002,
+          "ic95": [
+           99.35312150000001,
+           107.831165
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 139.9747135,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 97.9631535,
+          "ic95": [
+           93.15630099999998,
+           100.41382628749999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "superior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "superior"
+       }
+      }
+     },
+     "mudanca": {
+      "flywire": {
+       "pesos_embaralhados": {
+        "mudanca": 0.0,
+        "ic95": [
+         0.0,
+         0.0
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": 0.0,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 1.0,
+        "ic95_fracao": [
+         1.0,
+         1.0
+        ]
+       },
+       "religado_graus": {
+        "mudanca": -0.6173410000000104,
+        "ic95": [
+         -2.2254092250000026,
+         0.8472240000000113
+        ],
+        "classe": "inconclusiva",
+        "mudanca_mediana_controles": -0.6173410000000104,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 0.9933909634520088,
+        "ic95_fracao": [
+         0.976361221938429,
+         1.0094962679138275
+        ]
+       },
+       "embaralhado_blocos": {
+        "mudanca": 0.0,
+        "ic95": [
+         0.0,
+         0.0
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": 0.0,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 1.0,
+        "ic95_fracao": [
+         1.0,
+         1.0
+        ]
+       },
+       "religado_blocos": {
+        "mudanca": 0.0,
+        "ic95": [
+         -0.5994680000000017,
+         0.06275600000000736
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": 0.0,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 1.0,
+        "ic95_fracao": [
+         0.9938576050448896,
+         1.00067099988863
+        ]
+       }
+      }
+     },
+     "mudaram": {}
+    },
+    "pior": {
+     "tetos": {
+      "1.0": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 42.01156,
+          "mediana_nulos": 149.62930849999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 107.61774849999998,
+          "ic95": [
+           103.04380999999998,
+           111.26584299999999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 42.01156,
+          "mediana_nulos": 135.4201825,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 93.4086225,
+          "ic95": [
+           86.89314149999998,
+           99.18456799999998
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "embaralhado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 145.46171650000002,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 103.45015650000002,
+          "ic95": [
+           99.35312150000001,
+           107.831165
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 139.9747135,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 97.9631535,
+          "ic95": [
+           92.98301699999999,
+           100.41382628749999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "superior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "superior"
+       }
+      },
+      "1.5": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 42.01156,
+          "mediana_nulos": 149.62930849999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 107.61774849999998,
+          "ic95": [
+           103.04380999999998,
+           111.26584299999999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 42.01156,
+          "mediana_nulos": 136.00878649999999,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 93.99722649999998,
+          "ic95": [
+           87.21702099999999,
+           99.24583149999998
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "embaralhado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 145.46171650000002,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 103.45015650000002,
+          "ic95": [
+           99.35312150000001,
+           107.831165
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 139.9747135,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 97.9631535,
+          "ic95": [
+           92.98301699999999,
+           100.41382628749999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "superior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "superior"
+       }
+      },
+      "3.0": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 42.01156,
+          "mediana_nulos": 149.62930849999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 107.61774849999998,
+          "ic95": [
+           103.04380999999998,
+           111.26584299999999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 42.01156,
+          "mediana_nulos": 135.4201825,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 93.4086225,
+          "ic95": [
+           86.80143949999999,
+           99.24583149999998
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "embaralhado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 145.46171650000002,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 103.45015650000002,
+          "ic95": [
+           99.35312150000001,
+           107.831165
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 139.9747135,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 97.9631535,
+          "ic95": [
+           93.15630099999998,
+           100.41382628749999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "superior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "superior"
+       }
+      },
+      "6.0": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 42.01156,
+          "mediana_nulos": 149.62930849999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 107.61774849999998,
+          "ic95": [
+           103.04380999999998,
+           111.26584299999999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 42.01156,
+          "mediana_nulos": 135.4201825,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 93.4086225,
+          "ic95": [
+           86.80143949999999,
+           99.24583149999998
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "embaralhado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 145.46171650000002,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 103.45015650000002,
+          "ic95": [
+           99.35312150000001,
+           107.831165
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 42.01156,
+          "mediana_nulos": 139.9747135,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 97.9631535,
+          "ic95": [
+           93.15630099999998,
+           100.41382628749999
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "superior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "superior"
+       }
+      }
+     },
+     "mudanca": {
+      "flywire": {
+       "pesos_embaralhados": {
+        "mudanca": 0.0,
+        "ic95": [
+         0.0,
+         0.0
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": 0.0,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 1.0,
+        "ic95_fracao": [
+         1.0,
+         1.0
+        ]
+       },
+       "religado_graus": {
+        "mudanca": 0.0,
+        "ic95": [
+         -1.6483495000000232,
+         2.2100770000000125
+        ],
+        "classe": "inconclusiva",
+        "mudanca_mediana_controles": 0.0,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 1.0,
+        "ic95_fracao": [
+         0.9825423972785647,
+         1.0245373733801428
+        ]
+       },
+       "embaralhado_blocos": {
+        "mudanca": 0.0,
+        "ic95": [
+         0.0,
+         0.0
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": 0.0,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 1.0,
+        "ic95_fracao": [
+         1.0,
+         1.0
+        ]
+       },
+       "religado_blocos": {
+        "mudanca": 0.0,
+        "ic95": [
+         -0.5994680000000017,
+         0.06275600000000736
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": 0.0,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 1.0,
+        "ic95_fracao": [
+         0.9938576050448896,
+         1.00067099988863
+        ]
+       }
+      }
+     },
+     "mudaram": {}
+    }
+   }
+  },
+  "flywire|missao|erro_cruzeiro": {
+   "classes_teto_1": {
+    "flywire|pesos_embaralhados": "superior",
+    "flywire|religado_graus": "nao_inferior",
+    "flywire|embaralhado_blocos": "superior",
+    "flywire|religado_blocos": "nao_inferior",
+    "conjunta|pesos_embaralhados": "superior",
+    "conjunta|religado_graus": "nao_inferior",
+    "conjunta|embaralhado_blocos": "superior",
+    "conjunta|religado_blocos": "nao_inferior"
+   },
+   "classes_teto_6": {
+    "flywire|pesos_embaralhados": "superior",
+    "flywire|religado_graus": "nao_inferior",
+    "flywire|embaralhado_blocos": "superior",
+    "flywire|religado_blocos": "nao_inferior",
+    "conjunta|pesos_embaralhados": "superior",
+    "conjunta|religado_graus": "nao_inferior",
+    "conjunta|embaralhado_blocos": "superior",
+    "conjunta|religado_blocos": "nao_inferior"
+   },
+   "mudaram": {},
+   "cenarios": {
+    "melhor": {
+     "tetos": {
+      "1.0": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 15.335324,
+          "mediana_nulos": 31.136940350000003,
+          "n": 200,
+          "nulos_ate_D": 1,
+          "fracao": 0.005,
+          "p": 0.009950248756218905,
+          "ganho": 15.801616350000003,
+          "ic95": [
+           14.0937576,
+           18.2996823
+          ],
+          "p_holm": 0.029850746268656716,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 15.335324,
+          "mediana_nulos": 21.422027200000002,
+          "n": 200,
+          "nulos_ate_D": 34,
+          "fracao": 0.17,
+          "p": 0.17412935323383086,
+          "ganho": 6.086703200000002,
+          "ic95": [
+           5.028435300000002,
+           6.729818277499999
+          ],
+          "p_holm": 0.17412935323383086,
+          "classe": "nao_inferior"
+         },
+         "embaralhado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 30.263504349999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 14.928180349999998,
+          "ic95": [
+           13.570575887499999,
+           17.096674199999995
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 28.5073789,
+          "n": 200,
+          "nulos_ate_D": 13,
+          "fracao": 0.065,
+          "p": 0.06965174129353234,
+          "ganho": 13.1720549,
+          "ic95": [
+           10.747308349999997,
+           14.108401100000002
+          ],
+          "p_holm": 0.13930348258706468,
+          "classe": "nao_inferior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "nao_inferior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "nao_inferior"
+       }
+      },
+      "1.5": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 15.335324,
+          "mediana_nulos": 31.136940350000003,
+          "n": 200,
+          "nulos_ate_D": 1,
+          "fracao": 0.005,
+          "p": 0.009950248756218905,
+          "ganho": 15.801616350000003,
+          "ic95": [
+           14.0937576,
+           18.2996823
+          ],
+          "p_holm": 0.029850746268656716,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 15.335324,
+          "mediana_nulos": 21.422027200000002,
+          "n": 200,
+          "nulos_ate_D": 34,
+          "fracao": 0.17,
+          "p": 0.17412935323383086,
+          "ganho": 6.086703200000002,
+          "ic95": [
+           5.028435300000002,
+           6.680998827499999
+          ],
+          "p_holm": 0.17412935323383086,
+          "classe": "nao_inferior"
+         },
+         "embaralhado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 30.263504349999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 14.928180349999998,
+          "ic95": [
+           13.570575887499999,
+           17.096674199999995
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 28.45635765,
+          "n": 200,
+          "nulos_ate_D": 13,
+          "fracao": 0.065,
+          "p": 0.06965174129353234,
+          "ganho": 13.121033650000001,
+          "ic95": [
+           10.747308349999997,
+           14.108401100000002
+          ],
+          "p_holm": 0.13930348258706468,
+          "classe": "nao_inferior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "nao_inferior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "nao_inferior"
+       }
+      },
+      "3.0": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 15.335324,
+          "mediana_nulos": 31.136940350000003,
+          "n": 200,
+          "nulos_ate_D": 1,
+          "fracao": 0.005,
+          "p": 0.009950248756218905,
+          "ganho": 15.801616350000003,
+          "ic95": [
+           14.0937576,
+           18.2996823
+          ],
+          "p_holm": 0.029850746268656716,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 15.335324,
+          "mediana_nulos": 21.422027200000002,
+          "n": 200,
+          "nulos_ate_D": 34,
+          "fracao": 0.17,
+          "p": 0.17412935323383086,
+          "ganho": 6.086703200000002,
+          "ic95": [
+           5.028435300000002,
+           6.680998827499999
+          ],
+          "p_holm": 0.17412935323383086,
+          "classe": "nao_inferior"
+         },
+         "embaralhado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 30.263504349999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 14.928180349999998,
+          "ic95": [
+           13.570575887499999,
+           17.096674199999995
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 28.389809200000002,
+          "n": 200,
+          "nulos_ate_D": 13,
+          "fracao": 0.065,
+          "p": 0.06965174129353234,
+          "ganho": 13.054485200000002,
+          "ic95": [
+           10.776666749999997,
+           14.108401100000002
+          ],
+          "p_holm": 0.13930348258706468,
+          "classe": "nao_inferior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "nao_inferior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "nao_inferior"
+       }
+      },
+      "6.0": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 15.335324,
+          "mediana_nulos": 31.136940350000003,
+          "n": 200,
+          "nulos_ate_D": 1,
+          "fracao": 0.005,
+          "p": 0.009950248756218905,
+          "ganho": 15.801616350000003,
+          "ic95": [
+           14.0937576,
+           18.2996823
+          ],
+          "p_holm": 0.029850746268656716,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 15.335324,
+          "mediana_nulos": 21.422027200000002,
+          "n": 200,
+          "nulos_ate_D": 34,
+          "fracao": 0.17,
+          "p": 0.17412935323383086,
+          "ganho": 6.086703200000002,
+          "ic95": [
+           5.028435300000002,
+           6.680998827499999
+          ],
+          "p_holm": 0.17412935323383086,
+          "classe": "nao_inferior"
+         },
+         "embaralhado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 30.263504349999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 14.928180349999998,
+          "ic95": [
+           13.570575887499999,
+           17.096674199999995
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 28.389809200000002,
+          "n": 200,
+          "nulos_ate_D": 13,
+          "fracao": 0.065,
+          "p": 0.06965174129353234,
+          "ganho": 13.054485200000002,
+          "ic95": [
+           10.776666749999997,
+           14.108401100000002
+          ],
+          "p_holm": 0.13930348258706468,
+          "classe": "nao_inferior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "nao_inferior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "nao_inferior"
+       }
+      }
+     },
+     "mudanca": {
+      "flywire": {
+       "pesos_embaralhados": {
+        "mudanca": 0.0,
+        "ic95": [
+         -0.21633734999999632,
+         0.0
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": 0.0,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 1.0,
+        "ic95_fracao": [
+         0.987599779108974,
+         1.0
+        ]
+       },
+       "religado_graus": {
+        "mudanca": 0.0,
+        "ic95": [
+         -0.1801245999999992,
+         0.0
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": 0.0,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 1.0,
+        "ic95_fracao": [
+         0.9715512734531152,
+         1.0
+        ]
+       },
+       "embaralhado_blocos": {
+        "mudanca": 0.0,
+        "ic95": [
+         0.0,
+         0.0
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": 0.0,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 1.0,
+        "ic95_fracao": [
+         1.0,
+         1.0
+        ]
+       },
+       "religado_blocos": {
+        "mudanca": -0.11756969999999711,
+        "ic95": [
+         -0.16631089999999915,
+         0.0
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": -0.11756969999999711,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 0.9910743083829694,
+        "ic95_fracao": [
+         0.9858185871228011,
+         1.0
+        ]
+       }
+      }
+     },
+     "mudaram": {}
+    },
+    "pior": {
+     "tetos": {
+      "1.0": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 15.335324,
+          "mediana_nulos": 31.136940350000003,
+          "n": 200,
+          "nulos_ate_D": 1,
+          "fracao": 0.005,
+          "p": 0.009950248756218905,
+          "ganho": 15.801616350000003,
+          "ic95": [
+           14.0937576,
+           18.2996823
+          ],
+          "p_holm": 0.029850746268656716,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 15.335324,
+          "mediana_nulos": 21.422027200000002,
+          "n": 200,
+          "nulos_ate_D": 34,
+          "fracao": 0.17,
+          "p": 0.17412935323383086,
+          "ganho": 6.086703200000002,
+          "ic95": [
+           5.028435300000002,
+           6.729818277499999
+          ],
+          "p_holm": 0.17412935323383086,
+          "classe": "nao_inferior"
+         },
+         "embaralhado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 30.263504349999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 14.928180349999998,
+          "ic95": [
+           13.570575887499999,
+           17.096674199999995
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 28.5073789,
+          "n": 200,
+          "nulos_ate_D": 13,
+          "fracao": 0.065,
+          "p": 0.06965174129353234,
+          "ganho": 13.1720549,
+          "ic95": [
+           10.747308349999997,
+           14.108401100000002
+          ],
+          "p_holm": 0.13930348258706468,
+          "classe": "nao_inferior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "nao_inferior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "nao_inferior"
+       }
+      },
+      "1.5": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 15.335324,
+          "mediana_nulos": 31.136940350000003,
+          "n": 200,
+          "nulos_ate_D": 1,
+          "fracao": 0.005,
+          "p": 0.009950248756218905,
+          "ganho": 15.801616350000003,
+          "ic95": [
+           14.0937576,
+           18.2996823
+          ],
+          "p_holm": 0.029850746268656716,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 15.335324,
+          "mediana_nulos": 21.4572623,
+          "n": 200,
+          "nulos_ate_D": 33,
+          "fracao": 0.165,
+          "p": 0.1691542288557214,
+          "ganho": 6.1219383,
+          "ic95": [
+           5.113083199999998,
+           6.699813249999998
+          ],
+          "p_holm": 0.1691542288557214,
+          "classe": "nao_inferior"
+         },
+         "embaralhado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 30.263504349999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 14.928180349999998,
+          "ic95": [
+           13.570575887499999,
+           17.096674199999995
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 28.45635765,
+          "n": 200,
+          "nulos_ate_D": 13,
+          "fracao": 0.065,
+          "p": 0.06965174129353234,
+          "ganho": 13.121033650000001,
+          "ic95": [
+           10.747308349999997,
+           14.108401100000002
+          ],
+          "p_holm": 0.13930348258706468,
+          "classe": "nao_inferior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "nao_inferior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "nao_inferior"
+       }
+      },
+      "3.0": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 15.335324,
+          "mediana_nulos": 31.136940350000003,
+          "n": 200,
+          "nulos_ate_D": 1,
+          "fracao": 0.005,
+          "p": 0.009950248756218905,
+          "ganho": 15.801616350000003,
+          "ic95": [
+           14.0937576,
+           18.2996823
+          ],
+          "p_holm": 0.029850746268656716,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 15.335324,
+          "mediana_nulos": 21.4572623,
+          "n": 200,
+          "nulos_ate_D": 33,
+          "fracao": 0.165,
+          "p": 0.1691542288557214,
+          "ganho": 6.1219383,
+          "ic95": [
+           5.113083199999998,
+           6.699813249999998
+          ],
+          "p_holm": 0.1691542288557214,
+          "classe": "nao_inferior"
+         },
+         "embaralhado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 30.263504349999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 14.928180349999998,
+          "ic95": [
+           13.570575887499999,
+           17.096674199999995
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 28.389809200000002,
+          "n": 200,
+          "nulos_ate_D": 13,
+          "fracao": 0.065,
+          "p": 0.06965174129353234,
+          "ganho": 13.054485200000002,
+          "ic95": [
+           10.776666749999997,
+           14.108401100000002
+          ],
+          "p_holm": 0.13930348258706468,
+          "classe": "nao_inferior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "nao_inferior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "nao_inferior"
+       }
+      },
+      "6.0": {
+       "por_conjunto": {
+        "flywire": {
+         "pesos_embaralhados": {
+          "D": 15.335324,
+          "mediana_nulos": 31.136940350000003,
+          "n": 200,
+          "nulos_ate_D": 1,
+          "fracao": 0.005,
+          "p": 0.009950248756218905,
+          "ganho": 15.801616350000003,
+          "ic95": [
+           14.0937576,
+           18.2996823
+          ],
+          "p_holm": 0.029850746268656716,
+          "classe": "superior"
+         },
+         "religado_graus": {
+          "D": 15.335324,
+          "mediana_nulos": 21.4572623,
+          "n": 200,
+          "nulos_ate_D": 33,
+          "fracao": 0.165,
+          "p": 0.1691542288557214,
+          "ganho": 6.1219383,
+          "ic95": [
+           5.113083199999998,
+           6.699813249999998
+          ],
+          "p_holm": 0.1691542288557214,
+          "classe": "nao_inferior"
+         },
+         "embaralhado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 30.263504349999998,
+          "n": 200,
+          "nulos_ate_D": 0,
+          "fracao": 0.0,
+          "p": 0.004975124378109453,
+          "ganho": 14.928180349999998,
+          "ic95": [
+           13.570575887499999,
+           17.096674199999995
+          ],
+          "p_holm": 0.01990049751243781,
+          "classe": "superior"
+         },
+         "religado_blocos": {
+          "D": 15.335324,
+          "mediana_nulos": 28.389809200000002,
+          "n": 200,
+          "nulos_ate_D": 13,
+          "fracao": 0.065,
+          "p": 0.06965174129353234,
+          "ganho": 13.054485200000002,
+          "ic95": [
+           10.776666749999997,
+           14.108401100000002
+          ],
+          "p_holm": 0.13930348258706468,
+          "classe": "nao_inferior"
+         }
+        }
+       },
+       "decisao": {
+        "pesos_embaralhados": "superior",
+        "religado_graus": "nao_inferior",
+        "embaralhado_blocos": "superior",
+        "religado_blocos": "nao_inferior"
+       }
+      }
+     },
+     "mudanca": {
+      "flywire": {
+       "pesos_embaralhados": {
+        "mudanca": 0.0,
+        "ic95": [
+         -0.21633734999999632,
+         0.0
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": 0.0,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 1.0,
+        "ic95_fracao": [
+         0.987599779108974,
+         1.0
+        ]
+       },
+       "religado_graus": {
+        "mudanca": 0.03523509999999774,
+        "ic95": [
+         -0.1457734999999971,
+         0.30415307000000097
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": 0.03523509999999774,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 1.0057888644874287,
+        "ic95_fracao": [
+         0.9772425396437584,
+         1.0539706539925384
+        ]
+       },
+       "embaralhado_blocos": {
+        "mudanca": 0.0,
+        "ic95": [
+         0.0,
+         0.0
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": 0.0,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 1.0,
+        "ic95_fracao": [
+         1.0,
+         1.0
+        ]
+       },
+       "religado_blocos": {
+        "mudanca": -0.11756969999999711,
+        "ic95": [
+         -0.16631089999999915,
+         0.0
+        ],
+        "classe": "equivalente",
+        "mudanca_mediana_controles": -0.11756969999999711,
+        "mudanca_D": 0.0,
+        "fracao_mantida": 0.9910743083829694,
+        "ic95_fracao": [
+         0.9858185871228011,
+         1.0
+        ]
+       }
+      }
+     },
+     "mudaram": {}
+    }
+   }
+  },
+  "angular|missao|erro_geral": {
+   "tetos": {
+    "1.0": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 21.0983828,
+       "mediana": 24.0345073,
+       "n": 200,
+       "nulos_ate_D": 42,
+       "fracao": 0.21,
+       "ic95_fracao": [
+        0.15573975672412835,
+        0.27306870461379884
+       ],
+       "p": 0.21393034825870647,
+       "ganho": 2.936124500000002,
+       "ic95": [
+        2.472224350000001,
+        3.487519899999999
+       ],
+       "p_holm": 0.21393034825870647,
+       "classe": "nao_inferior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 21.0983828,
+       "mediana": 132.77149400000002,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 111.67311120000002,
+       "ic95": [
+        99.90106401250002,
+        121.4120212
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 108.73698670000002,
+       "ic95_delta": [
+        96.76322148499999,
+        118.55887680000001
+       ],
+       "fracao": 0.9737078651391597,
+       "ic95_fracao": [
+        0.9679649314689962,
+        0.9779720137539879
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9737078651391597,
+       "ic95": [
+        0.9679649314689962,
+        0.9779720137539879
+       ],
+       "interpretavel": true
+      },
+      "leitura": "inconclusiva"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 13.557871,
+       "mediana": 22.8585311,
+       "n": 200,
+       "nulos_ate_D": 2,
+       "fracao": 0.01,
+       "ic95_fracao": [
+        0.0012133490137360304,
+        0.035654668397239776
+       ],
+       "p": 0.014925373134328358,
+       "ganho": 9.3006601,
+       "ic95": [
+        8.093965249999998,
+        10.3583738
+       ],
+       "p_holm": 0.014925373134328358,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 13.557871,
+       "mediana": 139.13807050000003,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 125.58019950000002,
+       "ic95": [
+        116.28443199999998,
+        131.4560675
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 116.27953940000003,
+       "ic95_delta": [
+        106.93794064999999,
+        122.34996903624999
+       ],
+       "fracao": 0.9259384828417956,
+       "ic95_fracao": [
+        0.9159210922999573,
+        0.9354153010572663
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9259384828417956,
+       "ic95": [
+        0.9159210922999573,
+        0.9354153010572663
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    },
+    "1.5": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 21.0983828,
+       "mediana": 23.040726749999997,
+       "n": 200,
+       "nulos_ate_D": 59,
+       "fracao": 0.295,
+       "ic95_fracao": [
+        0.23276878422312466,
+        0.3634231333179104
+       ],
+       "p": 0.29850746268656714,
+       "ganho": 1.942343949999998,
+       "ic95": [
+        1.0049911999999992,
+        2.733527300000002
+       ],
+       "p_holm": 0.29850746268656714,
+       "classe": "nao_inferior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 21.0983828,
+       "mediana": 132.77149400000002,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 111.67311120000002,
+       "ic95": [
+        99.90106401250002,
+        121.4120212
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 109.73076725000001,
+       "ic95_delta": [
+        97.74276488375,
+        119.63779115
+       ],
+       "fracao": 0.982606878870587,
+       "ic95_fracao": [
+        0.9752454257873818,
+        0.9907569327879032
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.982606878870587,
+       "ic95": [
+        0.9752454257873818,
+        0.9907569327879032
+       ],
+       "interpretavel": true
+      },
+      "leitura": "inconclusiva"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 13.557871,
+       "mediana": 22.8047204,
+       "n": 200,
+       "nulos_ate_D": 3,
+       "fracao": 0.015,
+       "ic95_fracao": [
+        0.003104107621553509,
+        0.0432082819177126
+       ],
+       "p": 0.01990049751243781,
+       "ganho": 9.2468494,
+       "ic95": [
+        7.94255525,
+        10.2973281
+       ],
+       "p_holm": 0.01990049751243781,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 13.557871,
+       "mediana": 139.13807050000003,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 125.58019950000002,
+       "ic95": [
+        116.28443199999998,
+        131.4560675
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 116.33335010000002,
+       "ic95_delta": [
+        107.02456614625001,
+        122.464142
+       ],
+       "fracao": 0.9263669795332663,
+       "ic95_fracao": [
+        0.9163139785449526,
+        0.9372993988538495
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9263669795332663,
+       "ic95": [
+        0.9163139785449526,
+        0.9372993988538495
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    },
+    "3.0": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 21.0983828,
+       "mediana": 22.41690625,
+       "n": 200,
+       "nulos_ate_D": 78,
+       "fracao": 0.39,
+       "ic95_fracao": [
+        0.32199106211524076,
+        0.46132123254499857
+       ],
+       "p": 0.39303482587064675,
+       "ganho": 1.3185234500000007,
+       "ic95": [
+        0.47799115000000114,
+        1.9851664000000007
+       ],
+       "p_holm": 0.39303482587064675,
+       "classe": "nao_inferior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 21.0983828,
+       "mediana": 132.77149400000002,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 111.67311120000002,
+       "ic95": [
+        99.90106401250002,
+        121.4120212
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 110.35458775000002,
+       "ic95_delta": [
+        98.37558937,
+        120.30287575
+       ],
+       "fracao": 0.9881930087213331,
+       "ic95_fracao": [
+        0.9818957332972426,
+        0.9957523239350206
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9881930087213331,
+       "ic95": [
+        0.9818957332972426,
+        0.9957523239350206
+       ],
+       "interpretavel": true
+      },
+      "leitura": "inconclusiva"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 13.557871,
+       "mediana": 22.8047204,
+       "n": 200,
+       "nulos_ate_D": 3,
+       "fracao": 0.015,
+       "ic95_fracao": [
+        0.003104107621553509,
+        0.0432082819177126
+       ],
+       "p": 0.01990049751243781,
+       "ganho": 9.2468494,
+       "ic95": [
+        7.939779800000002,
+        10.2973281
+       ],
+       "p_holm": 0.01990049751243781,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 13.557871,
+       "mediana": 139.13807050000003,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 125.58019950000002,
+       "ic95": [
+        116.28443199999998,
+        131.4560675
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 116.33335010000002,
+       "ic95_delta": [
+        107.02456614625001,
+        122.46714279999999
+       ],
+       "fracao": 0.9263669795332663,
+       "ic95_fracao": [
+        0.9163139785449526,
+        0.9375371306047336
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9263669795332663,
+       "ic95": [
+        0.9163139785449526,
+        0.9375371306047336
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    },
+    "6.0": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 21.0983828,
+       "mediana": 22.34591065,
+       "n": 200,
+       "nulos_ate_D": 78,
+       "fracao": 0.39,
+       "ic95_fracao": [
+        0.32199106211524076,
+        0.46132123254499857
+       ],
+       "p": 0.39303482587064675,
+       "ganho": 1.2475278500000009,
+       "ic95": [
+        0.47799115000000114,
+        1.955907700000001
+       ],
+       "p_holm": 0.39303482587064675,
+       "classe": "nao_inferior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 21.0983828,
+       "mediana": 132.77149400000002,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 111.67311120000002,
+       "ic95": [
+        99.90106401250002,
+        121.4120212
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 110.42558335000001,
+       "ic95_delta": [
+        98.44863711125,
+        120.37619371874999
+       ],
+       "fracao": 0.9888287535236144,
+       "ic95_fracao": [
+        0.9821461536841968,
+        0.9957523239350206
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9888287535236144,
+       "ic95": [
+        0.9821461536841968,
+        0.9957523239350206
+       ],
+       "interpretavel": true
+      },
+      "leitura": "inconclusiva"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 13.557871,
+       "mediana": 22.8047204,
+       "n": 200,
+       "nulos_ate_D": 3,
+       "fracao": 0.015,
+       "ic95_fracao": [
+        0.003104107621553509,
+        0.0432082819177126
+       ],
+       "p": 0.01990049751243781,
+       "ganho": 9.2468494,
+       "ic95": [
+        7.939779800000002,
+        10.2973281
+       ],
+       "p_holm": 0.01990049751243781,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 13.557871,
+       "mediana": 139.13807050000003,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 125.58019950000002,
+       "ic95": [
+        116.28443199999998,
+        131.4560675
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 116.33335010000002,
+       "ic95_delta": [
+        107.02456614625001,
+        122.46714279999999
+       ],
+       "fracao": 0.9263669795332663,
+       "ic95_fracao": [
+        0.9163139785449526,
+        0.9375371306047336
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9263669795332663,
+       "ic95": [
+        0.9163139785449526,
+        0.9375371306047336
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    }
+   },
+   "mudaram": {}
+  },
+  "angular|missao|erro_cruzeiro": {
+   "tetos": {
+    "1.0": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 2.30909317,
+       "mediana": 5.674591960000001,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 3.3654987900000006,
+       "ic95": [
+        3.19132144,
+        3.5761643599999995
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.30909317,
+       "mediana": 26.28857885,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 23.97948568,
+       "ic95": [
+        20.11332333,
+        28.35141063
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 20.61398689,
+       "ic95_delta": [
+        16.702561857750002,
+        24.869099130000002
+       ],
+       "fracao": 0.8596509185012678,
+       "ic95_fracao": [
+        0.8312063392300922,
+        0.880229307737139
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.8596509185012678,
+       "ic95": [
+        0.8312063392300922,
+        0.880229307737139
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 2.72257821,
+       "mediana": 5.013057105,
+       "n": 200,
+       "nulos_ate_D": 7,
+       "fracao": 0.035,
+       "ic95_fracao": [
+        0.014185525898419244,
+        0.0707809983509772
+       ],
+       "p": 0.03980099502487562,
+       "ganho": 2.2904788949999997,
+       "ic95": [
+        2.087772163,
+        2.54032224
+       ],
+       "p_holm": 0.03980099502487562,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.72257821,
+       "mediana": 27.180941,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 24.458362790000002,
+       "ic95": [
+        20.73119069,
+        29.87772938374996
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 22.167883895000003,
+       "ic95_delta": [
+        18.451700220249997,
+        27.681846244874997
+       ],
+       "fracao": 0.9063519126498328,
+       "ic95_fracao": [
+        0.8854878359676738,
+        0.924224966334682
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.9063519126498328,
+       "ic95": [
+        0.8854878359676738,
+        0.924224966334682
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    },
+    "1.5": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 2.30909317,
+       "mediana": 5.733629225,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 3.4245360549999995,
+       "ic95": [
+        3.2310877349999996,
+        3.63249255
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.30909317,
+       "mediana": 26.28857885,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 23.97948568,
+       "ic95": [
+        20.11332333,
+        28.35141063
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 20.554949625,
+       "ic95_delta": [
+        16.66141111425,
+        24.824506674875
+       ],
+       "fracao": 0.8571889280404282,
+       "ic95_fracao": [
+        0.8285447824208617,
+        0.878623463509461
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.8571889280404282,
+       "ic95": [
+        0.8285447824208617,
+        0.878623463509461
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 2.72257821,
+       "mediana": 5.02108574,
+       "n": 200,
+       "nulos_ate_D": 7,
+       "fracao": 0.035,
+       "ic95_fracao": [
+        0.014185525898419244,
+        0.0707809983509772
+       ],
+       "p": 0.03980099502487562,
+       "ganho": 2.29850753,
+       "ic95": [
+        2.0947879599999997,
+        2.5577933899999996
+       ],
+       "p_holm": 0.03980099502487562,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.72257821,
+       "mediana": 27.180941,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 24.458362790000002,
+       "ic95": [
+        20.73119069,
+        29.87772938374996
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 22.15985526,
+       "ic95_delta": [
+        18.434981440500003,
+        27.64845518225
+       ],
+       "fracao": 0.90602365539611,
+       "ic95_fracao": [
+        0.8846348917370547,
+        0.9235415230557642
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.90602365539611,
+       "ic95": [
+        0.8846348917370547,
+        0.9235415230557642
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    },
+    "3.0": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 2.30909317,
+       "mediana": 5.777694695,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 3.468601525,
+       "ic95": [
+        3.2553514249999993,
+        3.6649395449999997
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.30909317,
+       "mediana": 26.28857885,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 23.97948568,
+       "ic95": [
+        20.11332333,
+        28.35141063
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 20.510884155,
+       "ic95_delta": [
+        16.612855070000002,
+        24.79401705275
+       ],
+       "fracao": 0.8553512960499826,
+       "ic95_fracao": [
+        0.82688452034652,
+        0.8776718571467355
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.8553512960499826,
+       "ic95": [
+        0.82688452034652,
+        0.8776718571467355
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 2.72257821,
+       "mediana": 5.02108574,
+       "n": 200,
+       "nulos_ate_D": 7,
+       "fracao": 0.035,
+       "ic95_fracao": [
+        0.014185525898419244,
+        0.0707809983509772
+       ],
+       "p": 0.03980099502487562,
+       "ganho": 2.29850753,
+       "ic95": [
+        2.157646103625,
+        2.5577933899999996
+       ],
+       "p_holm": 0.03980099502487562,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.72257821,
+       "mediana": 27.180941,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 24.458362790000002,
+       "ic95": [
+        20.73119069,
+        29.87772938374996
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 22.15985526,
+       "ic95_delta": [
+        18.43010881,
+        27.646065542249996
+       ],
+       "fracao": 0.90602365539611,
+       "ic95_fracao": [
+        0.8845374765631823,
+        0.9234471767512259
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.90602365539611,
+       "ic95": [
+        0.8845374765631823,
+        0.9234471767512259
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    },
+    "6.0": {
+     "hemibrain": {
+      "Q1_D_contra_angular": {
+       "D": 2.30909317,
+       "mediana": 5.777694695,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 3.468601525,
+       "ic95": [
+        3.2553514249999993,
+        3.6649395449999997
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.30909317,
+       "mediana": 26.28857885,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 23.97948568,
+       "ic95": [
+        20.11332333,
+        28.35141063
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 20.510884155,
+       "ic95_delta": [
+        16.612855070000002,
+        24.79401705275
+       ],
+       "fracao": 0.8553512960499826,
+       "ic95_fracao": [
+        0.8268571458256135,
+        0.8776718571467355
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.8553512960499826,
+       "ic95": [
+        0.8268571458256135,
+        0.8776718571467355
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     },
+     "malecns": {
+      "Q1_D_contra_angular": {
+       "D": 2.72257821,
+       "mediana": 5.02108574,
+       "n": 200,
+       "nulos_ate_D": 7,
+       "fracao": 0.035,
+       "ic95_fracao": [
+        0.014185525898419244,
+        0.0707809983509772
+       ],
+       "p": 0.03980099502487562,
+       "ganho": 2.29850753,
+       "ic95": [
+        2.157646103625,
+        2.5577933899999996
+       ],
+       "p_holm": 0.03980099502487562,
+       "classe": "superior"
+      },
+      "Q2_D_contra_referencia": {
+       "D": 2.72257821,
+       "mediana": 27.180941,
+       "n": 200,
+       "nulos_ate_D": 0,
+       "fracao": 0.0,
+       "ic95_fracao": [
+        0.0,
+        0.01827534035513624
+       ],
+       "p": 0.004975124378109453,
+       "ganho": 24.458362790000002,
+       "ic95": [
+        20.73119069,
+        29.87772938374996
+       ],
+       "p_holm": 0.009950248756218905,
+       "classe": "superior"
+      },
+      "Q3_referencia_menos_angular": {
+       "delta": 22.15985526,
+       "ic95_delta": [
+        18.43010881,
+        27.646065542249996
+       ],
+       "fracao": 0.90602365539611,
+       "ic95_fracao": [
+        0.8845374765631823,
+        0.9234471767512259
+       ],
+       "classe": "superior"
+      },
+      "Q4_fracao_explicada": {
+       "fracao": 0.90602365539611,
+       "ic95": [
+        0.8845374765631823,
+        0.9234471767512259
+       ],
+       "interpretavel": true
+      },
+      "leitura": "explica_parte"
+     }
+    }
+   },
+   "mudaram": {}
+  }
+ },
+ "metadados": {
+  "gerado_em": "2027-01-01T18:14:30.307380+00:00",
+  "duracao_s": 18.76476,
+  "commit_git": "8396c3fb59c1acf8be2b332aa2d4d1e2986239ef",
+  "plataforma": {
+   "sistema": "macOS-27.3-arm64-arm-64bit",
+   "python": "3.12.4",
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "omp": "1"
+  },
+  "config": {
+   "herda": {
+    "config/limite_tonica.yaml": "93a507e49f0f42254a3342b1852f9a9bd2c466dd1d57ad0234b936fb12854150",
+    "src/camada2/limite_tonica.py": "727a1f7172d5567cab445dd23b88810a55ca0e35f6d36fd380fd2355223768ec",
+    "resultados/limite_tonica/redes.csv.gz": "00b7391cf2f281a75618f5319f7d681b0f1506e00a2986216a8de10f9fca81f4",
+    "resultados/limite_tonica/decisao.json": "1a33f67ee62a7761205f8050721a624b9650f5fb3fca68f0861df03145c87916"
+   },
+   "excecao": {
+    "grupo": "flywire",
+    "objetivo": "missao",
+    "conjunto": "flywire",
+    "familia": "religado_graus",
+    "semente": 19165
+   },
+   "cenarios": {
+    "melhor": 0.0,
+    "pior": 1000000.0
+   }
+  },
+  "sha256": {
+   "limite_tonica_adendo.yaml": "eca719bd737ae211a60da7e53603e85622089155c7c5c8c7739333583362599c",
+   "limite_tonica_adendo.py": "ebcf62d7f213bae0e970e2a356737fc46872dc8da27b6631a25b34a89f9d08bb"
+  }
+ }
+}

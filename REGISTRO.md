@@ -13,6 +13,10 @@ independente**, e as datas abaixo são as dos commits originais. As cópias em `
 | [`protocolos_congelados/calibracao_direcional_f993ddd/calibracao_direcional_protocolo.md`](protocolos_congelados/calibracao_direcional_f993ddd/calibracao_direcional_protocolo.md) | `f993ddd8b6965f3f49e82ef6c3d9e70bc4c4943c` | 2026-12-30T23:10:01-03:00 | `330d371ddf1573983ac9f2ba0058567397944ece9a90aff6d2b16abd2854630b` |
 | [`protocolos_congelados/controle_fase_2a1300d/controle_fase.yaml`](protocolos_congelados/controle_fase_2a1300d/controle_fase.yaml) | `2a1300d7f2853f26a0c6ec32b2a7c3535b3945b8` | 2026-12-31T03:52:56Z | `b801936a0acda471cebd9f48cc9c942a6cb1e85f8ddcf56ce43dde632094bd46` |
 | [`protocolos_congelados/controle_fase_2a1300d/controle_fase_protocolo.md`](protocolos_congelados/controle_fase_2a1300d/controle_fase_protocolo.md) | `2a1300d7f2853f26a0c6ec32b2a7c3535b3945b8` | 2026-12-31T03:52:56Z | `7a59ed3d1ce87e3d9b840b4c100a956ae94cd8e25c464b6c5f4c74b99423ed57` |
+| [`protocolos_congelados/limite_tonica_6cbba84/limite_tonica.yaml`](protocolos_congelados/limite_tonica_6cbba84/limite_tonica.yaml) | `6cbba841af69f8033178efac2afd6bdd10777c9e` | 2026-12-31T19:31:11-03:00 | `93a507e49f0f42254a3342b1852f9a9bd2c466dd1d57ad0234b936fb12854150` |
+| [`protocolos_congelados/limite_tonica_6cbba84/limite_tonica_protocolo.md`](protocolos_congelados/limite_tonica_6cbba84/limite_tonica_protocolo.md) | `6cbba841af69f8033178efac2afd6bdd10777c9e` | 2026-12-31T19:31:11-03:00 | `7c76a680cf20d2d1c948130ddc55279bb961a06bc725b31cc01e3da1284acd3c` |
+| [`protocolos_congelados/limite_tonica_adendo_8396c3f/limite_tonica_adendo.yaml`](protocolos_congelados/limite_tonica_adendo_8396c3f/limite_tonica_adendo.yaml) | `8396c3fb59c1acf8be2b332aa2d4d1e2986239ef` | 2027-01-01T15:14:26-03:00 | `eca719bd737ae211a60da7e53603e85622089155c7c5c8c7739333583362599c` |
+| [`protocolos_congelados/limite_tonica_adendo_8396c3f/limite_tonica_protocolo.md`](protocolos_congelados/limite_tonica_adendo_8396c3f/limite_tonica_protocolo.md) | `8396c3fb59c1acf8be2b332aa2d4d1e2986239ef` | 2027-01-01T15:14:26-03:00 | `e0266b6e25aebc452c7e9a107b1e0f42eecd8292a4ae0e89134a1598801bd5fa` |
 
 - **Estudo principal.** O autor aprovou o protocolo antes do congelamento. A versão em `docs/` acrescenta só um aviso de que a avaliação foi
   executada. O arquivo de configuração não mudou.
@@ -28,7 +32,13 @@ independente**, e as datas abaixo são as dos commits originais. As cópias em `
   qualquer erro das fiações permutadas. O código e os testes foram registrados no mesmo commit, e o piloto de custo, sem erros gravados,
   no commit `06dea1f`. A configuração em `config/` é idêntica à congelada. A versão em `docs/` acrescenta ao protocolo só a seção
   *Custo medido e previsão (antes do lote)*. A errata de uma frase do relatório de resultados está no [README](README.md#errata).
+- **Limite da fração tônica (seção S11 do suplemento).** Análise complementar registrada depois das anteriores e antes de calcular qualquer
+  erro de avaliação com fração acima de 1. O protocolo foi redigido por um agente de inteligência artificial e executado sem revisão prévia do
+  autor. A execução, registrada no commit `e65aaa8`, parou sem decisão, porque uma das 6.419 comparações não reproduziu o erro publicado. O
+  adendo, aprovado pelo autor, foi registrado depois dessa falha e antes do exame dos erros com as frações novas. As configurações em `config/`
+  são idênticas às congeladas. O protocolo em `docs/` é o da segunda cópia, que acrescenta ao original só a seção do adendo.
 - **Versão publicada.** O conteúdo científico das versões v1.0 a v1.4 corresponde ao commit `1a0656d758cadc5c03b9d271e88ab7904e609a65` do
   repositório privado. Foram acrescentados os roteiros de reprodução das tabelas e figuras. A v1.5 acrescenta as duas análises
   complementares, com os arquivos do commit `14ca3904d90d9afb800f9e3338992b4ec33ef8ad` daquele repositório, sem repetir simulações.
-  Os arquivos copiados mantêm o conteúdo exato. As somas SHA-256 dos resultados principais estão na Tabela S13 do suplemento.
+  A v1.6 acrescenta a análise do limite da fração tônica, com os arquivos do commit `67ba6042bd612cb7e66a3b07a553a35061bdbc64`.
+  Os arquivos copiados mantêm o conteúdo exato. As somas SHA-256 dos arquivos das análises complementares estão nas Tabelas S13 e S15 do suplemento.

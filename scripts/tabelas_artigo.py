@@ -1,12 +1,12 @@
-"""Recalcula as Tabelas 2 a 8 do artigo e a Tabela S3 do suplemento a partir dos dados arquivados. Não simula nada.
+"""Recalcula as Tabelas 2 a 9 do artigo e a Tabela S3 do suplemento a partir dos dados arquivados. Não simula nada.
 
   python scripts/tabelas_artigo.py          # imprime e grava artigo/tabelas/*.csv
 
-O procedimento das Tabelas 2 a 6 e S3 está na seção S3 do suplemento, e o das Tabelas 7 e 8, nas seções S9 e S10. Nos dados,
+O procedimento das Tabelas 2 a 6 e S3 está na seção S3 do suplemento, e o das Tabelas 7, 8 e 9, nas seções S9, S10 e S11. Nos dados,
 `leitura = L3` é a leitura anatômica, `comparacao = B` é a recalibração individual (sem relação com a rede B) e a família
 `medida` é a rede D.
 
-Nas Tabelas 3, 7 e 8, os valores pontuais (erro de D, medianas, ganhos, contagens e frações) são recalculados a partir dos erros
+Nas Tabelas 3, 7, 8 e 9, os valores pontuais (erro de D, medianas, ganhos, contagens e frações) são recalculados a partir dos erros
 por rede e conferidos com as decisões registradas. Os IC95%, os valores-p de Holm e as classes vêm das decisões registradas, pois
 dependem de reamostragens já feitas.
 """
@@ -15,10 +15,12 @@ import math
 from pathlib import Path
 
 import pandas as pd
+import yaml
 
 RAIZ = Path(__file__).resolve().parents[1]
 FINAL, EXT = RAIZ / "resultados/interface_fiacao/final", RAIZ / "resultados/generalizacao_soma"
 CALIB, ANG = RAIZ / "resultados/calibracao_direcional", RAIZ / "resultados/controle_fase"
+TON = RAIZ / "resultados/limite_tonica"
 SAIDA = RAIZ / "artigo/tabelas"
 CJ = {"hemibrain": "Hemibrain", "malecns": "Male CNS"}
 FAM = {"pesos_embaralhados": "Embaralhamento global", "religado_graus": "Religação por graus",
@@ -186,13 +188,62 @@ def controle_angular() -> pd.DataFrame:
     return pd.DataFrame(r)
 
 
+def limite_tonica() -> pd.DataFrame:
+    """Tabela 9: ganhos de D e resíduo angular com frações tônicas de até 1 (original) e de até 6 (seção S11).
+
+    Uma linha por comparação. As faixas da tabela do artigo são o menor e o maior ganho entre as quatro famílias. No FlyWire, a rede que
+    não reproduziu o erro publicado recebe o valor publicado até 1 e, até 6, cada um dos dois extremos do adendo (`cenario`).
+    """
+    d = pd.read_csv(TON / "redes.csv.gz")
+    d = d[d["teto"].isin([1, 6])]
+    reg = pd.read_csv(TON / "tabela_contrastes.csv")
+    reg["cenario"] = reg["cenario"].fillna("")
+    reg = reg.set_index(["grupo", "objetivo", "metrica", "teto", "conjunto", "comparacao", "cenario"]).sort_index()
+    dec = json.loads((TON / "decisao_adendo.json").read_text(encoding="utf-8"))
+    assert all(dec["conferencias"].values()), "conferências registradas não aprovadas"
+    ad = yaml.safe_load((RAIZ / "config/limite_tonica_adendo.yaml").read_text(encoding="utf-8"))
+    ex = ad["excecao"]
+    pub = pd.read_csv(EXT / "regime.csv.gz", low_memory=False)
+    pub = pub[(pub["leitura"] == "L3") & (pub["celula"] == "propria") & (pub["conjunto"] == ex["conjunto"]) & (pub["familia"] == ex["familia"]) & (pub["semente"] == ex["semente"])]
+    assert len(pub) == 1, "a rede da exceção deve ter um só valor publicado"
+
+    def erros_de(g, o, c, f, m, t, cen):
+        x = d[(d["grupo"] == g) & (d["objetivo"] == o) & (d["conjunto"] == c) & (d["familia"] == f) & (d["teto"] == t)].set_index("semente")[m]
+        if (g, o, c, f) == tuple(ex[k] for k in ("grupo", "objetivo", "conjunto", "familia")):
+            assert ex["semente"] in x.index, "falta a rede da exceção"
+            x.loc[ex["semente"]] = pub[m].iloc[0] if t == 1 else ad["cenarios"][cen]
+        return x
+
+    casos = [("principal", o, c, "") for o in OBJETIVOS for c in CJ] + [("flywire", "missao", "flywire", cen) for cen in ad["cenarios"]] + [("angular", "missao", c, "") for c in CJ]
+    r = []
+    for m, rot_m in METRICAS.items():
+        for g, o, c, cen in casos:
+            for f, rot in ({"angular": "Controle angular"} if g == "angular" else FAM).items():
+                z = {"medida": "residuo_angular" if g == "angular" else "ganho", "objetivo": OBJETIVOS[o], "metrica": rot_m, "conjunto": {**CJ, "flywire": "FlyWire"}[c], "rede": rot, "cenario": cen}
+                for t in (1, 6):
+                    onde, k = f"{g} {o} {m} {c} {f} {cen} até {t}", f"ate_{t}"
+                    q = reg.loc[(g, o, m, t, c, "Q1_D_contra_angular" if g == "angular" else f, cen)]
+                    x = erros_de(g, o, c, f, m, t, cen)
+                    med = float(erros_de("principal" if g == "angular" else g, o, c, "medida", m, t, cen).iloc[0])
+                    assert len(x) == 200, "faltam redes"
+                    z |= {f"D_{k}": conferir(med, q["erro_D"], f"D {onde}"), f"mediana_{k}": conferir(x.median(), q["mediana_controles"], f"mediana {onde}"),
+                          f"diferenca_{k}": conferir(x.median() - med, q["ganho_pp"], f"diferença {onde}"), f"ic_inf_{k}": q["ic95_inf"], f"ic_sup_{k}": q["ic95_sup"],
+                          f"iguais_ou_menores_{k}": int(conferir(int((x <= med).sum()), q["k"], f"k {onde}")), f"p_holm_{k}": q["p_holm"], f"classe_{k}": q["classe"]}
+                    if g == "angular":     # parcela da vantagem sobre a referência preservada pelo controle angular (Q4)
+                        ref, q4 = erros_de(g, o, c, "referencia", m, t, cen).median(), dec["decisoes"][f"{g}|{o}|{m}"]["tetos"][f"{t}.0"][c]["Q4_fracao_explicada"]
+                        z |= {f"parcela_{k}": conferir((ref - x.median()) / (ref - med), q4["fracao"], f"parcela {onde}"), f"parcela_ic_inf_{k}": q4["ic95"][0], f"parcela_ic_sup_{k}": q4["ic95"][1]}
+                r.append(z)
+    return pd.DataFrame(r)
+
+
 def main() -> None:
     d = principal()
     SAIDA.mkdir(parents=True, exist_ok=True)
     pd.set_option("display.width", 250, "display.max_columns", 40)
     for nome, t in (("tabela2_composicao", composicao()), ("tabela3_erros", erros(d)), ("tabela4_decodificador", decodificador()),
                     ("tabela5_rapidez", rapidez(d)), ("tabela6_intervencoes", intervencoes()), ("tabelaS3_limite", limite(d)),
-                    ("tabela7_calibracao", calibracao()), ("tabela8_controle_angular", controle_angular())):
+                    ("tabela7_calibracao", calibracao()), ("tabela8_controle_angular", controle_angular()),
+                    ("tabela9_limite_tonica", limite_tonica())):
         t.to_csv(SAIDA / f"{nome}.csv", index=False, float_format="%.6g")
         transpor = len(t.columns) > 9 and len(t) <= 14    # tabelas largas e curtas ficam mais legíveis transpostas
         print(f"\n== {nome}\n{t.round(3).T.to_string(header=False)}" if transpor else f"\n== {nome}\n{t.round(3).to_string(index=False)}")

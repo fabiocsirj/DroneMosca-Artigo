@@ -1,0 +1,13 @@
+# ADENDO ao limite da fração tônica (01/01/2027; docs/limite_tonica_protocolo.md, seção "Adendo").
+# POSTERIOR à falha da conferência de reprodução (PR #109) e ANTERIOR à leitura de qualquer erro com fração acima de 1.
+herda:
+  config/limite_tonica.yaml: 93a507e49f0f42254a3342b1852f9a9bd2c466dd1d57ad0234b936fb12854150
+  src/camada2/limite_tonica.py: 727a1f7172d5567cab445dd23b88810a55ca0e35f6d36fd380fd2355223768ec
+  resultados/limite_tonica/redes.csv.gz: 00b7391cf2f281a75618f5319f7d681b0f1506e00a2986216a8de10f9fca81f4
+  resultados/limite_tonica/decisao.json: 1a33f67ee62a7761205f8050721a624b9650f5fb3fca68f0861df03145c87916
+excecao: {grupo: flywire, objetivo: missao, conjunto: flywire, familia: religado_graus, semente: 19165}     # única rede que não reproduziu o publicado
+cenarios:                                # erro atribuído à exceção nos tetos acima de 1, nas duas métricas. No teto 1 vale o valor publicado
+  melhor: 0.0                            # o menor erro possível: o caso mais desfavorável a D
+  pior: 1.0e+6                           # acima de qualquer erro observado: o caso mais favorável a D
+# principal e angular: decisão pelas regras originais, pois todas as suas redes reproduziram o publicado. Os cenários não os alteram (conferido).
+# flywire: cada comparação é decidida nos dois cenários. Classes iguais: vale a classe. Classes diferentes: inconclusiva_por_reproducao.

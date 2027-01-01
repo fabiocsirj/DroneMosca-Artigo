@@ -1,0 +1,48 @@
+# LIMITE DA FRAÇÃO TÔNICA — sensibilidade do artigo 1 (31/12/2026; docs/limite_tonica_protocolo.md).
+# Pergunta: as conclusões sobre D dependem de a grade da calibração parar na fração tônica 1?
+# ANÁLISE POSTERIOR à avaliação confirmatória e às duas análises complementares. Não altera protocolos, dados nem decisões delas.
+status: registrado                       # regras escritas antes de calcular qualquer erro nas grades de avaliação com fração acima de 1
+saida: resultados/limite_tonica
+herda:                                   # lidos e conferidos, nunca alterados
+  config/interface_fiacao.yaml: 6e1010f37a72160d59ed3f2ca33ba20c9458abe3bfe9045d33c6b59ac143aa9d
+  config/interface_soma.yaml: f3f8f92d4bac57f027b8d1900fc72abfaf768556e7d13e9530713747c8468505
+  config/calibracao_direcional.yaml: 0163ed91518206d5453d798cd8f50bc159a86a88e2b4406d0ae6066964bc903d
+  config/controle_fase.yaml: b801936a0acda471cebd9f48cc9c942a6cb1e85f8ddcf56ce43dde632094bd46
+  config/generalizacao_soma.yaml: f249f3cc3d1748ebe55dd48784dcc4bcf4b38c3f52d759c82c50a6b6a29e000c
+  src/camada2/interface_nulos.py: 2794e425fc93508c6ecc63921b3e761e6885c7df3b409c56e4d19c32e125790a
+  src/camada2/interface_prospectiva.py: 6e0a202502fb0589d394a35a06373014451e0d46cd400edc130e5e31478d1803
+  src/camada2/calibracao_direcional.py: 0c1c926f24317dd48d86193e9f64bf33bb7529721b7b30a4a864a697427d1f16
+  src/camada2/controle_fase.py: 59518a53b3c211bc250695e7e381788bcbe9dcb21ed0cc870b26f387001b1080
+  src/camada2/generalizacao_soma.py: bab2381da8ba03aeb624c67d36fe657b4d9b922f6478e5c52c5862e72e6dd828
+  resultados/interface_fiacao/final/regime.csv.gz: ccd080f56bc7533cb51a8b6313511161a4fa8093109a4d4d5c99dd9190409514
+  resultados/calibracao_direcional/redes.csv.gz: 364166c58cec650ce3f6618e00421d790df41cfbf9b3f6813df95c4942d4c719
+  resultados/controle_fase/redes.csv.gz: cfa957d158cc2b844e48724fcbf303bbce86adc3584edd9352cc4bbb061bce2b
+  resultados/generalizacao_soma/regime.csv.gz: 851db599da297669db40dfb42e5f5ed476400e7618b6243c3877918df77c870f
+
+fracoes_novas: [1.5, 3.0, 6.0]           # somadas à grade original [0, 0,25, 0,5, 0,75, 1] × [todos, pfn]: 9 + 6 = 15 opções. Cada passo dobra o anterior (0,75, 1,5, 3, 6)
+tetos: [1.0, 1.5, 3.0, 6.0]              # a escolha é refeita só com as opções de fração ≤ teto. Teto 1 = grade original; teto 6 decide; 1,5 e 3 são relato
+teto_original: 1.0
+teto_decide: 6.0
+
+grupos:                                  # quais redes, com que objetivos de calibração
+  principal: {objetivos: [missao, equilibrado, relativo], conjuntos: [hemibrain, malecns]}     # as 1.606 redes de calibracao_direcional (sementes 17101–17300)
+  angular: {objetivos: [missao], conjuntos: [hemibrain, malecns], familias: [angular, referencia]}     # sementes 23001–23400. D vem do grupo principal
+  flywire: {objetivos: [missao], conjuntos: [flywire]}                                         # D e as 800 redes de generalizacao_soma (sementes 19001–19200)
+
+metricas: [erro_geral, erro_cruzeiro]
+reproducao_rtol: 1.0e-6                  # teto 1 × resultados publicados, rede a rede. Se falhar, não há decisão
+saturacao_rel: 0.01                      # a grade nova conta como suficiente se a mediana da redução do custo de seleção do teto 3 para o teto 6 ficar abaixo de 1%
+decisao:
+  # Em cada grupo valem as regras já registradas, sem mudança:
+  #   principal: interface_prospectiva.estagio1 por objetivo e métrica (margem 1 p.p., Holm entre 4 famílias, conjunção nos dois animais)
+  #   angular:   controle_fase.contraste (Q1 a Q4)
+  #   flywire:   generalizacao_soma.estagio1
+  # Conclusão de cada comparação: mantida = a classe com teto 6 é a mesma do teto 1; mudou = o contrário. Toda mudança é relatada.
+  # Mudança do ganho (teto 6 − teto 1), pareada por rede: calibracao_direcional.mudanca (±1 p.p.).
+processos: 8                             # um fio por processo
+
+historico:
+  - {data: "2026-12-31", mudanca: "protocolo registrado antes de calcular qualquer erro nas grades de avaliação com fração acima de 1. Já vistos: todos os resultados
+      publicados, inclusive a frequência da fração 1 por família e os erros das redes que a escolheram; e um piloto com 30 redes de sementes de custo
+      (17061–17063 e 24901–24903), do qual vi o tempo e o custo de seleção (amostras de calibração) para frações até 6. Nele a queda do custo acima de
+      1 foi pequena e quase parou depois de 3. As frações novas foram escolhidas depois do piloto. D não entrou nele."}

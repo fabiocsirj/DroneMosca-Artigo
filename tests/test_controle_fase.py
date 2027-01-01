@@ -153,9 +153,10 @@ def test_sementes_ineditas_disjuntas_e_tarefas_completas():
     assert len(usadas) == len(set(usadas)) and min(usadas) >= 23001 and max(usadas) <= 24999
     raiz = Path(C.RAIZ)
     padrao = re.compile(r"\b2[34][0-9]{3}\b")
+    proprios = ("controle_fase.yaml", "controle_fase.py", "limite_tonica.yaml")           # limite_tonica recalibra de propósito as mesmas redes
     for pasta in ("config", "src", "scripts"):
         for f in (raiz / pasta).rglob("*"):
-            if f.suffix in (".py", ".yaml") and f.name not in ("controle_fase.yaml", "controle_fase.py"):
+            if f.suffix in (".py", ".yaml") and f.name not in proprios:
                 achados = {int(x) for x in padrao.findall(f.read_text(encoding="utf-8", errors="ignore"))}
                 assert not achados & set(usadas), f
     t = C.tarefas()

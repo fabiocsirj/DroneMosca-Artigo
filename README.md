@@ -12,12 +12,13 @@ velocidade com menor erro do que redes reorganizadas, ajustando só a entrada e 
 |---|---|
 | [`artigo/`](artigo/) | Material suplementar, figuras e tabelas recalculadas, com a numeração do artigo. A Figura 1 é um diagrama em TikZ |
 | [`protocolos_congelados/`](protocolos_congelados/) | Protocolos com o conteúdo exato do momento do registro. Datas e somas SHA-256 em [`REGISTRO.md`](REGISTRO.md) |
-| [`docs/`](docs/) | Relatórios completos do estudo principal, da extensão e das duas análises complementares, [errata](docs/generalizacao_soma_errata.md) e [comparação FlyWire × Hemibrain](docs/separacao_flywire_hemibrain.md) |
+| [`docs/`](docs/) | Relatórios completos do estudo principal, da extensão e das três análises complementares, [errata](docs/generalizacao_soma_errata.md) e [comparação FlyWire × Hemibrain](docs/separacao_flywire_hemibrain.md) |
 | [`resultados/interface_fiacao/final/`](resultados/interface_fiacao/final/) | Avaliação confirmatória: erros por rede, decisões e tabelas |
 | [`resultados/interface_fiacao/`](resultados/interface_fiacao/) | Etapa exploratória, com a avaliação das redes A e B em `etapa2_leituras.csv` |
 | [`resultados/generalizacao_soma/`](resultados/generalizacao_soma/) | Extensão: perturbações, intervenções, leituras alternativas e FlyWire |
 | [`resultados/calibracao_direcional/`](resultados/calibracao_direcional/) | Objetivos de calibração alternativos (Tabela 7, seção S9): interfaces calibradas, erros por rede e decisões. [Relatório](docs/calibracao_direcional_resultados.md) |
 | [`resultados/controle_fase/`](resultados/controle_fase/) | Controle angular das contagens (Tabela 8, seção S10): estratos, erros por rede e decisões. [Relatório](docs/controle_fase_resultados.md) |
+| [`resultados/limite_tonica/`](resultados/limite_tonica/) | Limite da fração tônica na calibração (Tabela 9, seção S11): interfaces, erros por rede e decisões. A decisão está em `decisao_adendo.json`, e `decisao.json` registra a execução original, que parou na conferência. [Relatório](docs/limite_tonica_resultados.md) |
 | [`data/processed/`](data/processed/) | Neurônios, conexões e fases anatômicas dos três conectomas |
 | [`src/`](src/), [`config/`](config/), [`tests/`](tests/) | Código, parâmetros e testes |
 
@@ -29,7 +30,7 @@ Com Python 3.12 ou mais recente:
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-python scripts/tabelas_artigo.py                  # Tabelas 2 a 8 e S3, a partir dos dados arquivados
+python scripts/tabelas_artigo.py                  # Tabelas 2 a 9 e S3, a partir dos dados arquivados
 python scripts/figuras_artigo.py                  # Figuras 3 a 5
 python scripts/verificar_amostra.py --processos 4 # refaz 10 redes desde as contagens e compara (cerca de 1 min)
 python -m pytest -q tests                         # testes (cerca de 2 min)
@@ -41,12 +42,12 @@ python scripts/figura_fases_3d.py                 # Figura 2
 A avaliação completa do estudo principal levou 4 h 23 min no estágio de regime, com quatro processos em um i5-4440. O comando está em
 [`docs/interface_fiacao_final.md`](docs/interface_fiacao_final.md#reproduzir).
 
-As Tabelas 7 e 8 vêm de `resultados/calibracao_direcional/` e `resultados/controle_fase/` e são gravadas em
-`artigo/tabelas/tabela7_calibracao.csv` e `artigo/tabelas/tabela8_controle_angular.csv`. Como na Tabela 3, o roteiro recalcula os valores
+As Tabelas 7, 8 e 9 vêm de `resultados/calibracao_direcional/`, `resultados/controle_fase/` e `resultados/limite_tonica/` e são gravadas em
+`artigo/tabelas/`, nos arquivos `tabela7_calibracao.csv`, `tabela8_controle_angular.csv` e `tabela9_limite_tonica.csv`. Como na Tabela 3, o roteiro recalcula os valores
 pontuais a partir dos erros por rede, confere-os com as decisões registradas e lê dessas decisões os IC95%, os valores-p de Holm e as
 classes, que dependem de reamostragens já feitas. Os testes de [`tests/test_tabelas_artigo.py`](tests/test_tabelas_artigo.py) conferem
-os CSVs, alguns valores citados no suplemento e que as tabelas anteriores não mudaram. As simulações das duas análises levaram 3 h 28 min
-e 28 min e não foram repetidas nesta versão. Os comandos estão nos relatórios. Antes de executar, o código confere as somas SHA-256 do
+os CSVs, alguns valores citados no suplemento e que as tabelas anteriores não mudaram. As simulações das três análises levaram 3 h 28 min,
+28 min e 12 h 02 min e não foram repetidas nesta versão. Os comandos estão nos relatórios. Antes de executar, o código confere as somas SHA-256 do
 código e das entradas herdadas.
 
 ### Compilar o suplemento
@@ -72,12 +73,15 @@ cd artigo && latexmk -pdf -interaction=nonstopmode -halt-on-error suplemento.tex
 | `comparacao = B` | Recalibração individual de cada rede, **sem relação com a rede B** |
 | `P1`, `P2` | Análises de vantagem e de estabilidade sob perturbação das contagens |
 | Objetivos `missao`, `equilibrado`, `relativo` | Calibração original e objetivos alternativos (seção S9). Os demais objetivos de `tabela_contrastes.csv` são variantes de sensibilidade |
+| `teto` (1, 1,5, 3 e 6) | Maior fração tônica disponível na calibração (seção S11). O teto 1 é a calibração original, e o teto 6 decide |
+| `cenario` (`melhor` e `pior`) | Os dois extremos atribuídos à rede do FlyWire que não reproduziu o erro publicado (seção S11) |
 | Famílias `angular`, `referencia`, `w15`, `w60`, `w30_deslocada` | Controle angular de 30°, referência sem faixas e variantes de 15°, 60° e 30° deslocada (seção S10) |
 
 ## O que este repositório não inclui
 
 O desenvolvimento ocorreu em um repositório privado mais amplo. Aqui está a parte usada no artigo, correspondente ao commit `1a0656d`
-daquele repositório até a v1.4. A v1.5 acrescenta os arquivos das duas análises complementares no estado do commit `14ca390`. Por isso:
+daquele repositório até a v1.4. A v1.5 acrescenta os arquivos das análises do objetivo de calibração e do controle angular no estado do commit `14ca390`, e a v1.6,
+os da análise do limite da fração tônica no estado do commit `67ba604`. Por isso:
 
 - Os documentos em `docs/` foram mantidos como estavam. Eles citam commits, pull requests e alguns arquivos do repositório privado que não
   estão aqui, e tratam também de simulações de retorno que ficaram fora do artigo. Os documentos e metadados das análises complementares
@@ -96,13 +100,16 @@ análise principal do Hemibrain é 2,472 p.p. (`resultados/controle_fase/decisao
 
 ## Limitações das análises complementares
 
-- **Ambas** foram registradas depois de conhecidos os resultados da avaliação principal e não alteram o protocolo, os dados nem as
+- **As três** foram registradas depois de conhecidos os resultados da avaliação principal e não alteram o protocolo, os dados nem as
   decisões dela. O registro foi feito no repositório privado, sem registro público independente ([`REGISTRO.md`](REGISTRO.md)).
 - **Objetivos de calibração (S9).** Usam só a leitura anatômica e as amostras de calibração originais, com 5 a 17 manobras por direção.
   Não refazem missões, ruído, decodificador livre nem as redes A e B.
 - **Controle angular (S10).** Vale para as faixas testadas. A grade é estacionária, com sensores ideais. As redes foram calculadas em outra
   plataforma, em que D se reproduziu em 9 algarismos, e as famílias novas só são comparadas com D calculado nela.
-- Mais detalhes nas seções S9 e S10 do suplemento e nos relatórios.
+- **Limite da fração tônica (S11).** Uma das 6.419 comparações não reproduziu o erro publicado, e a regra para tratá-la foi acrescentada depois
+  dessa falha e antes do exame dos erros com as frações novas. A sensibilidade ao arredondamento só foi conferida com o limite original. Não
+  repete as faixas angulares alternativas, o decodificador livre, as leituras com outras fases, as perturbações nem as redes A e B.
+- Mais detalhes nas seções S9 a S11 do suplemento e nos relatórios.
 
 ## Fontes dos dados e atribuição
 
@@ -136,6 +143,10 @@ As licenças do autor não alteram os direitos sobre o material de terceiros. Is
 
 ## Versões
 
+- **v1.6:** acrescenta a análise do limite da fração tônica na calibração (Tabela 9, seção S11), com código, testes, protocolo e adendo
+  congelados, relatório e resultados. Nenhuma classe de D mudou. No Hemibrain, o resíduo do controle angular na grade multidirecional caiu de
+  2,9 para 1,2 p.p. `scripts/tabelas_artigo.py` passa a recalcular a Tabela 9. Um teste do controle angular passa a aceitar que a nova
+  configuração cite as mesmas sementes. Os demais dados, códigos e resultados são os mesmos da v1.5.
 - **v1.5:** acrescenta os resultados das duas análises complementares, objetivos de calibração alternativos (Tabela 7, seção S9) e
   controle angular das contagens (Tabela 8, seção S10), com código, testes, protocolos congelados e relatórios, sem repetir simulações.
   `scripts/tabelas_artigo.py` passa a recalcular as Tabelas 7 e 8. O suplemento inclui S9 e S10. Dados, código e resultados das seções

@@ -34,7 +34,7 @@
 
 \maketitle
 
-As redes A, B e D, a leitura anatômica, o decodificador livre e as métricas seguem as definições do artigo. Os erros são dados em porcentagem da distância percorrida. Os caminhos de arquivos são relativos à versão v1.5 do repositório público DroneMosca-Artigo (\url{https://github.com/fabiocsirj/DroneMosca-Artigo/tree/v1.5}). As seções S1 a S8 usam os mesmos dados, código e resultados da versão v1.4. As análises complementares das seções~\ref{sup:calibracao} e~\ref{sup:angular} foram registradas e executadas depois da v1.4, e seus arquivos entraram na v1.5. Os commits citados nessas seções são os do registro original, feito em um repositório privado, como descrito em \url{REGISTRO.md}.
+As redes A, B e D, a leitura anatômica, o decodificador livre e as métricas seguem as definições do artigo. Os erros são dados em porcentagem da distância percorrida. Os caminhos de arquivos são relativos à versão v1.6 do repositório público DroneMosca-Artigo (\url{https://github.com/fabiocsirj/DroneMosca-Artigo/tree/v1.6}). As seções S1 a S8 usam os mesmos dados, código e resultados da versão v1.4. As análises complementares das seções~\ref{sup:calibracao} e~\ref{sup:angular} foram registradas e executadas depois da v1.4, e seus arquivos entraram na v1.5. Os da seção~\ref{sup:limite_tonica}, análise feita depois da v1.5, entraram na v1.6. Os commits citados nessas seções são os do registro original, feito em um repositório privado, como descrito em \url{REGISTRO.md}.
 
 \section{Correção documentada}
 \label{sup:correcao}
@@ -65,7 +65,7 @@ em que $d$ é a dimensão de $G$. O último termo estabiliza o sistema em todos 
 \section{Fontes e reprodução das tabelas e figuras}
 \label{sup:fontes}
 
-Para reproduzir as Tabelas~\ref{tab:flywire}, \ref{tab:fases} e~\ref{tab:mapa}, ver as seções~\ref{sup:flywire}, \ref{sup:fases} e~\ref{sup:fase_anatomica}. O roteiro \url{scripts/tabelas_artigo.py} recalcula, a partir dos dados arquivados, as Tabelas 2 a 8 do artigo e a Tabela~\ref{tab:limite}, seguindo os procedimentos da Tabela~\ref{tab:fontes}. As pastas \url{resultados/interface_fiacao/final} (estudo principal), \url{resultados/generalizacao_soma} (extensão), \url{resultados/calibracao_direcional} (seção~\ref{sup:calibracao}) e \url{resultados/controle_fase} (seção~\ref{sup:angular}) contêm os registros por rede, as decisões e as tabelas agregadas. Nos arquivos, \texttt{L3} identifica a leitura anatômica, \url{linear_otimo} identifica o decodificador livre e \texttt{medida} identifica a rede D. A opção \texttt{comparacao = B} indica a recalibração individual, sem relação com a rede B.
+Para reproduzir as Tabelas~\ref{tab:flywire}, \ref{tab:fases} e~\ref{tab:mapa}, ver as seções~\ref{sup:flywire}, \ref{sup:fases} e~\ref{sup:fase_anatomica}. O roteiro \url{scripts/tabelas_artigo.py} recalcula, a partir dos dados arquivados, as Tabelas 2 a 9 do artigo e a Tabela~\ref{tab:limite}, seguindo os procedimentos da Tabela~\ref{tab:fontes}. As pastas \url{resultados/interface_fiacao/final} (estudo principal), \url{resultados/generalizacao_soma} (extensão), \url{resultados/calibracao_direcional} (seção~\ref{sup:calibracao}), \url{resultados/controle_fase} (seção~\ref{sup:angular}) e \url{resultados/limite_tonica} (seção~\ref{sup:limite_tonica}) contêm os registros por rede, as decisões e as tabelas agregadas. Nos arquivos, \texttt{L3} identifica a leitura anatômica, \url{linear_otimo} identifica o decodificador livre e \texttt{medida} identifica a rede D. A opção \texttt{comparacao = B} indica a recalibração individual, sem relação com a rede B.
 
 \begin{table}[!ht]
 \centering
@@ -456,7 +456,7 @@ No movimento para trás do Hemibrain, com o objetivo relativo, 147 dos 200 contr
 
 \textbf{Limitações.} A análise foi registrada depois de conhecidos os resultados da avaliação original. Ela usa apenas a leitura anatômica, que supõe a fase anatômica de cada hΔB, adequada a D e possivelmente inadequada a parte dos controles, de modo que o ganho é do conjunto formado pela fiação e pela leitura. As amostras de calibração são as originais, com apenas 5 a 17 manobras por direção em cada metade. Não refizemos missões, ruído, decodificador livre nem as redes A e B. Os intervalos reamostram controles com D fixo, e o menor $p$ ajustado possível com 200 controles por família é 0,020.
 
-\textbf{Rastreabilidade.} Os arquivos a seguir estão na versão v1.5 do repositório público, idênticos aos do registro original. A Tabela~\ref{tab:sha} lista as somas SHA-256, e \url{REGISTRO.md}, as do protocolo congelado.
+\textbf{Rastreabilidade.} Os arquivos a seguir estão na versão v1.6 do repositório público, idênticos aos do registro original. A Tabela~\ref{tab:sha} lista as somas SHA-256, e \url{REGISTRO.md}, as do protocolo congelado.
 
 \begin{itemize}\raggedright
   \item \textbf{Registro.} Protocolo (\url{docs/calibracao_direcional_protocolo.md}) e configuração (\url{config/calibracao_direcional.yaml}) registrados no commit f993ddd, com cópia exata em \url{protocolos_congelados/calibracao_direcional_f993ddd}. Interfaces calibradas gravadas no commit 1d255ca, antes da avaliação.
@@ -569,13 +569,13 @@ Faixa & Resíduo [IC95\%] & $\leq$ D & Fração preservada & Resíduo [IC95\%] &
 
 No cruzeiro frontal, o resíduo não diminuiu de forma monótona com a largura e dependeu da posição das fronteiras. Com 15°, ficou equivalente a zero nos dois animais e, com 30° deslocada, no Hemibrain. Na grade, persistiu em todas as variantes, com limites inferiores acima de 2~p.p. Com faixas de 15°, o Male CNS tem 9 estratos unitários, e 41 dos 60 estratos têm menos de 10 arestas, o que limita o quanto o arranjo interno pode variar.
 
-\textbf{Totais por neurônio e calibração.} As permutações preservam o conjunto de contagens de cada estrato, mas não os totais por hΔB nem por PFN. Os denominadores $N_i$ continuam os de D, como em todas as famílias do artigo. Em uma análise exploratória feita depois dos dados, a correlação de Spearman entre o erro e o CV do total por hΔB dentro de cada família ficou entre $-0{,}10$ e $+0{,}16$, o que não separa o efeito do arranjo dentro das faixas do efeito desses totais. A fração tônica escolhida ficou no limite superior da grade de opções, 1, em todas as redes angulares do Hemibrain e em 51\% das do Male CNS, ante 0,75 em D. A grade de opções é a da análise principal e não foi ampliada, e parte do resíduo pode refletir esse limite.
+\textbf{Totais por neurônio e calibração.} As permutações preservam o conjunto de contagens de cada estrato, mas não os totais por hΔB nem por PFN. Os denominadores $N_i$ continuam os de D, como em todas as famílias do artigo. Em uma análise exploratória feita depois dos dados, a correlação de Spearman entre o erro e o CV do total por hΔB dentro de cada família ficou entre $-0{,}10$ e $+0{,}16$, o que não separa o efeito do arranjo dentro das faixas do efeito desses totais. A fração tônica escolhida ficou no limite superior da grade de opções, 1, em todas as redes angulares do Hemibrain e em 51\% das do Male CNS, ante 0,75 em D. A grade de opções é a da análise principal. A seção~\ref{sup:limite_tonica} repete a calibração com frações maiores, que reduziram o resíduo do Hemibrain na grade.
 
 \textbf{Contexto descritivo.} As medianas da referência, de 26,3\% e 27,2\% no cruzeiro frontal e de 132,8\% e 139,1\% na grade, ficaram na mesma faixa das famílias da Tabela 3 do artigo. As plataformas diferem, e essa comparação não é um teste.
 
 \textbf{Limitações.} As conclusões valem para as faixas testadas, sem estimativa contínua, por exemplo com permutação ponderada pela distância de fase. As fases dos PFN são as dos glomérulos, em passos de 45° por lado. Holm corrige apenas Q1 e Q2, e a sensibilidade não tem correção. A grade é estacionária, com sensores ideais, sem missões, ruído ou decodificador livre. A permutação não demonstra que a mosca use esse mecanismo nem identifica a causa do resíduo, e uma diferença não significativa não prova ausência de informação.
 
-\textbf{Rastreabilidade.} Os arquivos a seguir estão na versão v1.5 do repositório público, idênticos aos do registro original. A Tabela~\ref{tab:sha} lista as somas SHA-256, e \url{REGISTRO.md}, as do protocolo congelado.
+\textbf{Rastreabilidade.} Os arquivos a seguir estão na versão v1.6 do repositório público, idênticos aos do registro original. A Tabela~\ref{tab:sha} lista as somas SHA-256, e \url{REGISTRO.md}, as do protocolo congelado.
 
 \begin{itemize}\raggedright
   \item \textbf{Registro.} Protocolo (\url{docs/controle_fase_protocolo.md}), configuração (\url{config/controle_fase.yaml}), código (\url{src/camada2/controle_fase.py}) e testes registrados no commit 2a1300d, com cópia exata do protocolo e da configuração em \url{protocolos_congelados/controle_fase_2a1300d}. Piloto de custo, sem erros gravados, no commit 06dea1f. Ambos antecedem o lote. A versão em \url{docs/} acrescenta ao protocolo só o custo medido no piloto.
@@ -587,7 +587,7 @@ No cruzeiro frontal, o resíduo não diminuiu de forma monótona com a largura e
 \begin{table}[!ht]
 \centering
 \setlength{\belowcaptionskip}{6pt}
-\caption{Somas SHA-256 dos arquivos das análises complementares. {\mdseries Caminhos relativos à versão v1.5 do repositório público. Os arquivos são idênticos aos do registro original.}}
+\caption{Somas SHA-256 dos arquivos dos objetivos de calibração e do controle angular. {\mdseries Caminhos relativos à versão v1.6 do repositório público. Os arquivos são idênticos aos do registro original.}}
 \label{tab:sha}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -606,6 +606,84 @@ Arquivo & SHA-256 \\
 \quad\url{decisao.json} & {\tiny\texttt{c3e7cbb217a64d82c5b1c2ee54290998f1649003f0758115a4fe675bb9ba3006}} \\
 \quad\url{redes.csv.gz} & {\tiny\texttt{cfa957d158cc2b844e48724fcbf303bbce86adc3584edd9352cc4bbb061bce2b}} \\
 \quad\url{estratos.csv} & {\tiny\texttt{382f75d273d754bbabca8113021ba5454e62659d93fa573d27646c44842fff24}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limite da fração tônica na calibração}
+\label{sup:limite_tonica}
+
+\textbf{Pergunta e desenho.} A fração tônica define a entrada constante somada aos PFN, ou a todos os neurônios. Na calibração original ela vai de 0 a 1, e muitas redes escolheram 1. A análise perguntou se as conclusões sobre D dependem desse limite. Acrescentamos as frações 1,5, 3 e 6, nos dois alvos, às nove opções originais. A escolha foi refeita com frações de até 1, 1,5, 3 e 6. O limite 1 reproduz a calibração original, o limite 6 decide e os outros dois são relato. Mantivemos as redes, as sementes, o ajuste, os custos, a regra de empate, a regra do ponto de operação, a leitura anatômica e as grades de avaliação. Foram 3.207 redes: as 1.606 da análise principal, com os três objetivos, as 400 angulares e as 400 de referência, e D com 800 controles no FlyWire, com o objetivo original.
+
+\textbf{O que já era conhecido.} Os resultados publicados, a frequência da fração 1 por família e os erros das redes que a escolheram. As frações novas foram definidas depois de um piloto com 30 redes de outras sementes, sem D, em que examinamos só o tempo e o custo de seleção.
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Redes no limite da fração tônica. {\mdseries Número de redes entre 200 por família e animal, na ordem Hemibrain e Male CNS, ou só no FlyWire. “Mudaram” conta as redes que trocaram de opção quando as frações de até 6 ficaram disponíveis.}}
+\label{tab:limite_redes}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Objetivo & Família & \shortstack{Fração 1\\(original)} & Mudaram & \shortstack{Fração 6\\(ampliada)} \\
+\midrule
+Original & Embaralhamento global & 90 e 93 & 79 e 61 & 21 e 7 \\
+Original & Religação por graus & 137 e 140 & 96 e 88 & 14 e 14 \\
+Original & Embaralhamento em blocos & 115 e 82 & 3 e 1 & 1 e 0 \\
+Original & Religação em blocos & 172 e 169 & 27 e 17 & 9 e 3 \\
+\midrule[0.2pt]
+Equilibrado & Embaralhamento global & 104 e 85 & 69 e 35 & 6 e 2 \\
+Equilibrado & Religação por graus & 84 e 62 & 45 e 29 & 9 e 7 \\
+Equilibrado & Embaralhamento em blocos & 81 e 51 & 29 e 36 & 2 e 18 \\
+Equilibrado & Religação em blocos & 121 e 118 & 51 e 60 & 28 e 31 \\
+\midrule[0.2pt]
+Relativo & Embaralhamento global & 86 e 71 & 64 e 23 & 3 e 1 \\
+Relativo & Religação por graus & 70 e 74 & 32 e 20 & 10 e 9 \\
+Relativo & Embaralhamento em blocos & 75 e 30 & 31 e 14 & 0 e 1 \\
+Relativo & Religação em blocos & 116 e 112 & 68 e 64 & 39 e 36 \\
+\midrule[0.2pt]
+Original & Controle angular & 200 e 102 & 149 e 40 & 11 e 0 \\
+Original & Referência & 107 e 72 & 1 e 0 & 0 e 0 \\
+\midrule[0.2pt]
+Original, FlyWire & Embaralhamento global & 5 & 4 & 0 \\
+Original, FlyWire & Religação por graus & 9 & 5 & 1 \\
+Original, FlyWire & Embaralhamento em blocos & 1 & 2 & 1 \\
+Original, FlyWire & Religação em blocos & 18 & 14 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Opções escolhidas.} A Tabela~\ref{tab:limite_redes} mostra quantas redes pararam em cada limite. D manteve a fração 0,75 com o objetivo original. Com o equilibrado, passou de 1 para 3 no Hemibrain e para 1,5 no Male CNS. Com o relativo, passou de 1 para 3 no Hemibrain e manteve 1 no Male CNS. No FlyWire, manteve 1. Entre os limites 3 e 6, a mediana da queda do custo de seleção foi no máximo de 0,8\% em cada família, abaixo do critério de 1\% registrado para considerar a grade suficiente. Nas redes individuais, a maior queda foi de 6,4\%.
+
+\textbf{Reprodução e exceção.} Com o limite 1, 6.418 das 6.419 combinações de rede e objetivo reproduziram os erros publicados com diferença relativa menor que $10^{-8}$, inclusive todas as de D. A exceção é um controle do FlyWire da família de religação por graus, com semente 19165. Seu erro multidirecional foi de 81,99\%, contra 79,82\% no resultado publicado. Uma alteração no último bit do ganho inicial leva a busca do ponto de operação dessa rede a outra solução. Dois computadores, com Linux e macOS, deram o mesmo valor. O publicado veio do ambiente de nuvem. Pela regra registrada, a falha impediu a decisão.
+
+Antes de examinar os erros com frações acima de 1, registramos um adendo, aprovado pelo autor. Na análise principal e no controle angular, em que todas as redes foram reproduzidas, valem as regras originais. No FlyWire, D é classificado duas vezes, com erro zero e com um erro maior que todos os outros atribuídos à exceção nas frações novas. As classes coincidiram em todas as comparações.
+
+\textbf{Resultados.} Nenhuma classe mudou entre os limites 1 e 6 (Tabela 9 do artigo). Com o objetivo original, a mudança do ganho de D ficou entre $-3{,}6$ e 0,0~p.p.\ nas 16 comparações. Nenhuma foi classificada como diminuição ou aumento pela margem de 1~p.p. Com o objetivo relativo, o ganho na grade aumentou de 1,3 a 1,9~p.p.\ nas quatro famílias do Hemibrain, e as quatro comparações do Male CNS foram equivalentes. Com o equilibrado, três das oito comparações do Hemibrain aumentaram, uma na grade e duas no cruzeiro, e nenhuma diminuiu. Na grade, o resíduo do controle angular no Hemibrain foi de 2,9~p.p.\ com o limite 1, 1,9 com 1,5, 1,3 com 3 e 1,2 com 6. D continuou não inferior, agora porque o limite inferior do IC95\%, de 0,5~p.p., ficou abaixo da margem e porque 78 das 200 redes igualaram ou superaram D ($p_{\mathrm{Holm}}=0{,}39$). No Male CNS, o resíduo foi de 9,2~p.p.\ [7,9 a 10,3], com três redes melhores ou iguais a D e $p_{\mathrm{Holm}}=0{,}020$.
+
+\textbf{Limitações.} A sensibilidade ao arredondamento só foi conferida com o limite 1, e outras redes podem ter buscas igualmente sensíveis nas frações novas. Não repetimos as faixas angulares de 15°, 60° e 30° deslocada, o decodificador livre, as leituras com outras fases, as perturbações nem as redes A e B. A análise é posterior aos resultados principais, e não há correção entre os grupos.
+
+\textbf{Rastreabilidade.} Os arquivos estão na versão v1.6 do repositório público, idênticos aos do registro original, e \url{REGISTRO.md} traz a data e o commit completo dos protocolos. O protocolo (\url{docs/limite_tonica_protocolo.md}), a configuração, o código (\url{src/camada2/limite_tonica.py}) e os testes foram registrados no repositório privado no commit 6cbba84, a execução no commit e65aaa8 e o adendo no commit 8396c3f. O protocolo previa um computador com macOS. Antes de qualquer resultado ser visto, a execução foi transferida para um Linux com processador i5-4440, Python 3.12.3, NumPy 2.5.5 e SciPy 1.18.1, e levou 12 h 02 min com quatro processos. A decisão com o adendo (\url{src/camada2/limite_tonica_adendo.py}) foi calculada em macOS a partir dos erros registrados. O roteiro \url{scripts/tabelas_artigo.py} recalcula a Tabela 9 do artigo em \url{artigo/tabelas/tabela9_limite_tonica.csv}. A Tabela~\ref{tab:sha_limite} lista as somas SHA-256.
+
+\begin{table}[!ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Somas SHA-256 dos arquivos da análise do limite da fração tônica. {\mdseries Caminhos relativos à versão v1.6 do repositório público. Os arquivos são idênticos aos do registro original.}}
+\label{tab:sha_limite}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Arquivo & SHA-256 \\
+\midrule
+\url{config/limite_tonica.yaml} & {\tiny\texttt{93a507e49f0f42254a3342b1852f9a9bd2c466dd1d57ad0234b936fb12854150}} \\
+\url{config/limite_tonica_adendo.yaml} & {\tiny\texttt{eca719bd737ae211a60da7e53603e85622089155c7c5c8c7739333583362599c}} \\
+\multicolumn{2}{@{}l}{\url{resultados/limite_tonica/}} \\
+\quad\url{redes.csv.gz} & {\tiny\texttt{00b7391cf2f281a75618f5319f7d681b0f1506e00a2986216a8de10f9fca81f4}} \\
+\quad\url{interfaces.json.gz} & {\tiny\texttt{2a8e2736bc280bebf85d8fecdfad9858e1494326f08762d27b8579af36c8eb92}} \\
+\quad\url{decisao_adendo.json} & {\tiny\texttt{713933cc5969855435473527fa15761ba860fa3b25f8542a4d75192ae7df3901}} \\
+\quad\url{tabela_contrastes.csv} & {\tiny\texttt{8997a549024839762b95911c0ba6d70a10849245aed7e815f7d02a441619f071}} \\
 \bottomrule
 \end{tabular}
 \end{table}

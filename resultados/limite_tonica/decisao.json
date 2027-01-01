@@ -1,0 +1,133 @@
+{
+ "conferencias": {
+  "cobertura_completa": true,
+  "erros_finitos": true,
+  "fiacoes_distintas": true,
+  "pareadas": true,
+  "mesma_opcao_do_publicado": true,
+  "publicado_reproduzido": false
+ },
+ "reproducao": {
+  "linhas": 6419,
+  "maior_diferenca_relativa": {
+   "dif_erro_geral": 0.0271194576908258,
+   "dif_erro_cruzeiro": 0.010815818785588571
+  }
+ },
+ "decisoes": null,
+ "grade_suficiente": true,
+ "metadados": {
+  "gerado_em": "2027-01-01T10:49:21.265808+00:00",
+  "duracao_s": 0.352379,
+  "commit_git": "6cbba841af69f8033178efac2afd6bdd10777c9e",
+  "plataforma": {
+   "sistema": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+   "python": "3.12.3",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "omp": "1"
+  },
+  "config": {
+   "status": "registrado",
+   "saida": "resultados/limite_tonica",
+   "herda": {
+    "config/interface_fiacao.yaml": "6e1010f37a72160d59ed3f2ca33ba20c9458abe3bfe9045d33c6b59ac143aa9d",
+    "config/interface_soma.yaml": "f3f8f92d4bac57f027b8d1900fc72abfaf768556e7d13e9530713747c8468505",
+    "config/calibracao_direcional.yaml": "0163ed91518206d5453d798cd8f50bc159a86a88e2b4406d0ae6066964bc903d",
+    "config/controle_fase.yaml": "b801936a0acda471cebd9f48cc9c942a6cb1e85f8ddcf56ce43dde632094bd46",
+    "config/generalizacao_soma.yaml": "f249f3cc3d1748ebe55dd48784dcc4bcf4b38c3f52d759c82c50a6b6a29e000c",
+    "src/camada2/interface_nulos.py": "2794e425fc93508c6ecc63921b3e761e6885c7df3b409c56e4d19c32e125790a",
+    "src/camada2/interface_prospectiva.py": "6e0a202502fb0589d394a35a06373014451e0d46cd400edc130e5e31478d1803",
+    "src/camada2/calibracao_direcional.py": "0c1c926f24317dd48d86193e9f64bf33bb7529721b7b30a4a864a697427d1f16",
+    "src/camada2/controle_fase.py": "59518a53b3c211bc250695e7e381788bcbe9dcb21ed0cc870b26f387001b1080",
+    "src/camada2/generalizacao_soma.py": "bab2381da8ba03aeb624c67d36fe657b4d9b922f6478e5c52c5862e72e6dd828",
+    "resultados/interface_fiacao/final/regime.csv.gz": "ccd080f56bc7533cb51a8b6313511161a4fa8093109a4d4d5c99dd9190409514",
+    "resultados/calibracao_direcional/redes.csv.gz": "364166c58cec650ce3f6618e00421d790df41cfbf9b3f6813df95c4942d4c719",
+    "resultados/controle_fase/redes.csv.gz": "cfa957d158cc2b844e48724fcbf303bbce86adc3584edd9352cc4bbb061bce2b",
+    "resultados/generalizacao_soma/regime.csv.gz": "851db599da297669db40dfb42e5f5ed476400e7618b6243c3877918df77c870f"
+   },
+   "fracoes_novas": [
+    1.5,
+    3.0,
+    6.0
+   ],
+   "tetos": [
+    1.0,
+    1.5,
+    3.0,
+    6.0
+   ],
+   "teto_original": 1.0,
+   "teto_decide": 6.0,
+   "grupos": {
+    "principal": {
+     "objetivos": [
+      "missao",
+      "equilibrado",
+      "relativo"
+     ],
+     "conjuntos": [
+      "hemibrain",
+      "malecns"
+     ]
+    },
+    "angular": {
+     "objetivos": [
+      "missao"
+     ],
+     "conjuntos": [
+      "hemibrain",
+      "malecns"
+     ],
+     "familias": [
+      "angular",
+      "referencia"
+     ]
+    },
+    "flywire": {
+     "objetivos": [
+      "missao"
+     ],
+     "conjuntos": [
+      "flywire"
+     ]
+    }
+   },
+   "metricas": [
+    "erro_geral",
+    "erro_cruzeiro"
+   ],
+   "reproducao_rtol": 1e-06,
+   "saturacao_rel": 0.01,
+   "decisao": null,
+   "processos": 8,
+   "historico": [
+    {
+     "data": "2026-12-31",
+     "mudanca": "protocolo registrado antes de calcular qualquer erro nas grades de avaliação com fração acima de 1. Já vistos: todos os resultados publicados, inclusive a frequência da fração 1 por família e os erros das redes que a escolheram; e um piloto com 30 redes de sementes de custo (17061–17063 e 24901–24903), do qual vi o tempo e o custo de seleção (amostras de calibração) para frações até 6. Nele a queda do custo acima de 1 foi pequena e quase parou depois de 3. As frações novas foram escolhidas depois do piloto. D não entrou nele."
+    }
+   ]
+  },
+  "sha256": {
+   "config/erro_distancia.yaml": "589a4cfba1ccf9cf69d9bbecbde482d1885822f7a572212944c6f14c62a97bd9",
+   "src/camada2/retorno_reto.py": "f8da0e8592a3a2e88dbb72f68974209c825579b489efdf5c0ec5a2968671ab36",
+   "src/camada2/erro_distancia_diagnostico.py": "3078a9a08c03b9650a72de607732334e6d3ba4b5be36c20ff0adca0b3d54f327",
+   "src/camada2/h2_substrato.py": "59dbb0cb3d3402dd434f9086e2e7d055ad49af7bd8c903e1cfbe822d606176f8",
+   "config/h2.yaml": "80a698e7a2c594155cfe0ed76059f9db7561dacd708cef37830a5f6e9d035a47",
+   "config/h3.yaml": "d047b97793fb5b2d6a628492dc75c4638202ba031539a1fce27bf5144be66213",
+   "config/simulador.yaml": "cf88b85d1bac86b6fc62816edf9a1265f73b18f664a5ec9a088b548675976f62",
+   "config/etapa3.yaml": "620d21349d445a5aed53cd4ea018fafdd32e94190d69ef3844563b0fc6fe449e",
+   "config/hemibrain.yaml": "1e58920dd9aa0df444c2917ec05047ae46d7bdd0a16e98860ac13d7b3101688b",
+   "data/processed/cx_hemibrain_lim5/arestas.csv": "45299d4038003c73f69256c7f406f763a3fb9ce2ade0ec181603d2b3362d22c4",
+   "data/processed/fases_hemibrain/fases_fb.csv": "ac3dae5ea17dfb1095d81ce314b4ba7394020aad43bc7bb6bf88efb3921db002",
+   "config/malecns.yaml": "f90cf50f7a16de4e1fd07065b29b2d165ff75d19afc51fc1184731ac6318369a",
+   "data/processed/cx_malecns_lim5/arestas.csv": "bff8c1b15fef651d92dfd1816f1bddbd0010a9fcdfdcf0b3dc5ef044c50bc74c",
+   "data/processed/fases_malecns/fases_fb.csv": "f41f112521662250553c290740d8d12bf4f617c7fb8a9b081b9c7e5cbdeab4f6"
+  },
+  "impressao": {
+   "config": "93a507e49f0f42254a3342b1852f9a9bd2c466dd1d57ad0234b936fb12854150",
+   "modulo": "727a1f7172d5567cab445dd23b88810a55ca0e35f6d36fd380fd2355223768ec"
+  },
+  "redes_sha256": "00b7391cf2f281a75618f5319f7d681b0f1506e00a2986216a8de10f9fca81f4"
+ }
+}
